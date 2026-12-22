@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0f2a22">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
 <title>L'atelier des lutins</title>
 <style>
 :root{--night:#0f2a22;--pine:#17402f;--cream:#fbf5e9;--ink:#1d2a24;--red:#b3261e;--red2:#8f1c16;--gold:#d8a531;--soft:#e9dfc9;--mute:#6b6f66}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;min-height:100%}
+html,body{margin:0;min-height:100%}html{background:#0f2a22}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:radial-gradient(120% 80% at 50% 0%,#1d5a41 0%,var(--pine) 40%,var(--night) 100%) fixed;font-size:17px;line-height:1.45}
 #snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 #snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.55;animation:fall linear infinite}
@@ -78,12 +80,49 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .pill.red{background:#fbd9d5;color:#8f1c16}.pill.amber{background:#fbecc4;color:#6b4a00}.pill.green{background:#d6efdd;color:#17402f}.pill.grey{background:#ece6d8;color:#55584f}
 .meter{height:8px;border-radius:8px;background:var(--soft);min-width:70px}.meter i{display:block;height:100%;border-radius:8px;background:var(--pine)}
 details{margin-top:8px}summary{cursor:pointer;font-weight:700;padding:6px 0}
+h1,h2,.brand b,.diploma .big,.diploma .to,.envelope .to{font-family:"Mountains of Christmas",Georgia,serif}
+h1{font-size:32px}h2{font-size:27px}.brand b{font-size:28px}
+.chap{text-align:center;padding:28px 18px}
+.emo{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.chap .emo{font-size:64px;line-height:1.1}
+.k{letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--mute);margin-top:10px;font-weight:700}
+.bubble{background:#fff;border:2px solid var(--soft);border-radius:16px;padding:14px;margin-top:14px;font-family:Georgia,serif;text-align:left}
+.bubble b{display:block;font-size:13px;color:var(--red);margin-bottom:4px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.duelwrap{user-select:none;-webkit-user-select:none;overflow:hidden}
+.dcard{display:flex;align-items:center;gap:14px;width:100%;min-height:104px;padding:16px;border-radius:20px;background:#fff;border:2px solid var(--soft);font-size:20px;font-weight:700;margin-top:12px;box-shadow:0 6px 0 var(--soft);touch-action:none;cursor:grab;transition:transform .2s,opacity .2s}
+.dcard .emo{font-size:44px;flex:none;width:60px;text-align:center}
+.dcard.drag{transition:none;cursor:grabbing}
+.dcard.win{border-color:var(--red);background:#fff3ef}
+.dcard.lose{opacity:.2;transform:scale(.94)}
+.envelope{position:relative;height:200px;margin:18px auto 0;max-width:300px;background:#f3e6c8;border:2px solid #d9c59a;border-radius:12px;overflow:hidden;box-shadow:0 8px 0 #d9c59a}
+.envelope .flap{position:absolute;inset:0 0 48% 0;background:#e8d7ae;clip-path:polygon(0 0,100% 0,50% 100%)}
+.envelope .to{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-size:26px;color:var(--pine)}
+.seal{position:absolute;left:50%;top:44%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:var(--red);box-shadow:0 4px 0 var(--red2),0 0 0 7px #b3261e33;font-size:38px;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.09)}}
+.letter p,.letter #go{opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
+.letter .in{opacity:1!important;transform:none!important}
+.diploma{border:4px double var(--gold);border-radius:14px;padding:18px 14px;text-align:center;background:linear-gradient(#fffdf6,#fbf1da)}
+.diploma .to{font-size:36px;color:var(--pine);line-height:1.1}
+.diploma .big{font-size:30px;color:var(--red);margin:4px 0 6px;line-height:1.1}
+.diploma .stamp{font-size:40px;margin-top:4px}
+.month{font-family:Georgia,serif;font-weight:700;margin:18px 0 0;color:var(--red);font-size:18px}
+.row.slot{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:9px 0}
+.row.slot b{font-size:15px;flex:1}.row.slot .seg{margin:0;flex:none}.row.slot .seg button{flex:none;min-height:40px;padding:4px 9px;font-size:13px}
+.chipset{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:2px solid var(--soft);background:#fff;border-radius:18px;padding:9px 14px;font-weight:600;font-size:15px;text-align:left}
+.chip small{display:block;font-size:11px;color:var(--mute);min-height:13px;font-weight:700}
+.chip.f{background:#fbecc4;border-color:#d8a531}.chip.r{background:#d6efdd;border-color:#2c7a55}
+#tree svg{width:100%;max-width:340px;display:block;margin:6px auto 0}
+.lit{animation:tw 1.6s ease-in-out infinite alternate}@keyframes tw{from{filter:drop-shadow(0 0 3px #f2c14e)}to{filter:drop-shadow(0 0 11px #ffe08a)}}
+#warn{display:none;background:#b3261e;color:#fff;border-radius:14px;padding:12px 14px;margin-bottom:12px;font-weight:700}
+#warn.on{display:block}
 </style>
 </head>
 <body>
 <div id="snow"></div>
 <main>
   <div class="brand"><b>L'atelier des lutins</b><span>Service des cadeaux en retard</span></div>
+  <div id="warn">Tes réponses ne partent pas vers l'atelier pour le moment. Continue, elles restent gardées sur ce téléphone, et préviens Pierre.</div>
   <div id="app"><div class="card"><p>Les lutins ouvrent le grand registre...</p></div></div>
 </main>
 <div id="toast"></div>
@@ -200,6 +239,21 @@ var PROFILES={
  bonnet:["Bonnet bon public","Tout te va, tant qu'on est ensemble. Les lutins t'adorent."]
 };
 
+var CHAPS={
+ c1:["🧝","Chapitre 1","Le grand tri","Le lutin archiviste","Trois classements pour commencer. Ne réfléchis pas trop, ton premier élan est le bon."],
+ c2:["🛷","Chapitre 2","Les duels du traîneau","La lutine en chef","Deux cartes à chaque fois. Touche ou pousse celle que tu préfères. Si tu hésites vraiment, il reste « Les deux me vont »."],
+ c2b:["☕","Pause","Chocolat chaud","Le lutin cuisinier","Tu as fait la moitié des duels. Une gorgée, et on repart."],
+ c3:["🌙","Chapitre 3","Ferme les yeux","La lutine rêveuse","Quatre petites scènes. Imagine-toi dedans et choisis ce qui te ressemble."],
+ c4:["🎚️","Chapitre 4","Les réglages fins","Le lutin mécanicien","Cinq curseurs à pousser. Il n'y a pas de bonne position."],
+ c5:["🚫","Chapitre 5","Les lignes rouges","Le lutin prudent","Dis-nous ce dont tu ne veux surtout pas. Promis, personne ne jugera."],
+ c6:["🧳","Chapitre 6","Le carnet de voyage","La lutine curieuse","Tu as déjà roulé ta bosse ? Montre-nous ce que tu connais déjà."],
+ c7:["✉️","Chapitre 7","Trois mots","Le lutin facteur","Trois petites questions libres. Tu peux passer si tu n'as rien à ajouter."],
+ c8:["📅","Dernier chapitre","Le grand agenda","La lutine horlogère","Plus que les dates. Ici tout le monde a les mêmes questions, tu peux en parler avec ton voisin."]
+};
+var EMO={d1:["🔁","🧭"],d2:["🤝","📄"],d3:["🏃","🛋️"],d4:["⏱️","🎈"],d5:["📍","🗺️"],d6:["🏙️","🌾"],d7:["🎡","🏡"],d8:["🌊","🧱"],d9:["🌦️","🔥"],d10:["👑","🧺"],
+ d11:["📚","🎉"],d12:["👀","🙋"],d13:["🛠️","🎠"],d14:["🎢","✨"],d15:["🍽️","🎭"],d16:["😂","😮"],d17:["🎤","🦌"],d18:["🎻","🎶"],d19:["🎆","🕯️"],d20:["🌙","🌅"],
+ d21:["🌌","☀️"],d22:["🏠","🚪"],d23:["🛖","🛏️"],d24:["🧑‍🤝‍🧑","⏰"],d25:["⛰️","🏰"],d26:["🐎","🦅"],l1:["🏖️","🏔️"],l2:["🍰","🥨"],l3:["🍦","🍫"],l4:["🎲","🎬"],l5:["🌲","🎄"]};
+
 /* ---------- propositions et grille (page du chef) ---------- */
 var PROPS={
  AST:{n:"Parc Astérix + Villages Nature",nights:2,route:3,day:false},
@@ -310,16 +364,20 @@ function norm(s){
  s.pos=s.pos||0;return s;
 }
 function seq(){
- var q=[{t:"intro"}];
+ var q=[{t:"intro"},{t:"chap",id:"c1"}],half=Math.ceil(S.order.duels.length/2);
  S.order.ranks.forEach(function(id){q.push({t:"rank",id:id});});
- S.order.duels.forEach(function(id){q.push({t:"duel",id:id});});
+ q.push({t:"chap",id:"c2"});
+ S.order.duels.forEach(function(id,i){if(i===half)q.push({t:"chap",id:"c2b"});q.push({t:"duel",id:id});});
+ q.push({t:"chap",id:"c3"});
  S.order.scenes.forEach(function(id){q.push({t:"scene",id:id});});
- q.push({t:"sliders"},{t:"reds"},{t:"deja"},{t:"open"},{t:"dispo"},{t:"slots"},{t:"end"});
+ q.push({t:"chap",id:"c4"},{t:"sliders"},{t:"chap",id:"c5"},{t:"reds"},{t:"chap",id:"c6"},{t:"deja"},{t:"chap",id:"c7"},{t:"open"},{t:"chap",id:"c8"},{t:"dispo"},{t:"slots"},{t:"end"});
  return q;
 }
+function idx(t){var q=seq();for(var i=0;i<q.length;i++)if(q[i].t===t)return i;return 0;}
+var saveFails=0;
 function save(){
  S.ts=Date.now();ls("lutins_state_"+S.id,S);
- return DB.save(S.id,{pos:S.pos,done:S.done||0,doneAt:S.doneAt||0,datesAt:S.datesAt||0,ts:S.ts,order:S.order,flip:S.flip,a:S.a}).catch(function(){toast("Connexion capricieuse, nouvelle tentative au prochain écran");});
+ return DB.save(S.id,{v:2,pos:S.pos,done:S.done||0,doneAt:S.doneAt||0,datesAt:S.datesAt||0,ts:S.ts,order:S.order,flip:S.flip,a:S.a}).then(function(){saveFails=0;$("#warn").className="";}).catch(function(){saveFails++;if(saveFails>=2)$("#warn").className="on";});
 }
 function go(n){S.pos=Math.max(0,Math.min(seq().length-1,n));save();render();window.scrollTo(0,0);}
 function next(){go(S.pos+1);}
@@ -338,16 +396,23 @@ function vLogin(){
 }
 function vIntro(){
  var n=person(S.id).n;
- return '<div class="card quote"><h1>Ho ho ho, '+esc(n)+' !</h1>'+
- '<p>Ici l\'atelier du Père Noël, service des cadeaux en retard.</p>'+
- '<p>Notre grand registre est formel : à Noël dernier, une journée au Parc Astérix t\'a été promise. Elle n\'est jamais arrivée jusqu\'à toi. Les lutins responsables ont été privés de chocolat chaud.</p>'+
- '<p>Pour se faire pardonner, l\'atelier a réuni le cadeau de l\'an dernier et celui de cette année en un seul : un moment tous ensemble, deux fois plus beau.</p>'+
- '<p>Reste à savoir lequel. Réponds pour toi, sans copier sur ton voisin : les lutins ont mélangé les questions exprès. Certaines te paraîtront étranges, c\'est voulu.</p>'+
- '<p>Tes réponses guideront le Père Noël, mais c\'est lui qui aura le dernier mot. Reviens sur ce même lien début janvier pour découvrir ce qui t\'attend.</p>'+
- '<p>Compte 6 à 7 minutes. Tes dates restent modifiables jusqu\'au 31 décembre.</p>'+
- '<p class="sign">Les lutins du service des cadeaux en retard</p>'+
- '<button class="btn" data-act="next">C\'est parti</button></div>';
+ if(!ui.letter)return '<div class="card" style="text-align:center"><div class="k">Un pli vient d\'arriver du pôle Nord</div><div class="envelope"><div class="flap"></div><div class="to">Pour '+esc(n)+'</div><button class="seal emo" data-act="seal" aria-label="Briser le sceau">🎅</button></div><p class="hint" style="margin:18px 0 0">Touche le sceau pour ouvrir ta lettre.</p></div>';
+ var P=["Ici l'atelier du Père Noël, service des cadeaux en retard.",
+  "Notre grand registre est formel : à Noël dernier, une journée au Parc Astérix t'a été promise. Elle n'est jamais arrivée jusqu'à toi. Les lutins responsables ont été privés de chocolat chaud.",
+  "Pour se faire pardonner, l'atelier a réuni le cadeau de l'an dernier et celui de cette année en un seul : un moment tous ensemble, deux fois plus beau.",
+  "Reste à savoir lequel. Réponds pour toi, sans copier sur ton voisin : les lutins ont mélangé les questions exprès. Certaines te paraîtront étranges, c'est voulu.",
+  "Tes réponses guideront le Père Noël, mais c'est lui qui aura le dernier mot. Reviens sur ce même lien début janvier pour découvrir ce qui t'attend.",
+  "Compte 6 à 7 minutes. Tes dates restent modifiables jusqu'au 31 décembre."];
+ return '<div class="card quote letter"><h1>Ho ho ho, '+esc(n)+' !</h1>'+P.map(function(x){return '<p>'+esc(x)+'</p>';}).join("")+
+ '<p class="sign">Les lutins du service des cadeaux en retard</p><button class="btn" data-act="next" id="go">C\'est parti</button><button class="btn ghost" data-act="showall" id="skip">Tout afficher</button></div>';
 }
+function showLetter(now){
+ var els=Array.prototype.slice.call(document.querySelectorAll(".letter p, .letter #go"));
+ (showLetter.t||[]).forEach(clearTimeout);showLetter.t=[];
+ if(now||ui.letterShown){els.forEach(function(e){e.classList.add("in");});var s=$("#skip");if(s)s.style.display="none";ui.letterShown=true;return;}
+ els.forEach(function(e,i){showLetter.t.push(setTimeout(function(){e.classList.add("in");if(i===els.length-1){ui.letterShown=true;var s=$("#skip");if(s)s.style.display="none";}},350+i*1100));});
+}
+function vChap(id){var c=CHAPS[id];return '<div class="card chap"><div class="emo">'+c[0]+'</div><div class="k">'+esc(c[1])+'</div><h1>'+esc(c[2])+'</h1><div class="bubble"><b>'+esc(c[3])+'</b>'+esc(c[4])+'</div><button class="btn" data-act="next">Continuer</button></div>';}
 function vRank(id){
  var r=byId(RANKS,id),cur=S.a.rank[id]||[];
  var h='<div class="card rank"><h2>'+esc(r.q)+'</h2><p class="hint">Touche les cartes dans l\'ordre, de ta préférée à celle qui te tente le moins.</p>';
@@ -358,13 +423,25 @@ function vRank(id){
  return h+'</div>';
 }
 function vDuel(id){
- var d=byId(DUELS,id),f=S.flip[id],cur=S.a.duel[id];
- var first=f?["B",d[2]]:["A",d[1]],second=f?["A",d[1]]:["B",d[2]];
- return '<div class="card"><p class="hint">Plutôt...</p>'+
- '<button class="choice '+(cur===first[0]?"on":"")+'" data-act="duel" data-id="'+id+'" data-v="'+first[0]+'">'+esc(first[1])+'</button><div class="or">ou</div>'+
- '<button class="choice '+(cur===second[0]?"on":"")+'" data-act="duel" data-id="'+id+'" data-v="'+second[0]+'">'+esc(second[1])+'</button>'+
- '<button class="both" data-act="duel" data-id="'+id+'" data-v="=">Les deux me vont</button></div>';
+ var d=byId(DUELS,id),f=S.flip[id],e=EMO[id]||["",""];
+ var first=f?["B",d[2],e[1]]:["A",d[1],e[0]],second=f?["A",d[1],e[0]]:["B",d[2],e[1]];
+ var card=function(x){return '<div class="dcard" role="button" tabindex="0" data-duel="'+id+'" data-v="'+x[0]+'"><span class="emo">'+x[2]+'</span><span>'+esc(x[1])+'</span></div>';};
+ return '<div class="card duelwrap"><p class="hint">Plutôt... touche ou pousse ta carte préférée.</p>'+card(first)+'<div class="or">ou</div>'+card(second)+'<button class="both" data-act="duel" data-id="'+id+'" data-v="=">Les deux me vont</button></div>';
 }
+var drag=null;
+function pickCard(c){
+ if(c.dataset.busy)return;var id=c.dataset.duel,v=c.dataset.v;
+ document.querySelectorAll(".dcard").forEach(function(x){x.dataset.busy=1;x.classList.remove("drag");x.classList.add(x===c?"win":"lose");});
+ if(navigator.vibrate)navigator.vibrate(12);
+ setTimeout(function(){S.a.duel[id]=v;next();},240);
+}
+document.addEventListener("pointerdown",function(e){var c=e.target.closest&&e.target.closest(".dcard");if(!c||c.dataset.busy)return;drag={c:c,x:e.clientX,y:e.clientY,dx:0,dy:0};c.classList.add("drag");});
+document.addEventListener("pointermove",function(e){if(!drag)return;drag.dx=e.clientX-drag.x;drag.dy=e.clientY-drag.y;drag.c.style.transform="translate("+drag.dx+"px,"+drag.dy*.35+"px) rotate("+drag.dx/18+"deg)";});
+document.addEventListener("pointerup",function(){if(!drag)return;var d=drag;drag=null;d.c.classList.remove("drag");
+ var far=Math.abs(d.dx)>70,tap=Math.abs(d.dx)+Math.abs(d.dy)<10;
+ if(far){d.c.style.transform="translate("+(d.dx>0?460:-460)+"px,"+d.dy*.35+"px) rotate("+(d.dx>0?20:-20)+"deg)";pickCard(d.c);}
+ else{d.c.style.transform="";if(tap)pickCard(d.c);}});
+document.addEventListener("pointercancel",function(){if(drag){drag.c.style.transform="";drag.c.classList.remove("drag");drag=null;}});
 function vScene(id){
  var s=byId(SCENES,id),cur=S.a.scene[id],h='<div class="card"><h2>'+esc(s.q)+'</h2>';
  S.order.opts[id].forEach(function(k){var o=byId(s.o,k);h+='<button class="choice '+(cur===k?"on":"")+'" data-act="scene" data-id="'+id+'" data-v="'+k+'">'+esc(o[1])+'</button>';});
@@ -381,11 +458,11 @@ function vReds(){
  S.order.reds.forEach(function(id){var r=byId(REDS,id);h+='<label><input type="checkbox" data-red="'+id+'" '+(S.a.red[id]?"checked":"")+'><span>'+esc(r[1])+'</span></label>';});
  return h+'<button class="btn" data-act="next">Valider</button></div>';
 }
+var DLAB={n:"",f:"déjà fait",r:"j'y retournerais"};
 function vDeja(){
- var h='<div class="card"><h2>Déjà fait ?</h2><p class="hint">Pour chaque ligne, une réponse. Sans réponse, les lutins notent « jamais ».</p>';
- S.order.deja.forEach(function(id){var r=byId(DEJA,id),v=S.a.deja[id]||"";
-  h+='<div class="row"><b>'+esc(r[1])+'</b><div class="seg">'+[["n","Jamais"],["f","Déjà fait"],["r","Fait, et j\'y retournerais"]].map(function(o){return '<button data-act="deja" data-id="'+id+'" data-v="'+o[0]+'" class="'+(v===o[0]?"on":"")+'">'+o[1]+'</button>';}).join("")+'</div></div>';});
- return h+'<button class="btn" data-act="next">Valider</button></div>';
+ var h='<div class="card"><h2>Déjà fait ?</h2><p class="hint">Touche une pastille une fois si tu l\'as déjà fait, deux fois si tu y retournerais volontiers, trois fois pour annuler.</p><div class="chipset">';
+ S.order.deja.forEach(function(id){var r=byId(DEJA,id),v=S.a.deja[id]||"n";h+='<button class="chip '+v+'" data-act="dejac" data-id="'+id+'">'+esc(r[1])+'<small>'+esc(DLAB[v])+'</small></button>';});
+ return h+'</div><button class="btn" data-act="next">Valider</button></div>';
 }
 function vOpen(){
  var h='<div class="card"><h2>Trois mots pour les lutins</h2><p class="hint">Tout est facultatif.</p>';
@@ -408,9 +485,11 @@ function prefill(){
  SLOTS.forEach(function(s){if(S.a.touched[s[0]])return;var ok=!!d.months[s[2]]&&s[3].every(function(x){return !!d.days[x];});S.a.slots[s[0]]=ok?"o":"n";});
 }
 function vSlots(){
- var h='<div class="card"><h2>Et pour ces dates précises ?</h2><p class="hint">Les lutins ont prérempli d\'après tes réponses. Confirme ou corrige chaque ligne.</p>';
- SLOTS.forEach(function(s){var v=S.a.slots[s[0]]||"n";
-  h+='<div class="row"><b>'+esc(s[1])+' 2027</b><div class="seg">'+[["o","Oui"],["p","Peut-être"],["n","Non"]].map(function(o){return '<button data-act="slot" data-id="'+s[0]+'" data-v="'+o[0]+'" class="'+(v===o[0]?"on":"")+'">'+o[1]+'</button>';}).join("")+'</div></div>';});
+ var h='<div class="card"><h2>Et pour ces dates précises ?</h2><p class="hint">Les lutins ont prérempli d\'après tes réponses. Confirme ou corrige chaque ligne.</p>',cur="";
+ SLOTS.forEach(function(s){var v=S.a.slots[s[0]]||"n",m=byId(MONTHS,s[2])[1];
+  if(m!==cur){cur=m;h+='<div class="month">'+m+' 2027</div>';}
+  var lab=s[1].replace(/ (mai|juin|septembre|octobre|novembre|décembre)/g,"");
+  h+='<div class="row slot"><b>'+esc(lab)+'</b><div class="seg">'+[["o","Oui"],["p","Peut-être"],["n","Non"]].map(function(o){return '<button data-act="slot" data-id="'+s[0]+'" data-v="'+o[0]+'" class="'+(v===o[0]?"on":"")+'">'+o[1]+'</button>';}).join("")+'</div></div>';});
  return h+'<button class="btn" data-act="finish">'+(S.done?"Enregistrer mes dates":"Envoyer aux lutins")+'</button></div>';
 }
 function profile(a){
@@ -422,15 +501,23 @@ function profile(a){
  var best="explo",m=-1;Object.keys(sc).forEach(function(k){var v=sc[k]+(k==="grelot"&&sc[k]===2?.5:0);if(v>m){m=v;best=k;}});return best;
 }
 function countDone(){return PEOPLE.filter(function(p){return !p.test&&ALL[p.id]&&ALL[p.id].done;}).length;}
+function treeSvg(){
+ var ps=PEOPLE.filter(function(p){return !p.test;}),pos=[[160,92],[122,150],[198,150],[96,212],[224,212],[70,278],[160,278],[250,278]];
+ var h='<svg viewBox="0 0 320 350" role="img" aria-label="Le sapin des réponses"><polygon points="160,20 60,130 110,130 40,220 95,220 20,315 300,315 225,220 280,220 210,130 260,130" fill="#1f6a47" stroke="#0f2a22" stroke-width="3" stroke-linejoin="round"/><rect x="145" y="315" width="30" height="26" fill="#6b4226"/><polygon points="160,2 165,15 179,15 168,23 172,36 160,28 148,36 152,23 141,15 155,15" fill="#d8a531"/>';
+ ps.forEach(function(p,i){var c=pos[i%pos.length],on=ALL[p.id]&&ALL[p.id].done;
+  h+='<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+(on?15:12)+'" fill="'+(on?"#f2c14e":"#0f2a22")+'" stroke="'+(on?"#fff6d6":"#3d8a66")+'" stroke-width="3"'+(on?' class="lit"':"")+'/>'+
+   (on?'<path d="M'+(c[0]-6)+' '+c[1]+' l4 5 l8 -9" fill="none" stroke="#3a2a00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>':"")+
+   '<text x="'+c[0]+'" y="'+(c[1]+29)+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff" paint-order="stroke" stroke="#0f2a22" stroke-width="3">'+esc(p.n)+'</text>';});
+ return h+'</svg>';
+}
 function vEnd(){
- var p=PROFILES[profile(S.a)],tot=PEOPLE.filter(function(x){return !x.test;}).length;
- var h='<div class="card"><div class="profile"><span class="badge">Ton profil de Noël</span><div class="big">'+esc(p[0])+'</div><p>'+esc(p[1])+'</p></div>'+
- '<p>Merci '+esc(person(S.id).n)+'. Tes réponses sont bien arrivées à l\'atelier. Les lutins se mettent au travail.</p>'+
- '<div class="count" id="count">'+countDone()+' sur '+tot+' ont répondu</div>';
+ var p=PROFILES[profile(S.a)],tot=PEOPLE.filter(function(x){return !x.test;}).length,n=person(S.id).n;
+ var h='<div class="card"><div class="diploma"><div class="k" style="margin-top:0">Diplôme de l\'atelier des lutins</div><p class="hint" style="margin:8px 0 0">décerné à</p><div class="to">'+esc(n)+'</div><p class="hint" style="margin:6px 0 0">qui reçoit le titre de</p><div class="big">'+esc(p[0])+'</div><p style="margin:0">'+esc(p[1])+'</p><div class="stamp emo">🎖️</div><p class="hint" style="margin:0">Fait au pôle Nord, Noël 2026</p></div>'+
+ '<p style="margin-top:16px">Merci '+esc(n)+'. Tes réponses sont bien arrivées à l\'atelier.</p>'+
+ '<h2 style="margin-top:20px;text-align:center">Le sapin des réponses</h2><p class="hint" style="text-align:center">Une boule s\'allume chaque fois que quelqu\'un a terminé.</p><div id="tree">'+treeSvg()+'</div><div class="count" id="count">'+countDone()+' sur '+tot+' ont répondu</div>';
  if(isOpen())h+='<p class="hint" style="margin-top:14px">Un changement de programme ? Tes dates restent modifiables jusqu\'au 31 décembre.</p><button class="btn" data-act="editdates">Modifier mes dates</button>';
  else h+='<p class="hint" style="margin-top:14px">Les réponses sont closes. Le Père Noël délibère.</p>';
- h+='<p class="hint" style="margin-top:14px">Reviens sur ce même lien début janvier pour la révélation.</p></div>';
- return h;
+ return h+'<p class="hint" style="margin-top:14px">Reviens sur ce même lien début janvier pour la révélation.</p></div>';
 }
 function render(){
  if(location.hash==="#chef"){renderChef();return;}
@@ -438,10 +525,11 @@ function render(){
  if(!S){app.innerHTML=vLogin();var c=$("#code");if(c)c.focus();return;}
  var st=seq()[S.pos],h="";
  if(S.done&&!ui.editDates)st={t:"end"};
- if(st.t==="intro")h=vIntro();else if(st.t==="rank")h=vRank(st.id);else if(st.t==="duel")h=vDuel(st.id);else if(st.t==="scene")h=vScene(st.id);
+ if(st.t==="intro")h=vIntro();else if(st.t==="chap")h=vChap(st.id);else if(st.t==="rank")h=vRank(st.id);else if(st.t==="duel")h=vDuel(st.id);else if(st.t==="scene")h=vScene(st.id);
  else if(st.t==="sliders")h=vSliders();else if(st.t==="reds")h=vReds();else if(st.t==="deja")h=vDeja();else if(st.t==="open")h=vOpen();
  else if(st.t==="dispo")h=vDispo();else if(st.t==="slots")h=vSlots();else h=vEnd();
  app.innerHTML=(st.t==="end"?"":bar())+h+(st.t==="end"?"":backBtn());
+ if(st.t==="intro"&&ui.letter)showLetter(false);
 }
 
 /* ---------- actions ---------- */
@@ -458,6 +546,8 @@ function start(id,remote){
  var local=ls("lutins_state_"+id);
  var s=remote&&local?((remote.ts||0)>=(local.ts||0)?remote:local):(remote||local);
  S=s?norm(Object.assign({id:id},s)):blank(id);S.id=id;
+ if(S.v!==2){S.v=2;if(!S.done)S.pos=0;}
+ ui.letter=S.pos>0;ui.letterShown=S.pos>0;
  RANKS.forEach(function(r){if(!S.order.opts["rk_"+r.id])S.order.opts["rk_"+r.id]=shuffle(r.items.map(function(i){return i[0];}));});
  save();render();
 }
@@ -472,6 +562,9 @@ document.addEventListener("click",function(e){
  else if(a==="duel"){S.a.duel[id]=v;next();}
  else if(a==="scene"){S.a.scene[id]=v;next();}
  else if(a==="sliders"){document.querySelectorAll("[data-sl]").forEach(function(i){S.a.slider[i.dataset.sl]=+i.value;});next();}
+ else if(a==="seal"){ui.letter=true;if(navigator.vibrate)navigator.vibrate(20);render();}
+ else if(a==="showall")showLetter(true);
+ else if(a==="dejac"){var nv={n:"f",f:"r",r:"n"}[S.a.deja[id]||"n"];S.a.deja[id]=nv;b.className="chip "+nv;b.querySelector("small").textContent=DLAB[nv];}
  else if(a==="deja"){S.a.deja[id]=v;b.parentNode.querySelectorAll("button").forEach(function(x){x.className=x===b?"on":"";});}
  else if(a==="open"){document.querySelectorAll("[data-open]").forEach(function(t){S.a.open[t.dataset.open]=t.value.trim();});next();}
  else if(a==="nights"){S.a.dispo.nights=v;b.parentNode.querySelectorAll("button").forEach(function(x){x.className=x===b?"on":"";});}
@@ -487,7 +580,7 @@ document.addEventListener("click",function(e){
   var now=Date.now();if(!S.done){S.done=1;S.doneAt=now;}else S.datesAt=now;
   ui.editDates=false;S.pos=seq().length-1;save();ALL[S.id]=Object.assign(ALL[S.id]||{},{done:1});render();window.scrollTo(0,0);
  }
- else if(a==="editdates"){ui.editDates=true;S.pos=seq().length-3;render();window.scrollTo(0,0);}
+ else if(a==="editdates"){ui.editDates=true;S.pos=idx("dispo");render();window.scrollTo(0,0);}
  else chefAct(a,id,v);
 });
 document.addEventListener("change",function(e){
@@ -497,7 +590,9 @@ document.addEventListener("change",function(e){
  if(t.dataset.day){S.a.dispo.days[t.dataset.day]=t.checked?1:0;}
 });
 document.addEventListener("input",function(e){var t=e.target;if(t.dataset&&t.dataset.sl){var l=$("#lab_"+t.dataset.sl);if(l)l.textContent=t.value+" h";}});
-document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.id==="code")login();if(e.key==="Enter"&&e.target.id==="chefcode")chefLogin();});
+document.addEventListener("keydown",function(e){
+ if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("dcard")){e.preventDefault();pickCard(e.target);}
+ if(e.key==="Enter"&&e.target.id==="code")login();if(e.key==="Enter"&&e.target.id==="chefcode")chefLogin();});
 window.addEventListener("hashchange",render);
 
 /* ---------- calcul (page du chef) ---------- */
@@ -582,11 +677,20 @@ function renderChef(){
  app.innerHTML=h;
 }
 
+/* ---------- diagnostic ---------- */
+function diag(){
+ app.innerHTML='<div class="card"><h2>Diagnostic</h2><p id="dg">Test en cours...</p></div>';
+ if(LOCAL){$("#dg").textContent="Mode local.";return;}
+ var r=firebase.database().ref(ROOT+"/diag");var t=setTimeout(function(){$("#dg").textContent="Aucune réponse de la base après 12 secondes.";},12000);
+ r.set({t:Date.now()}).then(function(){return r.once("value");}).then(function(s){clearTimeout(t);$("#dg").textContent="Écriture et lecture OK ("+(s.val()&&s.val().t?"valeur relue":"valeur absente")+").";})
+  .catch(function(e){clearTimeout(t);$("#dg").textContent="Écriture refusée : "+(e&&e.code||e);});
+}
 /* ---------- démarrage ---------- */
 (function(){
  var s=$("#snow"),n=window.innerWidth<600?22:40,h="";for(var i=0;i<n;i++){var z=2+Math.random()*5;h+='<i style="left:'+(Math.random()*100)+'%;width:'+z+'px;height:'+z+'px;animation-duration:'+(8+Math.random()*12)+'s;animation-delay:-'+(Math.random()*20)+'s;opacity:'+(.25+Math.random()*.5)+'"></i>';}s.innerHTML=h;
+ if(/[?&]diag=1/.test(location.search)){diag();return;}
  if(location.hash==="#chef"){render();return;}
- DB.watch(function(all){ALL=all;var c=$("#count");if(c)c.textContent=countDone()+" sur "+PEOPLE.filter(function(x){return !x.test;}).length+" ont répondu";});
+ DB.watch(function(all){ALL=all;var c=$("#count");if(c)c.textContent=countDone()+" sur "+PEOPLE.filter(function(x){return !x.test;}).length+" ont répondu";var tr=$("#tree");if(tr)tr.innerHTML=treeSvg();});
  var me=ls("lutins_me");
  if(me&&person(me)){DB.get().then(function(all){ALL=all;start(me,all[me]);}).catch(function(){start(me,null);});}
  else render();
