@@ -168,6 +168,18 @@ body.chef #snd{display:none}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
 .card.end>.btn:not(.ghost){position:static;box-shadow:0 4px 0 var(--red2)}
 .bar .sl{top:-19px}
+
+.cue{position:sticky;bottom:12px;height:0;z-index:4;text-align:center;pointer-events:none}
+.cue.hi{bottom:70px}
+.cue span{display:inline-block;transform:translateY(-100%);background:var(--pine);color:#fff;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.3);animation:nudge 1.1s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(calc(-100% + 5px))}}
+#warn{font-size:13px;line-height:1.3;padding:8px 12px;margin-bottom:6px;border-radius:12px}
+.bar .sl{top:auto;bottom:3px;line-height:1}
+.rank .choice{min-height:52px;padding:10px 12px;margin-top:8px;font-size:17px}
+.rank .n{width:30px;height:30px}
+.chap{padding:18px 18px 22px}.chap .emo{font-size:clamp(40px,8vh,64px)}
+.chap h1{margin-bottom:4px}
+@media (max-height:720px){.brand span{display:none}.card{padding:16px 16px}h2{font-size:24px}}
 </style>
 </head>
 <body>
@@ -176,7 +188,7 @@ body.chef #snd{display:none}
   <div class="brand"><b>L'atelier des lutins</b><span>Service des cadeaux en retard</span></div>
   <button id="snd" class="emo" data-act="snd" aria-label="Son">🔔</button>
   <label id="hapl" aria-hidden="true" style="position:fixed;left:-200px;top:0;opacity:0;pointer-events:none"><input type="checkbox" switch tabindex="-1"></label>
-  <div id="warn">Tes réponses ne partent pas vers l'atelier pour le moment. Continue, elles restent gardées sur ce téléphone, et préviens Pierre.</div>
+  <div id="warn">Réponses non envoyées pour le moment. Continue, elles restent sur ce téléphone, et préviens Pierre.</div>
   <div id="app"><div class="card"><p>Les lutins ouvrent le grand registre...</p></div></div>
 </main>
 <div id="toast"></div>
@@ -398,15 +410,25 @@ var JB=[["E5",1],["E5",1],["E5",2],["E5",1],["E5",1],["E5",2],["E5",1],["G5",1],
 var WW=[["G4",1],["C5",1],["C5",.5],["D5",.5],["C5",.5],["B4",.5],["A4",1],["A4",1],["A4",1],["D5",1],["D5",.5],["E5",.5],["D5",.5],["C5",.5],["B4",1],["G4",1],["G4",1],["E5",1],["E5",.5],["F5",.5],["E5",.5],["D5",.5],["C5",1],["A4",1],["G4",.5],["G4",.5],["A4",1],["D5",1],["B4",1],["C5",3]];
 function music(){
  var c=au();if(!c||AU.playing||!AU.on)return;AU.playing=1;AU.mg=c.createGain();AU.mg.gain.value=.55;AU.mg.connect(AU.out);
- var songs=[[JB,.3],[WW,.42]],k=0;
- var play=function(){if(!AU.playing)return;var s=songs[k%songs.length],t=c.currentTime+.2;k++;
+ var songs=[[JB,.3],[WW,.42]],k=0;AU.nextT=-10;
+ var sched=function(){
+  if(c.state!=="running"){if(AU.on)c.resume();return;}
+  if(!AU.on||c.currentTime<AU.nextT-.4)return;
+  var s=songs[k%songs.length],t=Math.max(c.currentTime+.25,AU.nextT+2.5);k++;
   s[0].forEach(function(n){var d=n[1]*s[1],f=NOTE[n[0]];tone(f*2,t,Math.max(.6,d*1.7),"sine",.085,AU.mg);tone(f,t,Math.max(.5,d*1.4),"triangle",.045,AU.mg);t+=d;});
-  AU.timer=setTimeout(play,(t-c.currentTime+2.5)*1000);};
- play();
+  AU.nextT=t;};
+ AU.timer=setInterval(sched,400);sched();
 }
 function haptic(){try{if(navigator.vibrate){navigator.vibrate(14);return;}var l=document.getElementById("hapl");if(l)l.click();}catch(e){}}
 function burst(x,y,set){set=set||["✨","⭐","❄️"];for(var i=0;i<12;i++){var s=document.createElement("span");s.className="spark emo";s.textContent=set[i%set.length];var a=Math.random()*6.28,r=50+Math.random()*80;
  s.style.left=x+"px";s.style.top=y+"px";s.style.setProperty("--dx",Math.cos(a)*r+"px");s.style.setProperty("--dy",Math.sin(a)*r+"px");document.body.appendChild(s);setTimeout(function(e){e.remove();},800,s);}}
+function cue(cd){
+ if(!cd)return;
+ var upd=function(){var more=cd.scrollHeight-cd.clientHeight-cd.scrollTop>24,el=cd.querySelector(".cue");
+  if(more&&!el){el=document.createElement("div");el.className="cue";el.innerHTML="<span>▾ Fais défiler</span>";var bt=cd.querySelector(":scope > .btn:not(.ghost)");if(bt&&!cd.classList.contains("end")){el.classList.add("hi");cd.insertBefore(el,bt);}else cd.appendChild(el);}
+  else if(!more&&el)el.remove();};
+ cd.addEventListener("scroll",upd,{passive:true});setTimeout(upd,60);setTimeout(upd,500);
+}
 function sndIcon(){var b=document.getElementById("snd");if(b)b.textContent=AU.on?"🔔":"🔕";}
 
 /* ---------- base ---------- */
@@ -636,9 +658,11 @@ function render(){
  if(st.t==="intro")h=vIntro();else if(st.t==="chap")h=vChap(st.id);else if(st.t==="rank")h=vRank(st.id);else if(st.t==="duel")h=vDuel(st.id);else if(st.t==="scene")h=vScene(st.id);
  else if(st.t==="sliders")h=vSliders();else if(st.t==="reds")h=vReds();else if(st.t==="deja")h=vDeja();else if(st.t==="open")h=vOpen();
  else if(st.t==="dispo")h=vDispo();else if(st.t==="slots")h=vSlots();else h=vEnd();
+ var old=app.querySelector(".card"),keep=old?old.scrollTop:0;
  app.innerHTML=(st.t==="end"?"":bar())+h+(st.t==="end"?"":backBtn());
  var key=st.t+(st.id||""),same=key===ui.lastKey,cd=app.querySelector(".card");ui.lastKey=key;ui.busy=false;
- if(same&&cd)cd.style.animation="none";
+ if(same&&cd){cd.style.animation="none";cd.scrollTop=keep;}
+ cue(cd);
  if(!same){
   if(st.t==="chap"){sfx("chime");burst(window.innerWidth/2,window.innerHeight*.33,["❄️","✨","⭐"]);}
   if(st.t==="end"){PEOPLE.forEach(function(p){litBefore[p.id]=!!(ALL[p.id]&&ALL[p.id].done);});sfx("win");burst(window.innerWidth/2,window.innerHeight*.3,["🎉","✨","🎄","⭐"]);setTimeout(function(){burst(window.innerWidth*.25,window.innerHeight*.4,["🎁","✨"]);burst(window.innerWidth*.75,window.innerHeight*.4,["🎁","✨"]);},350);}
