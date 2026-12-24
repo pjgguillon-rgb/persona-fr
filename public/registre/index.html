@@ -205,6 +205,15 @@ body.chef #snd{display:none}
 .card>.btn.ghost{position:relative;z-index:4}
 .card>.btn.locked:not(.ghost){background:#d9aaa5;box-shadow:0 4px 0 #c5938d,0 -12px 14px 4px var(--cream),0 20px 0 10px var(--cream)}
 .hint.sub{font-size:13px;margin:-2px 0 8px}
+.seg.grid2{display:grid;grid-template-columns:1fr 1fr}
+.sl .st{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;background:#fbd9d5;color:#8f1c16;margin-left:4px}
+.sl .st.ok{background:#d6efdd;color:#14532d}
+.sl.todo input[type=range]{accent-color:#b9b3a6;opacity:.65}
+.card>.btn.wait:not(.ghost){background:#d9aaa5;box-shadow:0 4px 0 #c5938d,0 -12px 14px 4px var(--cream),0 20px 0 10px var(--cream)}
+.ask{background:#fff;border:2px solid var(--red);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:16px;line-height:1.4}
+.choice.dj{display:flex;align-items:center;gap:12px;text-align:left}.choice.dj .emo{font-size:24px;line-height:1;flex:none}
+.mok{display:block;width:100%;min-height:44px;margin-top:8px;border-radius:12px;border:2px solid var(--pine);background:#fff;color:var(--pine);font-weight:700;font-size:15px}
+.mok.on{background:#cdeed8;border-color:#cdeed8;color:#14532d}
 .seg.col{flex-direction:column}.seg.col button{min-height:46px;text-align:left;padding:6px 14px;font-size:15px}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px}
 .cal i{font-style:normal;font-size:11px;font-weight:700;color:var(--mute);text-align:center}
@@ -239,9 +248,9 @@ body.chef #snd{display:none}
 "use strict";
 var FIREBASE_CONFIG={apiKey:"AIzaSyDKNGLLL3Md--FWrboj2kdb2u51CVoZfLc",authDomain:"qui-a-dit-quoi.firebaseapp.com",databaseURL:"https://qui-a-dit-quoi-default-rtdb.europe-west1.firebasedatabase.app",projectId:"qui-a-dit-quoi",storageBucket:"qui-a-dit-quoi.firebasestorage.app",messagingSenderId:"906205311141",appId:"1:906205311141:web:fa2f0412241a75b1669d4c"};
 var ROOT="rooms/atelier-des-lutins-2027";
-var PEOPLE=[{"id": "marie-jeanne", "n": "Marie-Jeanne", "h": "6410a79de7851bd1b3259ae6b959c04418e7f4611fd3cb7fc12b6ceee237bd56"}, {"id": "jean-philippe", "n": "Jean-Philippe", "h": "6e438e541b5f949ec9dee85433a99b1c291685b85add2307d32797be20a2103d"}, {"id": "agathe", "n": "Agathe", "h": "6406b846f6a7c0385114a05290bb5a16ecc98132ff2a9570bf8030c1d40eb97b"}, {"id": "jonathan", "n": "Jonathan", "h": "cedbae36b8eadd3f001be8eb0514e5ede00c993b584465fa43cbef56d104e4a6"}, {"id": "chantal", "n": "Chantal", "h": "624d1438153f1e39efbb1af87d954b5fe8a07145ca1dae370742e8c07a011c68"}, {"id": "morgane", "n": "Morgane", "h": "1bada48a79b224f58b2b2dcad76d9ca71da3f9ac7a10688f7d74bb2096757c45"}, {"id": "pascaline", "n": "Pascaline", "h": "4a0be50373a24185198377565efe9b3954485ccf7793839e6278df9a553df8e0"}, {"id": "pierre", "n": "Pierre", "h": "d0bd3f2d5afc6d0872fd71bec2ce6335349b6268562f4b4a420963b6721f260e"}, {"id": "test", "n": "Test", "h": "86618a5afd4b3183c814e5a3c6e9b0bd1e57782a2bf3d6784622b5227f287908", "test": true}];
+var PEOPLE=[{"id": "marie-jeanne", "n": "Marie-Jeanne", "h": "6410a79de7851bd1b3259ae6b959c04418e7f4611fd3cb7fc12b6ceee237bd56", "g": "f"}, {"id": "jean-philippe", "n": "Jean-Philippe", "h": "6e438e541b5f949ec9dee85433a99b1c291685b85add2307d32797be20a2103d", "g": "m"}, {"id": "agathe", "n": "Agathe", "h": "6406b846f6a7c0385114a05290bb5a16ecc98132ff2a9570bf8030c1d40eb97b", "g": "f"}, {"id": "jonathan", "n": "Jonathan", "h": "cedbae36b8eadd3f001be8eb0514e5ede00c993b584465fa43cbef56d104e4a6", "g": "m"}, {"id": "chantal", "n": "Chantal", "h": "624d1438153f1e39efbb1af87d954b5fe8a07145ca1dae370742e8c07a011c68", "g": "f"}, {"id": "morgane", "n": "Morgane", "h": "1bada48a79b224f58b2b2dcad76d9ca71da3f9ac7a10688f7d74bb2096757c45", "g": "f"}, {"id": "pascaline", "n": "Pascaline", "h": "4a0be50373a24185198377565efe9b3954485ccf7793839e6278df9a553df8e0", "g": "f"}, {"id": "pierre", "n": "Pierre", "h": "d0bd3f2d5afc6d0872fd71bec2ce6335349b6268562f4b4a420963b6721f260e", "g": "m"}, {"id": "test", "n": "Test", "h": "86618a5afd4b3183c814e5a3c6e9b0bd1e57782a2bf3d6784622b5227f287908", "g": "", "test": true}];
 var CHEF_H="22496401a360769d30d8491bb052c1c538bd8672b1b361cb3558808bb30c4ea0";
-var CODES_ENC={"iv": "1e6efd72299b6cf166494357", "ct": "82e6ad32f94bfe037b95717a403580454f075ff75bcdf989dded6a61735955e8ccd50d867d5799116ff26fde75af31ec286597cdb8bcb4e8bee1b9f1af29c427960eaeca2399d64ea2a3c4408e2a4f2d9f938771f4781218dccdd93bda1325cd2b71e6b1abbb87f2fd971467eec207dfd9f663c563691adc281d18587603fe39edc264d8761e0e0b18243e0fc88fffa8553d6a8ea698a88fc661d4a3b5082d4cf0d109ebf8077a53aaa888e38e3f359bb6297baf51f855b4873d3d4d78ffba8960ffde90"};
+var CODES_ENC={"iv": "2eca8c4d90352f1a7c0b109b", "ct": "e4c60caf2534c7dea9356c370cb47eba5f5299b03e47056bfb6af6320da18b1b82814416854ed518b1f89fd355011133ba80614d850a7ffb1197ada22bee6f4f30f65233064691d4ffd93591ec2b47d570993855fd466beb3113c0baf1738313034d549dd88de910403738445bf6c4fc41a88dc83825500c45c0b30b0cee20825f39d626ab2ebe20e02613f85a0dc66376886c9b92ceebe157cae56b33afafcf7d39c8a8d380335b3bd1eeec73e2fd376d4e3ac6f1d25fa36e6f9a8d71487b1d1dcf730b"};
 var SALT="atelier-des-lutins|";
 var DEADLINE=new Date("2026-12-31T23:59:59+01:00").getTime();
 
@@ -315,9 +324,9 @@ var OPEN=[
 ];
 var MONTHS=[["m1","Janvier"],["m2","Février"],["m3","Mars"],["m4","Avril"],["m5","Mai"],["m6","Juin"],["m7","Juillet"],["m8","Août"],["m9","Septembre"],["m10","Octobre"],["m11","Novembre"],["m12","Décembre"]];
 var DAYS=[["sam","Samedi"],["dim","Dimanche"],["ven","Vendredi"],["lun","Lundi"],["sem","Mardi, mercredi ou jeudi"]];
-var NIGHTS=[["0","Aucune"],["1","1 nuit"],["2","2 nuits"],["3","3 ou plus"]];
+var NIGHTS=[["0","Aucune"],["1","1 nuit"],["2","2 nuits"],["3","3 nuits ou plus"]];
 var EARLY=["Pas de contrainte","5 h","6 h","7 h","8 h","9 h","10 h","11 h","Midi"];
-var LATE=["Pas de contrainte","Même en pleine nuit","18 h","19 h","20 h","21 h","22 h","23 h","Minuit","1 h","2 h"];
+var LATE=["Pas de contrainte","18 h","19 h","20 h","21 h","22 h","23 h","Minuit","1 h","2 h"];
 var SLOTS=[
  ["c1","Lundi 3 au mercredi 5 mai","m5",["lun","sem"],["AST"],[5,3,5]],
  ["c2","Vendredi 14 au lundi 17 mai (Pentecôte)","m5",["ven","sam","dim","lun"],["BAT","LOI"],[5,14,17]],
@@ -354,7 +363,7 @@ var CHAPS={
  c3:["🌙","Chapitre 3","Ferme les yeux","La lutine rêveuse","Quatre petites scènes. Imagine-toi dedans et choisis ce qui te ressemble."],
  c4:["🎚️","Chapitre 4","Les réglages fins","Le lutin mécanicien","Cinq curseurs à régler. Il n'y a pas de bonne position."],
  c5:["🚫","Chapitre 5","Les lignes rouges","Le lutin prudent","Dis-nous ce dont tu ne veux surtout pas. Promis, personne ne jugera."],
- c6:["🧳","Chapitre 6","Le carnet de voyage","La lutine curieuse","Tu as déjà roulé ta bosse ? Montre-nous ce que tu connais déjà."],
+ c6:["🧳","Chapitre 6","Le carnet de voyage","La lutine curieuse","Tu as déjà roulé ta bosse ? Seize lieux ou spectacles, une réponse pour chacun."],
  c7:["✉️","Chapitre 7","Trois mots","Le lutin facteur","Trois petites questions libres. Tu peux passer si tu n'as rien à ajouter."],
  c8:["📅","Dernier chapitre","Le grand agenda","La lutine horlogère","Plus que les dates. Ici tout le monde a les mêmes questions, tu peux en parler avec ton voisin."]
 };
@@ -582,7 +591,7 @@ function blank(id){
 }
 function norm(s){
  var b=blank(s.id);s.order=s.order||b.order;s.flip=s.flip||b.flip;s.a=s.a||{};
- ["rank","duel","scene","slider","red","deja","open","slots","touched","cal"].forEach(function(k){s.a[k]=s.a[k]||{};});
+ ["rank","duel","scene","slider","red","deja","open","slots","touched","cal","calok"].forEach(function(k){s.a[k]=s.a[k]||{};});
  s.a.dispo=s.a.dispo||{};s.a.dispo.months=s.a.dispo.months||{};s.a.dispo.days=s.a.dispo.days||{};s.a.dispo.avoid=s.a.dispo.avoid||{};if(s.a.dispo.days.sam==null)s.a.dispo.days.sam=1;if(s.a.dispo.days.dim==null)s.a.dispo.days.dim=1;
  ["nights","early","late","note","fl","wk","notice"].forEach(function(k){if(s.a.dispo[k]==null)s.a.dispo[k]="";});
  Object.keys(b.order).forEach(function(k){if(!s.order[k])s.order[k]=b.order[k];});
@@ -595,7 +604,9 @@ function seq(){
  S.order.duels.forEach(function(id,i){if(i===half)q.push({t:"chap",id:"c2b"});q.push({t:"duel",id:id});});
  q.push({t:"chap",id:"c3"});
  S.order.scenes.forEach(function(id){q.push({t:"scene",id:id});});
- q.push({t:"chap",id:"c4"},{t:"sliders"},{t:"chap",id:"c5"},{t:"reds"},{t:"chap",id:"c6"},{t:"deja"},{t:"chap",id:"c7"},{t:"open"},{t:"chap",id:"c8"},{t:"dispo"},{t:"slots"},{t:"end"});
+ q.push({t:"chap",id:"c4"},{t:"sliders"},{t:"chap",id:"c5"},{t:"reds"},{t:"chap",id:"c6"});
+ S.order.deja.forEach(function(id){q.push({t:"dj",id:id});});
+ q.push({t:"chap",id:"c7"},{t:"open"},{t:"chap",id:"c8"},{t:"dispo"},{t:"slots"},{t:"end"});
  return q;
 }
 function idx(t){var q=seq();for(var i=0;i<q.length;i++)if(q[i].t===t)return i;return 0;}
@@ -661,17 +672,25 @@ function vScene(id){
  S.order.opts[id].forEach(function(k){var o=byId(s.o,k);h+='<button class="choice '+(cur===k?"on":"")+'" data-act="scene" data-id="'+id+'" data-v="'+k+'">'+esc(o[1])+'</button>';});
  return h+'</div>';
 }
+function slLeft(){return SLIDERS.filter(function(x){return S.a.slider[x.id]==null;}).length;}
+function slBtn(){var f=$("[data-act=sliders]");if(!f)return;var n=slLeft();f.textContent=n?"Encore "+n+" curseur"+(n>1?"s":"")+" à régler":"Valider";f.classList.toggle("wait",n>0);}
+function slSet(t){var id=t.dataset.sl,sd=byId(SLIDERS,id);S.a.slider[id]=+t.value;var box=t.closest(".sl");if(box){box.classList.remove("todo");var st=box.querySelector(".st");if(st){st.textContent=sd.unit?t.value+sd.unit:"✓ réglé";st.className="st ok";}}slBtn();}
 function vSliders(){
- var h='<div class="card"><h2>Cinq curseurs à régler</h2><p class="hint">Glisse chaque curseur là où tu te reconnais.</p>';
- S.order.sliders.forEach(function(id){var s=byId(SLIDERS,id),v=S.a.slider[id];if(v==null)v=s.def;
-  h+='<div class="sl"><b>'+esc(s.q)+(s.unit?' <span class="badge" id="lab_'+id+'">'+v+s.unit+'</span>':"")+'</b><input type="range" min="'+s.min+'" max="'+s.max+'" step="1" value="'+v+'" data-sl="'+id+'"><div class="ends"><span>'+esc(s.a)+'</span><span>'+esc(s.b)+'</span></div></div>';});
- return h+'<button class="btn" data-act="sliders">Valider</button></div>';
+ var h='<div class="card"><h2>Cinq curseurs à régler</h2><p class="hint">Glisse chaque curseur là où tu te reconnais. Si sa position te convient déjà, touche-le simplement : il faut passer sur les cinq.</p>';
+ S.order.sliders.forEach(function(id){var s=byId(SLIDERS,id),set=S.a.slider[id]!=null,v=set?S.a.slider[id]:s.def;
+  h+='<div class="sl'+(set?"":" todo")+'"><b>'+esc(s.q)+' <span class="st'+(set?" ok":"")+'">'+(set?(s.unit?v+s.unit:"✓ réglé"):"à régler")+'</span></b><input type="range" min="'+s.min+'" max="'+s.max+'" step="1" value="'+v+'" data-sl="'+id+'"><div class="ends"><span>'+esc(s.a)+'</span><span>'+esc(s.b)+'</span></div></div>';});
+ var n=slLeft();
+ return h+'<button class="btn'+(n?" wait":"")+'" data-act="sliders">'+(n?"Encore "+n+" curseur"+(n>1?"s":"")+" à régler":"Valider")+'</button></div>';
 }
+
 function vReds(){
- var h='<div class="card checks"><h2>Tes lignes rouges</h2><p class="hint">Coche ce dont tu ne veux surtout pas. Tu peux ne rien cocher.</p>';
+ var g=(person(S.id)||{}).g,sur=g==="f"?"sûre":g==="m"?"sûr":"sûr(e)";
+ var h='<div class="card checks"><h2>Tes lignes rouges</h2><p class="hint">Coche ce dont tu ne veux surtout pas.</p>';
  S.order.reds.forEach(function(id){var r=byId(REDS,id);h+='<label><input type="checkbox" data-red="'+id+'" '+(S.a.red[id]?"checked":"")+'><span>'+esc(r[1])+'</span></label>';});
- return h+'<button class="btn" data-act="next">Valider</button></div>';
+ if(ui.redAsk)return h+'<div class="ask"><b>Tu es '+sur+' ?</b> Tu n\'as vraiment aucune ligne rouge ?</div><button class="btn" data-act="redsyes">Oui, aucune ligne rouge</button><button class="btn ghost" data-act="redsno">Je regarde encore</button></div>';
+ return h+'<button class="btn" data-act="reds">Valider</button></div>';
 }
+
 var DLAB={n:"",f:"",r:""};
 function vDeja(){
  var h='<div class="card"><h2>Déjà fait ?</h2><p class="hint">Une réponse par ligne. Sans réponse, les lutins notent « jamais ».</p>';
@@ -679,6 +698,9 @@ function vDeja(){
   h+='<div class="row"><b>'+esc(r[1])+'</b><div class="seg">'+[["n","Jamais"],["f","Déjà fait"],["r","Fait, et j\'y retournerais"]].map(function(o){return '<button data-act="deja" data-id="'+id+'" data-v="'+o[0]+'" class="'+(v===o[0]?"on":"")+'">'+o[1]+'</button>';}).join("")+'</div></div>';});
  return h+'<button class="btn" data-act="next">Valider</button></div>';
 }
+function vDj(id){var r=byId(DEJA,id),k=S.order.deja.indexOf(id)+1,cur=S.a.deja[id]||"";
+ var o=[["n","🆕","Jamais"],["f","✅","Déjà fait, et pas spécialement envie de le refaire"],["r","🔁","Déjà fait, et j'y retournerais"]];
+ return '<div class="card"><div class="k" style="margin:0;text-align:center">Carnet de voyage · '+k+' sur '+S.order.deja.length+'</div><h2 style="text-align:center;margin:6px 0 12px">'+esc(r[1])+'</h2>'+o.map(function(x){return '<button class="choice dj '+(cur===x[0]?"on":"")+'" data-act="dj" data-id="'+id+'" data-v="'+x[0]+'"><span class="emo">'+x[1]+'</span><span>'+esc(x[2])+'</span></button>';}).join("")+'</div>';}
 function vOpen(){
  var h='<div class="card"><h2>Trois mots pour les lutins</h2><p class="hint">Tout est facultatif.</p>';
  OPEN.forEach(function(o){h+='<label class="q" for="'+o[0]+'">'+esc(o[1])+'</label><textarea id="'+o[0]+'" data-open="'+o[0]+'" maxlength="600">'+esc(S.a.open[o[0]]||"")+'</textarea>';});
@@ -695,9 +717,9 @@ function vDispo(){
  h+='<label class="q">Peux-tu poser un vendredi ou un lundi ?</label>'+seg3("fl",d.fl);
  h+='<label class="q">Peux-tu poser deux ou trois jours en pleine semaine ?</label>'+seg3("wk",d.wk);
  h+='<label class="q" for="notice">Combien de temps à l\'avance dois-tu poser tes congés ?</label>'+sel("notice",NOTICE,d.notice);
- h+='<label class="q">Au maximum, combien de nuits d\'affilée peux-tu t\'absenter ?</label><p class="hint sub">Donne ton maximum : si tu réponds 2 nuits, une seule te va aussi.</p><div class="seg">'+NIGHTS.map(function(n){return '<button data-act="nights" data-v="'+n[0]+'" class="'+(d.nights===n[0]?"on":"")+'">'+n[1]+'</button>';}).join("")+'</div>';
+ h+='<label class="q">Combien de nuits d\'affilée peux-tu t\'absenter ?</label><p class="hint sub">Touche le plus grand nombre possible pour toi : les nombres plus petits se cochent tout seuls.</p><div class="seg grid2">'+NIGHTS.map(function(n){var nv=d.nights===""?-1:+d.nights,x=+n[0];return '<button data-act="nights" data-v="'+n[0]+'" class="'+((nv===0?x===0:(x>=1&&x<=nv))?"on":"")+'">'+n[1]+'</button>';}).join("")+'</div>';
  h+='<label class="q" for="early">Pour une sortie à la journée, tu peux partir au plus tôt à...</label>'+sel("early",EARLY,d.early);
- h+='<label class="q" for="late">Et tu dois être rentré au plus tard à...</label>'+sel("late",LATE,d.late);
+ h+='<label class="q" for="late">Et tu dois être de retour au plus tard à...</label>'+sel("late",LATE,d.late);
  h+='<label class="q" for="note">Une précision sur tes dates ? (facultatif)</label><textarea id="note" maxlength="400" placeholder="Exemple : je ne connais pas encore mon planning de juin">'+esc(d.note)+'</textarea>';
  return h+'<button class="btn" data-act="dispo">Voir mon calendrier</button></div>';
 }
@@ -719,10 +741,13 @@ function prefill(){
  SLOTS.forEach(function(s){if(S.a.touched[s[0]])return;var ok=!!d.months[s[2]]&&s[3].every(function(x){return !!d.days[x];});S.a.slots[s[0]]=ok?"o":"n";});
 }
 function calCell(a,k,d){var st=calState(a,k);return '<button class="cd '+st+(STAR[k]?" star":"")+'" data-act="cal" data-id="'+k+'" aria-label="'+dayName(k)+', '+CLAB[st]+'">'+d+'</button>';}
+function calLeft(){return CALM.filter(function(m){return !S.a.calok["m"+m];}).length;}
+function calBtn(){var f=$("[data-act=finish]");if(!f)return;var n=calLeft();f.textContent=n?"Encore "+n+" mois à vérifier":(S.done?"Enregistrer mes dates":"Envoyer aux lutins");f.classList.toggle("wait",n>0);}
 function vSlots(){
- norm(S);var a=S.a,h='<div class="card"><h2>Ton calendrier 2027</h2><p class="hint">Les lutins l\'ont colorié d\'après tes réponses. Touche un jour pour le changer : libre, peut-être, pas libre. Vérifie surtout les jours marqués d\'une étoile, les lutins y ont une idée.</p><div class="legend"><span class="lg o">Libre</span><span class="lg p">Peut-être</span><span class="lg n">Pas libre</span><span class="lg st">★ à vérifier</span></div>';
- CALM.forEach(function(m){h+=monthGrid(m,function(k,d){return calCell(a,k,d);});});
- return h+'<button class="btn" data-act="finish">'+(S.done?"Enregistrer mes dates":"Envoyer aux lutins")+'</button></div>';
+ norm(S);var a=S.a,h='<div class="card"><h2>Ton calendrier 2027</h2><p class="hint">Les lutins l\'ont colorié d\'après tes réponses. Touche un jour pour le changer : libre, peut-être, pas libre. Vérifie surtout les jours marqués d\'une étoile, les lutins y ont une idée. Quand un mois est juste, touche le bouton placé dessous pour le valider.</p><div class="legend"><span class="lg o">Libre</span><span class="lg p">Peut-être</span><span class="lg n">Pas libre</span><span class="lg st">★ à vérifier</span></div>';
+ CALM.forEach(function(m){h+=monthGrid(m,function(k,d){return calCell(a,k,d);},function(mm){var ok=a.calok["m"+mm];return '<button class="mok'+(ok?" on":"")+'" data-act="calok" data-id="m'+mm+'">'+(ok?"✓ "+MN[mm]+" vérifié":"C\'est bon pour "+MN[mm].toLowerCase())+'</button>';});});
+ var nl=calLeft();
+ return h+'<button class="btn'+(nl?" wait":"")+'" data-act="finish">'+(nl?"Encore "+nl+" mois à vérifier":(S.done?"Enregistrer mes dates":"Envoyer aux lutins"))+'</button></div>';
 }
 function profile(a){
  var real=DUELS.filter(function(d){return d[0][0]==="d";}),eq=real.filter(function(d){return a.duel[d[0]]==="=";}).length;
@@ -786,7 +811,7 @@ function render(){
  var st=seq()[S.pos],h="";
  if(S.done&&!ui.editDates)st={t:"end"};
  if(st.t==="intro")h=vIntro();else if(st.t==="chap")h=vChap(st.id);else if(st.t==="rank")h=vRank(st.id);else if(st.t==="duel")h=vDuel(st.id);else if(st.t==="scene")h=vScene(st.id);
- else if(st.t==="sliders")h=vSliders();else if(st.t==="reds")h=vReds();else if(st.t==="deja")h=vDeja();else if(st.t==="open")h=vOpen();
+ else if(st.t==="sliders")h=vSliders();else if(st.t==="reds")h=vReds();else if(st.t==="deja")h=vDeja();else if(st.t==="dj")h=vDj(st.id);else if(st.t==="open")h=vOpen();
  else if(st.t==="dispo")h=vDispo();else if(st.t==="slots")h=vSlots();else h=vEnd();
  var old=app.querySelector(".card"),keep=old?old.scrollTop:0;
  app.innerHTML=(st.t==="end"?"":bar())+h+(st.t==="end"?"":backBtn());
@@ -824,11 +849,16 @@ document.addEventListener("click",function(e){
  if(!b)return;var a=b.dataset.act,id=b.dataset.id,v=b.dataset.v;
  if(b.classList.contains("locked")){var lc=b.closest(".card");if(lc)lc.scrollBy({top:lc.clientHeight*.75,behavior:"smooth"});sfx("tick");return;}
  if(a==="snd"){AU.on=!AU.on;ls("lutins_sound",AU.on?1:0);au();if(AU.out)AU.out.gain.value=AU.on?1:0;if(AU.on){AU.started=1;music();sfx("tick");}sndIcon();return;}
- if(a==="next"||a==="back"||a==="sliders"||a==="open"||a==="dispo"||a==="scene")sfx("tick");
+ if(a==="next"||a==="back"||a==="sliders"||a==="open"||a==="dispo"||a==="scene"||a==="dj")sfx("tick");
  if(a==="pick"){ui.pick=id;ui.err="";render();}
  else if(a==="unpick"){ui.pick=null;ui.err="";render();}
  else if(a==="login")login();
  else if(a==="next")next();
+ else if(a==="reds"){if(!Object.keys(S.a.red).some(function(k){return S.a.red[k];})){ui.redAsk=1;render();var rc=app.querySelector(".card");if(rc)rc.scrollTop=rc.scrollHeight;return;}ui.redAsk=0;next();}
+ else if(a==="redsyes"){ui.redAsk=0;next();}
+ else if(a==="redsno"){ui.redAsk=0;render();var rc2=app.querySelector(".card");if(rc2)rc2.scrollTop=0;}
+ else if(a==="dj"){haptic();S.a.deja[id]=v;next();}
+ else if(a==="calok"){haptic();sfx("tick");S.a.calok[id]=1;b.className="mok on";b.textContent="✓ "+MN[+id.slice(1)]+" vérifié";calBtn();}
  else if(a==="back")go(S.pos-1);
  else if(a==="rank"){haptic();sfx("tick");var cur=S.a.rank[id]||[];var k=cur.indexOf(v);if(k>=0)cur.splice(k,1);else cur.push(v);S.a.rank[id]=cur;render();}
  else if(a==="rankreset"){S.a.rank[id]=[];render();}
@@ -839,7 +869,7 @@ document.addEventListener("click",function(e){
   setTimeout(function(){S.a.duel[id]=v;next();},420);
  }
  else if(a==="scene"){haptic();S.a.scene[id]=v;next();}
- else if(a==="sliders"){document.querySelectorAll("[data-sl]").forEach(function(i){S.a.slider[i.dataset.sl]=+i.value;});next();}
+ else if(a==="sliders"){if(slLeft()){toast("Touche chaque curseur, même si sa position te convient");return;}next();}
  else if(a==="seal"){
   if(ui.busy)return;ui.busy=true;AU.started=1;au();haptic();sfx("seal");music();
   var en=app.querySelector(".envelope");if(en)en.classList.add("open");var rs=b.getBoundingClientRect();burst(rs.left+rs.width/2,rs.top+rs.height/2,["✨","❄️","⭐","🎄"]);
@@ -849,7 +879,7 @@ document.addEventListener("click",function(e){
  else if(a==="dejac"){var nv={n:"f",f:"r",r:"n"}[S.a.deja[id]||"n"];S.a.deja[id]=nv;b.className="chip "+nv;b.querySelector("small").textContent=DLAB[nv];}
  else if(a==="deja"){haptic();S.a.deja[id]=v;b.parentNode.querySelectorAll("button").forEach(function(x){x.className=x===b?"on":"";});}
  else if(a==="open"){document.querySelectorAll("[data-open]").forEach(function(t){S.a.open[t.dataset.open]=t.value.trim();});next();}
- else if(a==="nights"){haptic();S.a.dispo.nights=v;b.parentNode.querySelectorAll("button").forEach(function(x){x.className=x===b?"on":"";});}
+ else if(a==="nights"){haptic();S.a.dispo.nights=v;var nv=+v;b.parentNode.querySelectorAll("button").forEach(function(x){var xv=+x.dataset.v;x.className=(nv===0?xv===0:(xv>=1&&xv<=nv))?"on":"";});}
  else if(a==="fl"||a==="wk"){haptic();S.a.dispo[a]=v;b.parentNode.querySelectorAll("button").forEach(function(x){x.className=x===b?"on":"";});}
  else if(a==="cal"){haptic();sfx("tick");var nx={o:"p",p:"n",n:"o"}[calState(S.a,id)];S.a.cal[id]=nx;b.className="cd "+nx+(STAR[id]?" star":"");b.setAttribute("aria-label",dayName(id)+", "+CLAB[nx]);}
  else if(a==="dispo"){
@@ -860,6 +890,7 @@ document.addEventListener("click",function(e){
  }
  else if(a==="slot"){haptic();S.a.slots[id]=v;S.a.touched[id]=1;b.parentNode.querySelectorAll("button").forEach(function(x){x.className=x===b?"on":"";});}
  else if(a==="finish"){
+  if(calLeft()){toast("Valide chaque mois avec le bouton placé sous son calendrier");return;}
   if(!isOpen()){toast("Les réponses sont closes");ui.editDates=false;render();return;}
   var now=Date.now();if(!S.done){S.done=1;S.doneAt=now;}else S.datesAt=now;
   ui.editDates=false;S.pos=seq().length-1;save();ALL[S.id]=Object.assign(ALL[S.id]||{},{done:1});render();window.scrollTo(0,0);
@@ -869,11 +900,11 @@ document.addEventListener("click",function(e){
 });
 document.addEventListener("change",function(e){
  var t=e.target;if(!S)return;
- if(t.dataset.red){S.a.red[t.dataset.red]=t.checked?1:0;}
+ if(t.dataset.red){S.a.red[t.dataset.red]=t.checked?1:0;if(ui.redAsk){ui.redAsk=0;render();}}
  if(t.dataset.avoid){S.a.dispo.avoid[t.dataset.avoid]=t.checked?1:0;}
  if(t.dataset.day){S.a.dispo.days[t.dataset.day]=t.checked?1:0;}
 });
-document.addEventListener("input",function(e){var t=e.target;if(t.dataset&&t.dataset.sl){var l=$("#lab_"+t.dataset.sl);if(l)l.textContent=t.value+" h";}});
+["input","change","click"].forEach(function(ev){document.addEventListener(ev,function(e){var t=e.target;if(t&&t.dataset&&t.dataset.sl&&S)slSet(t);});});
 document.addEventListener("keydown",function(e){
  if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("dcard")){e.preventDefault();pickCard(e.target);}
  if(e.key==="Enter"&&e.target.id==="code")login();if(e.key==="Enter"&&e.target.id==="chefcode")chefLogin();});
@@ -999,7 +1030,7 @@ function renderChef(){
   var D={},N=done.length;done.forEach(function(id){D[id]=AN[id].dispo;});
   var chips=function(list,field){return list.map(function(m){var c=done.filter(function(id){return D[id][field][m[0]];}).length;return '<span class="pill '+(c===N?"green":c>=N-1&&N>1?"amber":"grey")+'">'+esc(m[1])+' '+c+'/'+N+'</span>';}).join(" ");};
   var nmin=Math.min.apply(null,done.map(function(id){return D[id].nights===""?0:+D[id].nights;})),nlim=done.filter(function(id){return (D[id].nights===""?0:+D[id].nights)===nmin;}).map(nm);
-  var ei=function(id){return Math.max(0,EARLY.indexOf(D[id].early));},li=function(id){var k=LATE.indexOf(D[id].late);return k<2?99:k;};
+  var ei=function(id){return Math.max(0,EARLY.indexOf(D[id].early));},li=function(id){var k=LATE.indexOf(D[id].late);return k<1?99:k;};
   var emax=Math.max.apply(null,done.map(ei)),lmin=Math.min.apply(null,done.map(li));
   h+='</div><div class="card"><h2>Disponibilités du groupe</h2><p class="hint">Ce qui vaut pour les '+N+' personne(s) prise(s) en compte. En vert, tout le monde ; en jaune, il manque une personne.</p>';
   h+='<div class="cl"><div class="top"><b>Mois</b></div><div class="sub">'+chips(MONTHS,"months")+'</div></div>';
