@@ -250,7 +250,7 @@ var FIREBASE_CONFIG={apiKey:"AIzaSyDKNGLLL3Md--FWrboj2kdb2u51CVoZfLc",authDomain
 var ROOT="rooms/atelier-des-lutins-2027";
 var PEOPLE=[{"id": "marie-jeanne", "n": "Marie-Jeanne", "h": "6410a79de7851bd1b3259ae6b959c04418e7f4611fd3cb7fc12b6ceee237bd56", "g": "f"}, {"id": "jean-philippe", "n": "Jean-Philippe", "h": "6e438e541b5f949ec9dee85433a99b1c291685b85add2307d32797be20a2103d", "g": "m"}, {"id": "agathe", "n": "Agathe", "h": "6406b846f6a7c0385114a05290bb5a16ecc98132ff2a9570bf8030c1d40eb97b", "g": "f"}, {"id": "jonathan", "n": "Jonathan", "h": "cedbae36b8eadd3f001be8eb0514e5ede00c993b584465fa43cbef56d104e4a6", "g": "m"}, {"id": "chantal", "n": "Chantal", "h": "624d1438153f1e39efbb1af87d954b5fe8a07145ca1dae370742e8c07a011c68", "g": "f"}, {"id": "morgane", "n": "Morgane", "h": "1bada48a79b224f58b2b2dcad76d9ca71da3f9ac7a10688f7d74bb2096757c45", "g": "f"}, {"id": "pascaline", "n": "Pascaline", "h": "4a0be50373a24185198377565efe9b3954485ccf7793839e6278df9a553df8e0", "g": "f"}, {"id": "pierre", "n": "Pierre", "h": "d0bd3f2d5afc6d0872fd71bec2ce6335349b6268562f4b4a420963b6721f260e", "g": "m"}, {"id": "test", "n": "Test", "h": "86618a5afd4b3183c814e5a3c6e9b0bd1e57782a2bf3d6784622b5227f287908", "g": "", "test": true}];
 var CHEF_H="22496401a360769d30d8491bb052c1c538bd8672b1b361cb3558808bb30c4ea0";
-var CODES_ENC={"iv": "88ecaca7064cef4bef5487ce", "ct": "c08b5d79ffbb4e23d01e1c36ef0f9ba8c157c580d47ea5ebe1464fdcefa863d52840409852aa10b5e38620275997aa6fd55fe182baf5ba99c49c91058401d774829c83c436f49a98261f257b7fe60a4eac8a1538fb728782e593d90458d8398b4b2ea216b5fc6e60ccd8d6ccebf1e5454ebd98097a22f411327287a810ce4800c2ad99559d1a153aeaa511f767550c254b8c2a38f30b341a3219046d359be56c3783eca657244ff95c88b5690b3c119171346983b789f2659981b7775745c25e0a7ea70e"};
+var CODES_ENC={"iv": "8cf93cde25dd9ae5a57a9770", "ct": "29945ed1449c33b747891a713ecb6c73850994c33957850bfffd0f0c1a7875d0685b5b119ce294a5752d51667dd4096387c864a1c0a5c3ea384c97d88f60cf290556b4c66810f9159d03a324c7a7b42b627d93802996d9dcbd71e2c47f952b531be0efd987eaa0707402a1b2a0bbeafdb8c7bc794a0b001581877376786a0f23b81b484ea0cd967f6ed29d7f21241bf2d1908409b63fa731c5a63c7656b5381770ff2da72dfc2ea7c8d285e4f46f156b9a2bcf08d452e3fd498ca6eb259f8de742184d1a"};
 var SALT="atelier-des-lutins|";
 var DEADLINE=new Date("2026-12-31T23:59:59+01:00").getTime();
 
@@ -837,6 +837,8 @@ function login(){
 }
 function start(id,remote){
  var local=ls("lutins_state_"+id);
+ /* compte d'essai : s'il a été effacé depuis la page de résultats, on repart de zéro même si cet appareil en garde une copie */
+ if(person(id)&&person(id).test&&!remote){local=null;ls("lutins_state_"+id,null);}
  var s=remote&&local?((remote.ts||0)>=(local.ts||0)?remote:local):(remote||local);
  S=norm(s?Object.assign({id:id},s):blank(id));S.id=id;
  if(S.v!==2){S.v=2;if(!S.done)S.pos=0;}
