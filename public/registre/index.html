@@ -250,7 +250,7 @@ var FIREBASE_CONFIG={apiKey:"AIzaSyDKNGLLL3Md--FWrboj2kdb2u51CVoZfLc",authDomain
 var ROOT="rooms/atelier-des-lutins-2027";
 var PEOPLE=[{"id": "marie-jeanne", "n": "Marie-Jeanne", "h": "6410a79de7851bd1b3259ae6b959c04418e7f4611fd3cb7fc12b6ceee237bd56", "g": "f"}, {"id": "jean-philippe", "n": "Jean-Philippe", "h": "6e438e541b5f949ec9dee85433a99b1c291685b85add2307d32797be20a2103d", "g": "m"}, {"id": "agathe", "n": "Agathe", "h": "6406b846f6a7c0385114a05290bb5a16ecc98132ff2a9570bf8030c1d40eb97b", "g": "f"}, {"id": "jonathan", "n": "Jonathan", "h": "cedbae36b8eadd3f001be8eb0514e5ede00c993b584465fa43cbef56d104e4a6", "g": "m"}, {"id": "chantal", "n": "Chantal", "h": "624d1438153f1e39efbb1af87d954b5fe8a07145ca1dae370742e8c07a011c68", "g": "f"}, {"id": "morgane", "n": "Morgane", "h": "1bada48a79b224f58b2b2dcad76d9ca71da3f9ac7a10688f7d74bb2096757c45", "g": "f"}, {"id": "pascaline", "n": "Pascaline", "h": "4a0be50373a24185198377565efe9b3954485ccf7793839e6278df9a553df8e0", "g": "f"}, {"id": "pierre", "n": "Pierre", "h": "d0bd3f2d5afc6d0872fd71bec2ce6335349b6268562f4b4a420963b6721f260e", "g": "m"}, {"id": "test", "n": "Test", "h": "86618a5afd4b3183c814e5a3c6e9b0bd1e57782a2bf3d6784622b5227f287908", "g": "", "test": true}];
 var CHEF_H="22496401a360769d30d8491bb052c1c538bd8672b1b361cb3558808bb30c4ea0";
-var CODES_ENC={"iv": "4957713e134816b3b5aad3e7", "ct": "1b372ebd9e57635013648925ba2e72f77972503be0b34726f387a915d738acb161512977bdd9f13d698c69d94e7641b775b81b4a1168012fdf1d340b8bba4a95870dfe09af7208c828ed693e192b1d11eced3981865a96c94fa2f1f9152251457e0b93b08bf559968016b08c4557f33bd8ff92fb4f47f6109beaeae010ab347b801bb724f9c5377d21f46092ac840fdd95fe3fa47afdcebbfa5edd89ad69951e0cbec49b746edc8af04eacc0a3c84033d3b6a966b92bbf88aa93ddf825e6a80524d199b0"};
+var CODES_ENC={"iv": "88ecaca7064cef4bef5487ce", "ct": "c08b5d79ffbb4e23d01e1c36ef0f9ba8c157c580d47ea5ebe1464fdcefa863d52840409852aa10b5e38620275997aa6fd55fe182baf5ba99c49c91058401d774829c83c436f49a98261f257b7fe60a4eac8a1538fb728782e593d90458d8398b4b2ea216b5fc6e60ccd8d6ccebf1e5454ebd98097a22f411327287a810ce4800c2ad99559d1a153aeaa511f767550c254b8c2a38f30b341a3219046d359be56c3783eca657244ff95c88b5690b3c119171346983b789f2659981b7775745c25e0a7ea70e"};
 var SALT="atelier-des-lutins|";
 var DEADLINE=new Date("2026-12-31T23:59:59+01:00").getTime();
 
@@ -911,10 +911,27 @@ document.addEventListener("keydown",function(e){
 window.addEventListener("hashchange",render);
 
 /* ---------- calcul (page du chef) ---------- */
+/* Référence : la note brute de chaque proposition chez des répondants tirés au hasard.
+   On note ensuite chacun par rapport à cette référence, pour qu'aucune proposition ne parte avec de l'avance. */
+var BASE=null,BASING=false;
+function baseStats(){BASING=true;var seed=20261227,rnd=function(){seed=(seed*16807)%2147483647;return seed/2147483647;},pick=function(l){return l[Math.floor(rnd()*l.length)];},
+  mix=function(l){l=l.slice();for(var i=l.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1)),t=l[i];l[i]=l[j];l[j]=t;}return l;},sum={},sq={},N=800,all=[];
+ PK.forEach(function(p){sum[p]=0;sq[p]=0;});
+ for(var n=0;n<N;n++){var a={rank:{},duel:{},scene:{},slider:{},red:{},deja:{},dispo:{nights:""}};
+  DUELS.forEach(function(d){a.duel[d[0]]=pick(["A","B","A","B","="]);});RANKS.forEach(function(r){a.rank[r.id]=mix(r.items.map(function(x){return x[0];}));});
+  SCENES.forEach(function(sc){a.scene[sc.id]=pick(sc.o)[0];});SLIDERS.forEach(function(sl){a.slider[sl.id]=Math.round(sl.min+rnd()*(sl.max-sl.min));});
+  var o=scoreOne(a),row={};PK.forEach(function(p){row[p]=o[p].sc;sum[p]+=o[p].sc;sq[p]+=o[p].sc*o[p].sc;});all.push(row);}
+ var B={};PK.forEach(function(p){var m=sum[p]/N,v=sq[p]/N-m*m;B[p]={m:m,s:Math.sqrt(v)||1};});
+ /* une proposition à plusieurs versions ne doit pas gagner plus souvent parce qu'elle a plus de versions : on note sa meilleure version par rapport à ce que vaut, au hasard, la meilleure de ses versions */
+ B._g={};Object.keys(GRP).forEach(function(gk){var vs=PK.filter(function(p){return PROPS[p].grp===gk;}),sm=0,s2=0;
+  all.forEach(function(row){var mx=Math.max.apply(null,vs.map(function(p){return (row[p]-B[p].m)/B[p].s;}));sm+=mx;s2+=mx*mx;});
+  var m=sm/N;B._g[gk]={m:m,s:Math.sqrt(s2/N-m*m)||1};});
+ BASE=B;BASING=false;}
 function scoreOne(a){
+ if(!BASE&&!BASING)baseStats();
  var sc={},flags={};PK.forEach(function(p){sc[p]=0;flags[p]={block:[],warn:[]};});
  var add=function(list,v){(list||[]).forEach(function(p){sc[p]+=v;});};
- Object.keys(GD).forEach(function(id){var v=a.duel[id];if(v==="A")add(GD[id][0],1);else if(v==="B")add(GD[id][1],1);});
+ Object.keys(GD).forEach(function(id){var v=a.duel[id];if(v==="A"){add(GD[id][0],1);add(GD[id][1],-1);}else if(v==="B"){add(GD[id][1],1);add(GD[id][0],-1);}});
  var rd=a.rank.duree||[];rd.forEach(function(k,i){var pts=[4,2,0][i]||0;var n={j:0,n1:1,n2:2}[k];PK.forEach(function(p){if(PROPS[p].nights===n)sc[p]+=pts;});});
  (a.rank.ingr||[]).forEach(function(k,i){add(GI[k],[3,2,1,0,0][i]||0);});
  (a.rank.saison||[]).forEach(function(k,i){add(GS[k],[1,.5,0][i]||0);});
@@ -926,8 +943,11 @@ function scoreOne(a){
  Object.keys(GX).forEach(function(id){if(a.deja[id]==="f"){var g=GX[id];exl([g[0]]).forEach(function(p){sc[p]-=g[1];flags[p].warn.push("déjà fait : "+byId(DEJA,id)[1]);});}});
  var n=a.dispo&&a.dispo.nights!==""?+a.dispo.nights:null;
  if(n!=null)PK.forEach(function(p){if(PROPS[p].nights>n)flags[p].block.push("ne peut s'absenter que "+n+" nuit"+(n>1?"s":""));});
- var vals=PK.map(function(p){return sc[p];}),mx=Math.max.apply(null,vals),mn=Math.min.apply(null,vals),out={};
- PK.forEach(function(p){var pct=mx===mn?50:Math.round(100*(sc[p]-mn)/(mx-mn));out[p]={raw:Math.round(sc[p]*10)/10,pct:flags[p].block.length?0:pct,free:pct,block:flags[p].block,warn:flags[p].warn};});
+ var z={};PK.forEach(function(p){z[p]=BASE?(sc[p]-BASE[p].m)/BASE[p].s:sc[p];});
+ if(BASE)Object.keys(BASE._g).forEach(function(gk){var vs=PK.filter(function(p){return PROPS[p].grp===gk;}),mxv=Math.max.apply(null,vs.map(function(p){return z[p];})),zg=(mxv-BASE._g[gk].m)/BASE._g[gk].s;vs.forEach(function(p){z[p]=zg-(mxv-z[p]);});});
+ var vals=PK.map(function(p){return z[p];}),mx=Math.max.apply(null,vals),mn=Math.min.apply(null,vals),out={};
+ var cdf=function(x){var t=1/(1+.3275911*Math.abs(x)/Math.SQRT2),e=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x/2);return x>=0?.5*(1+e):.5*(1-e);};
+ PK.forEach(function(p){var pct=BASE?Math.round(100*cdf(z[p])):(mx===mn?50:Math.round(100*(z[p]-mn)/(mx-mn)));out[p]={raw:Math.round(z[p]*10)/10,sc:sc[p],pct:flags[p].block.length?0:pct,free:pct,block:flags[p].block,warn:flags[p].warn};});
  return out;
 }
 function group(ids){
@@ -1006,7 +1026,7 @@ function renderChef(){
  if(tab==="rank"){
   var key=chef.sort||"mean",line=function(r,rank,small){
    return '<div class="top"><b>'+(rank?rank+'. ':"")+esc(PROPS[r.p].n)+'</b><span class="sc'+(small?" sm2":"")+'">'+r[key]+'</span></div><div class="meter"><i style="width:'+r[key]+'%"></i></div><div class="sub">Moyenne <b>'+r.mean+'</b> · note la plus basse <b>'+r.min+'</b>'+(first[r.p]?' · premier choix de '+first[r.p]+' personne(s)':"")+(r.blocked.length?'<br>Écartée pour : '+why(r):"")+(small&&BUD[r.p]&&BUD[r.p][1]?'<br>'+esc(BUD[r.p][1]):"")+(!small&&bud(r.p)?'<br>'+bud(r.p):"")+'</div>';};
-  h+='<div class="card"><h2>Classement</h2><p class="hint">Note de 0 à 100 par personne, 100 pour sa proposition préférée. Une ligne rouge ou un nombre de nuits impossible met la note à 0.</p><div class="seg" style="margin-bottom:6px"><button data-act="chefsort" data-v="mean" class="'+(key==="mean"?"on":"")+'">Meilleure moyenne</button><button data-act="chefsort" data-v="min" class="'+(key==="min"?"on":"")+'">Personne de déçu</button></div><p class="hint">'+(key==="mean"?"Classé d\'après la moyenne du groupe.":"Classé d\'après la note la plus basse : en tête, la proposition qui laisse le moins de monde de côté.")+'</p>';
+  h+='<div class="card"><h2>Classement</h2><p class="hint">Note de 0 à 100 par personne. 50 veut dire ni attirée ni rebutée ; plus la note monte, plus la proposition lui correspond. Une ligne rouge ou un nombre de nuits impossible met la note à 0.</p><div class="seg" style="margin-bottom:6px"><button data-act="chefsort" data-v="mean" class="'+(key==="mean"?"on":"")+'">Meilleure moyenne</button><button data-act="chefsort" data-v="min" class="'+(key==="min"?"on":"")+'">Personne de déçu</button></div><p class="hint">'+(key==="mean"?"Classé d\'après la moyenne du groupe.":"Classé d\'après la note la plus basse : en tête, la proposition qui laisse le moins de monde de côté.")+'</p>';
   sorted(key).forEach(function(u,i){
    if(u.rows.length===1){h+='<div class="cl">'+line(u.rows[0],i+1)+'</div>';return;}
    var vs=u.rows.slice().sort(function(x,y){return y[key]-x[key]||y.mean-x.mean;}),b0=vs[0];
