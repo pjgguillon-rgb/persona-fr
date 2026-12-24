@@ -445,11 +445,13 @@ var DB=(function(){
   };
  }
  firebase.initializeApp(FIREBASE_CONFIG);
- var ref=firebase.database().ref(ROOT+"/answers");
+ var room=firebase.database().ref(ROOT),ref=room.child("answers");
+ /* les règles de la base exigent ces trois champs à la racine de la salle */
+ var ready=room.update({code:"atelier-des-lutins",phase:"ouvert",players:{lutins:true}}).catch(function(){});
  return{
   get:function(){return ref.once("value").then(function(s){return s.val()||{};});},
-  save:function(id,obj){return ref.child(id).update(obj);},
-  remove:function(id){return ref.child(id).remove();},
+  save:function(id,obj){return ready.then(function(){return ref.child(id).update(obj);});},
+  remove:function(id){return ready.then(function(){return ref.child(id).remove();});},
   watch:function(f){ref.on("value",function(s){f(s.val()||{});});}
  };
 })();
@@ -832,8 +834,9 @@ function renderChef(){
 function diag(){
  app.innerHTML='<div class="card"><h2>Diagnostic</h2><p id="dg">Test en cours...</p></div>';
  if(LOCAL){$("#dg").textContent="Mode local.";return;}
- var r=firebase.database().ref(ROOT+"/diag");var t=setTimeout(function(){$("#dg").textContent="Aucune réponse de la base après 12 secondes.";},12000);
- r.set({t:Date.now()}).then(function(){return r.once("value");}).then(function(s){clearTimeout(t);$("#dg").textContent="Écriture et lecture OK ("+(s.val()&&s.val().t?"valeur relue":"valeur absente")+").";})
+ var room=firebase.database().ref(ROOT),r=room.child("diag"),t=setTimeout(function(){$("#dg").textContent="Aucune réponse de la base après 12 secondes.";},12000);
+ room.update({code:"atelier-des-lutins",phase:"ouvert",players:{lutins:true}}).then(function(){return r.set({t:Date.now()});}).then(function(){return r.once("value");})
+  .then(function(s){clearTimeout(t);$("#dg").textContent="Écriture et lecture OK ("+(s.val()&&s.val().t?"valeur relue":"valeur absente")+").";})
   .catch(function(e){clearTimeout(t);$("#dg").textContent="Écriture refusée : "+(e&&e.code||e);});
 }
 /* ---------- démarrage ---------- */
