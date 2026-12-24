@@ -190,7 +190,7 @@ body.chef #snd{display:none}
 <body>
 <div id="snow"></div>
 <main>
-  <div class="brand"><b>La fabrique des lutins</b><span>Service des cadeaux en retard</span></div>
+  <div class="brand"><b>La fabrique des lutins</b><span>Cadeaux sur mesure</span></div>
   <button id="snd" class="emo" data-act="snd" aria-label="Son">🔔</button>
   <label id="hapl" aria-hidden="true" style="position:fixed;left:-200px;top:0;opacity:0;pointer-events:none"><input type="checkbox" switch tabindex="-1"></label>
   <div id="warn">Réponses non envoyées pour le moment. Continue, elles restent sur ce téléphone, et préviens Pierre.</div>
@@ -565,14 +565,14 @@ function vLogin(){
 function vIntro(){
  var n=person(S.id).n;
  if(!ui.letter)return '<div class="card" style="text-align:center"><div class="k">Un pli vient d\'arriver du pôle Nord</div><div class="envelope"><div class="flap"></div><div class="to">Pour '+esc(n)+'</div><button class="seal emo" data-act="seal" aria-label="Briser le sceau">🎅</button></div><p class="hint" style="margin:18px 0 0">Touche le sceau pour ouvrir ta lettre.</p></div>';
- var P=["Ici la fabrique des lutins du Père Noël, service des cadeaux en retard.",
+ var P=["Ici la fabrique des lutins du Père Noël, service des cadeaux sur mesure.",
   "Notre grand registre est formel : à Noël dernier, une journée au Parc Astérix t'a été promise. Elle n'est jamais arrivée jusqu'à toi. Les lutins responsables ont été privés de chocolat chaud.",
   "Pour se faire pardonner, la fabrique a réuni le cadeau de l'an dernier et celui de cette année en un seul : un moment tous ensemble, deux fois plus beau.",
   "Reste à savoir lequel. Réponds pour toi, sans copier sur ton voisin : les lutins ont mélangé les questions exprès. Certaines te paraîtront étranges, c'est voulu.",
   "Tes réponses guideront le Père Noël, mais c'est lui qui aura le dernier mot. Reviens sur ce même lien début janvier pour découvrir ce qui t'attend.",
   "Compte 6 à 7 minutes. Tes dates restent modifiables jusqu'au 31 décembre."];
  return '<div class="card quote letter"><h1>Ho ho ho, '+esc(n)+' !</h1>'+P.map(function(x){return '<p>'+esc(x)+'</p>';}).join("")+
- '<p class="sign">Les lutins du service des cadeaux en retard</p><button class="btn" data-act="next" id="go">C\'est parti</button><button class="btn ghost" data-act="showall" id="skip">Tout afficher</button></div>';
+ '<p class="sign">Les lutins de la fabrique</p><button class="btn" data-act="next" id="go">C\'est parti</button><button class="btn ghost" data-act="showall" id="skip">Tout afficher</button></div>';
 }
 function showLetter(now){
  var els=Array.prototype.slice.call(document.querySelectorAll(".letter p, .letter #go"));
