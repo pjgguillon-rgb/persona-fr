@@ -125,6 +125,14 @@ body.chef{overflow:visible;height:auto}
 .cl .top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;justify-content:space-between}
 .cl .top b{flex:1 1 150px;min-width:0}
 .who .top b{flex:1 1 90px}
+.tabs{position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;padding:8px 0 10px;margin:0 0 6px;background:var(--pine,#17402f);-webkit-overflow-scrolling:touch}
+.tabs button{flex:none;border:0;border-radius:999px;padding:9px 14px;min-height:40px;font-size:14px;font-weight:700;background:rgba(255,255,255,.14);color:#fff}
+.tabs button.on{background:var(--cream);color:var(--ink,#14301f)}
+.verdict{border:2px solid #c9962f}
+.cl .sc.sm2{font-size:16px}
+.vars{margin:8px 0 0 10px;padding-left:10px;border-left:3px solid var(--soft)}
+.vars .cl b{font-weight:600;font-size:15px}
+h3.ph{margin:18px 0 2px;font-size:17px}
 .cl .sc{font-weight:800;font-size:19px;font-variant-numeric:tabular-nums}
 .cl .sc.sm{font-size:13px;font-weight:700;color:var(--mute)}
 .cl .sub{font-size:13px;color:var(--mute);margin-top:5px;line-height:1.5}
@@ -300,11 +308,11 @@ var LATE=["Pas de contrainte","Même en pleine nuit","18 h","19 h","20 h","21 h"
 var SLOTS=[
  ["c1","Lundi 3 au mercredi 5 mai","m5",["lun","sem"],["AST"]],
  ["c2","Vendredi 14 au lundi 17 mai (Pentecôte)","m5",["ven","sam","dim","lun"],["BAT","LOI"]],
- ["c3","Samedi 22 et dimanche 23 mai","m5",["sam","dim"],["LYO"]],
+ ["c3","Samedi 22 et dimanche 23 mai","m5",["sam","dim"],["LY2","LY1"]],
  ["c4","Samedi 29 et dimanche 30 mai","m5",["sam","dim"],["VAU","BAT","LOI","ALS"]],
  ["c5","Samedi 5 et dimanche 6 juin","m6",["sam","dim"],["VAU","BAT","LOI","ALS"]],
- ["c6","Samedi 12 et dimanche 13 juin","m6",["sam","dim"],["LYO"]],
- ["c7","Vendredi 18 au dimanche 20 juin","m6",["ven","sam","dim"],["LYO"]],
+ ["c6","Samedi 12 et dimanche 13 juin","m6",["sam","dim"],["LY3","LY1"]],
+ ["c7","Vendredi 18 au dimanche 20 juin","m6",["ven","sam","dim"],["LY4","LY1"]],
  ["c8","Samedi 26 et dimanche 27 juin","m6",["sam","dim"],["VAU","BAT","LOI","ALS"]],
  ["c9","Samedi 4 et dimanche 5 septembre","m9",["sam","dim"],["VER","VAU","BAT"]],
  ["c10","Samedi 11 et dimanche 12 septembre","m9",["sam","dim"],["VER","VAU","BAT"]],
@@ -312,8 +320,8 @@ var SLOTS=[
  ["c12","Samedi 25 et dimanche 26 septembre","m9",["sam","dim"],["BAT","LOI","ALS"]],
  ["c13","Samedi 2 et dimanche 3 octobre","m10",["sam","dim"],["BAT","ALS","CUI"]],
  ["c14","Samedi 9 et dimanche 10 octobre","m10",["sam","dim"],["BAT","ALS","CUI"]],
- ["c15","Samedi 20 et dimanche 21 novembre","m11",["sam","dim"],["LYO","CUI"]],
- ["c16","Samedi 11 et dimanche 12 décembre","m12",["sam","dim"],["LYO"]]
+ ["c15","Samedi 20 et dimanche 21 novembre","m11",["sam","dim"],["LY5","LY1","CUI"]],
+ ["c16","Samedi 11 et dimanche 12 décembre","m12",["sam","dim"],["LY6"]]
 ];
 var PROFILES={
  explo:["Lutin explorateur","Toujours partant pour un endroit inconnu, à condition d'y aller tranquillement."],
@@ -346,54 +354,71 @@ var PROPS={
  AST:{n:"Parc Astérix + Villages Nature",nights:2,route:3,day:false},
  BAT:{n:"La Saône en bateau",nights:2,route:1.5,day:false},
  LOI:{n:"Châteaux de la Loire",nights:2,route:4.5,day:false},
- LYO:{n:"Week-end à Lyon",nights:1,route:3,day:false},
+ LY1:{n:"Lyon : dîner-croisière",nights:1,route:3,day:false,grp:"LYO"},
+ LY2:{n:"Lyon : Le Roi Soleil",nights:1,route:3,day:false,grp:"LYO"},
+ LY3:{n:"Lyon : humoriste Julien Santini",nights:1,route:3,day:false,grp:"LYO"},
+ LY4:{n:"Lyon : Jain aux Nuits de Fourvière",nights:1,route:3,day:false,grp:"LYO"},
+ LY5:{n:"Lyon : Jamel Comedy Club",nights:1,route:3,day:false,grp:"LYO"},
+ LY6:{n:"Lyon : Fête des Lumières",nights:1,route:3,day:false,grp:"LYO"},
  VER:{n:"Versailles",nights:1,route:3,day:false},
  ALS:{n:"Alsace",nights:1,route:3,day:false},
  VAU:{n:"Vaux-le-Vicomte aux chandelles",nights:0,route:2.5,day:true},
  CUI:{n:"Cours de cuisine près de Dijon",nights:0,route:1,day:true}
 };
-var PK=Object.keys(PROPS);
+var PK=Object.keys(PROPS),LY=["LY1","LY2","LY3","LY4","LY5","LY6"],GRP={LYO:"Week-end à Lyon"};
+var LYB="885 à 1 140 € selon l'activité";
+var BUD={AST:["1 185 à 1 230 €","Réduction de 20 % sur le cottage si la réservation est faite avant le 3 janvier 2027."],
+ BAT:["1 000 à 1 400 €, devis à confirmer","Réduction possible de 20 % si la réservation est faite avant le 4 janvier 2027."],
+ LOI:["900 à 1 100 €",""],VER:["935 à 1 135 €",""],ALS:["850 à 1 000 €",""],VAU:["environ 825 €",""],CUI:["752 €, ou 800 à 870 € avec les options",""],
+ LY1:[LYB,"Dîner-croisière : 75 € par adulte. Date libre."],LY2:[LYB,"Samedi 22 mai 2027 à 15 h, places de 35 à 95 €."],LY3:[LYB,"Samedi 12 juin 2027."],
+ LY4:[LYB,"Vendredi 18 juin 2027."],LY5:[LYB,"Samedi 20 novembre 2027."],LY6:[LYB,"Décembre 2027."]};
+function exl(l){var o=[];(l||[]).forEach(function(p){if(p==="LYO")o=o.concat(LY);else o.push(p);});return o;}
 function others(a){return PK.filter(function(p){return a.indexOf(p)<0;});}
 var GD={
  d1:[["AST"],others(["AST"])],d2:[["AST"],others(["AST"])],
- d3:[["AST","LOI","ALS","VER"],["BAT","CUI","VAU","LYO"]],
+ d3:[["AST","LOI","ALS","VER","LY6"],["BAT","CUI","VAU","LY1","LY2","LY3","LY4","LY5"]],
  d4:[["VER","VAU","CUI","AST"],["BAT","LYO","LOI","ALS"]],
  d5:[["VAU","CUI","VER","AST"],["LOI","ALS","BAT","LYO"]],
  d6:[["LYO"],["BAT","LOI","ALS"]],d7:[["LYO"],["ALS","BAT"]],
- d8:[["BAT","LYO"],["LOI","VER","ALS","VAU"]],
- d9:[["AST","BAT","LOI","VER","ALS","VAU"],["CUI","LYO"]],
- d10:[["VER","VAU","LOI"],["ALS","BAT","CUI"]],
+ d8:[["BAT","LY1"],["LOI","VER","ALS","VAU"]],
+ d9:[["AST","BAT","LOI","VER","ALS","VAU","LY4","LY6"],["CUI","LY1","LY2","LY3","LY5"]],
+ d10:[["VER","VAU","LOI","LY2"],["ALS","BAT","CUI"]],
  d11:[["LOI","VER","ALS","CUI","VAU"],["AST","LYO","BAT"]],
  d12:[["VER","VAU","LYO","LOI","ALS"],["CUI","BAT","AST"]],
  d13:[["CUI","BAT"],["VER","VAU","LYO","LOI","ALS"]],
- d14:[["AST"],["VER","VAU","LOI","ALS"]],
- d15:[["CUI","VAU"],["VER","LOI","ALS","AST"]],
- d16:[["LYO","AST"],["VER","VAU","LOI"]],
- d17:[["LYO","VER"],["ALS","LOI"]],
- d18:[["VER"],["LYO"]],d19:[["VER"],["VAU"]],
- d20:[["VER","VAU","LYO"],["AST","LOI","ALS"]],
- d21:[["VER","VAU","LYO"],["AST","BAT","LOI","ALS","CUI"]],
+ d14:[["AST"],["VER","VAU","LOI","ALS","LY2","LY6"]],
+ d15:[["CUI","VAU","LY1"],["VER","LOI","ALS","AST","LY2","LY3","LY4","LY5","LY6"]],
+ d16:[["LY3","LY5","AST"],["VER","VAU","LOI","LY2","LY4","LY6"]],
+ d17:[["LY2","LY3","LY4","LY5","VER"],["ALS","LOI"]],
+ d18:[["VER"],["LY2","LY4"]],d19:[["VER","LY6"],["VAU","LY1"]],
+ d20:[["VER","VAU","LY1","LY3","LY4","LY5","LY6"],["AST","LOI","ALS"]],
+ d21:[["VER","VAU","LY1","LY4","LY6"],["AST","BAT","LOI","ALS","CUI","LY2"]],
  d22:[["AST","BAT","LOI","ALS","VER"],["LYO"]],
  d23:[["BAT"],["AST","LOI","ALS","VER","LYO"]],
  d24:[["BAT","AST","CUI"],["LYO","VER","LOI"]],
  d25:[["ALS"],["LOI"]],d26:[["LOI"],["ALS"]]
 };
-var GI={lieu:["VER","VAU","LOI","ALS"],table:["CUI","VAU","LYO"],sens:["AST"],rire:["LYO","AST"],nature:["BAT","ALS","LOI"]};
-var GS={mai:["AST","BAT","LOI","LYO","VAU","ALS"],sept:["VER","VAU","BAT","LOI","ALS","CUI"],fin:["LYO","CUI"]};
+var GI={lieu:["VER","VAU","LOI","ALS","LY6"],table:["CUI","VAU","LYO"],sens:["AST"],rire:["LY3","LY5","AST"],nature:["BAT","ALS","LOI"]};
+var GS={mai:["AST","BAT","LOI","LY1","LY2","LY3","LY4","VAU","ALS"],sept:["VER","VAU","BAT","LOI","ALS","CUI","LY1"],fin:["LY1","LY5","LY6","CUI"]};
 var GSC={
- s1:{a:["CUI","VAU","LYO"],b:["LYO"],c:["VER","VAU"],d:["BAT","AST","LOI","ALS"]},
+ s1:{a:["CUI","VAU","LY1"],b:["LY2","LY3","LY5"],c:["VER","VAU","LY4","LY6"],d:["BAT","AST","LOI","ALS"]},
  s2:{a:["LYO","VER"],b:["BAT","AST","LOI","ALS"],c:["ALS","LOI","BAT"],d:["VAU","CUI"]},
- s3:{a:["VER","VAU","LOI","ALS"],b:["AST","CUI","BAT"],c:["CUI","VAU","LYO"],d:["BAT","ALS","LOI"]},
- s4:{a:["VER","VAU","LOI","ALS","LYO"],b:["BAT","CUI"],c:["LYO","AST"],d:["CUI","VAU","LYO"]}
+ s3:{a:["VER","VAU","LOI","ALS","LY6"],b:["AST","CUI","BAT"],c:["CUI","VAU","LY1"],d:["BAT","ALS","LOI"]},
+ s4:{a:["VER","VAU","LOI","ALS","LY2","LY4","LY6"],b:["BAT","CUI"],c:["LY3","LY5","AST"],d:["CUI","VAU","LY1"]}
 };
 /* lignes rouges : block = écarte la proposition pour la personne, warn = à surveiller */
 var GR={
- r2:{block:["VAU"]},r3:{block:["LOI"],warn:["AST","LYO","VER","ALS"]},r4:{block:["AST","VER"]},
- r5:{block:["AST","VER"],warn:["ALS","LOI"]},r6:{block:["AST"]},r7:{block:["BAT"]},r8:{block:["BAT"]},
+ r2:{block:["VAU"]},r3:{block:["LOI"],warn:["AST","LYO","VER","ALS"]},r4:{block:["AST","VER","LY6"],warn:["LY2","LY4"]},
+ r5:{block:["AST","VER","LY6"],warn:["ALS","LOI"]},r6:{block:["AST"]},r7:{block:["BAT"]},r8:{block:["BAT"],warn:["LY1"]},
  r9:{block:["BAT"],warn:["LOI","ALS","VER","LYO"]},r10:{warn:["AST","BAT","LOI","LYO","VER","ALS"]},
- r11:{block:["VER","VAU"],warn:["AST","ALS","LOI"]},r12:{block:["CUI"],warn:["BAT"]}
+ r11:{block:["VER","VAU","LY4","LY6"],warn:["AST","ALS","LOI"]},r12:{block:["CUI"],warn:["BAT"]}
 };
-var GX={x1:["AST",3],x2:["VER",3],x3:["LOI",3],x4:["VAU",3],x5:["ALS",3],x6:["LYO",1],x7:["BAT",1],x8:["CUI",1]};
+var GX={x1:["AST",3],x2:["VER",3],x3:["LOI",3],x4:["VAU",3],x5:["ALS",3],x6:["LYO",1],x7:["BAT",1],x8:["CUI",1],x9:["LY2",4]};
+/* les entrées « LYO » restantes valent pour les six versions de Lyon */
+Object.keys(GD).forEach(function(k){GD[k]=[exl(GD[k][0]),exl(GD[k][1])];});
+[GI,GS].forEach(function(G){Object.keys(G).forEach(function(k){G[k]=exl(G[k]);});});
+Object.keys(GSC).forEach(function(k){Object.keys(GSC[k]).forEach(function(o){GSC[k][o]=exl(GSC[k][o]);});});
+Object.keys(GR).forEach(function(k){if(GR[k].block)GR[k].block=exl(GR[k].block);if(GR[k].warn)GR[k].warn=exl(GR[k].warn);});
 
 /* ---------- outils ---------- */
 function $(s){return document.querySelector(s);}
@@ -832,11 +857,10 @@ function scoreOne(a){
  (a.rank.saison||[]).forEach(function(k,i){add(GS[k],[1,.5,0][i]||0);});
  Object.keys(GSC).forEach(function(id){var v=a.scene[id];if(v)add(GSC[id][v],1.5);});
  var sl=function(k){return a.slider[k]==null?5:+a.slider[k];},lean=function(k){return (sl(k)-5)/5*1.5;};
- add(["CUI","VAU","LYO"],lean("repas"));add(["AST","VER","LYO"],lean("foule"));add(["AST","LOI","ALS","VER"],lean("energie"));add(["BAT","CUI","VAU"],-lean("energie"));
+ add(["CUI","VAU"].concat(LY),lean("repas"));add(["AST","VER","LY2","LY4","LY6"],lean("foule"));add(["AST","LOI","ALS","VER"],lean("energie"));add(["BAT","CUI","VAU"],-lean("energie"));
  PK.forEach(function(p){var drive=PROPS[p].day?2*PROPS[p].route:PROPS[p].route;if(drive>sl("route")){sc[p]-=3;flags[p].warn.push("route : "+drive+" h le même jour, maximum souhaité "+sl("route")+" h");}});
  Object.keys(GR).forEach(function(id){if(!a.red[id])return;var lab=byId(REDS,id)[1];(GR[id].block||[]).forEach(function(p){flags[p].block.push(lab);});(GR[id].warn||[]).forEach(function(p){flags[p].warn.push(lab);});});
- Object.keys(GX).forEach(function(id){if(a.deja[id]==="f"){var g=GX[id];sc[g[0]]-=g[1];flags[g[0]].warn.push("déjà fait : "+byId(DEJA,id)[1]);}});
- if(a.deja.x9==="f")flags.LYO.warn.push("a déjà vu Le Roi Soleil");
+ Object.keys(GX).forEach(function(id){if(a.deja[id]==="f"){var g=GX[id];exl([g[0]]).forEach(function(p){sc[p]-=g[1];flags[p].warn.push("déjà fait : "+byId(DEJA,id)[1]);});}});
  var n=a.dispo&&a.dispo.nights!==""?+a.dispo.nights:null;
  if(n!=null)PK.forEach(function(p){if(PROPS[p].nights>n)flags[p].block.push("ne peut s'absenter que "+n+" nuit"+(n>1?"s":""));});
  var vals=PK.map(function(p){return sc[p];}),mx=Math.max.apply(null,vals),mn=Math.min.apply(null,vals),out={};
@@ -853,55 +877,116 @@ function group(ids){
 /* ---------- page du chef ---------- */
 var chef={ok:false,ex:ls("lutins_chef_ex")||{test:true}};
 function chefLogin(){var c=($("#chefcode").value||"").trim();sha(SALT+"chef|"+c).then(function(h){if(h!==CHEF_H){toast("Code incorrect");return;}chef.ok=true;ls("lutins_chef",1);DB.watch(function(all){ALL=all;renderChef();});});}
-function chefAct(a,id){
+function chefAct(a,id,v){
  if(a==="cheflogin")chefLogin();
  else if(a==="chefex"){chef.ex[id]=!chef.ex[id];ls("lutins_chef_ex",chef.ex);renderChef();}
+ else if(a==="cheftab"){chef.tab=v;renderChef();window.scrollTo(0,0);}
+ else if(a==="chefsort"){chef.sort=v;renderChef();}
+ else if(a==="chefcopy")chefCopy();
  else if(a==="chefwipe"){if(confirm("Effacer les réponses du compte Test ?"))DB.remove("test").then(function(){ls("lutins_state_test",null);toast("Compte Test effacé");});}
 }
 function fmt(t){if(!t)return "";var d=new Date(t);return d.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});}
 function pills(list,cls){return list.map(function(t){return '<span class="pill '+cls+'">'+esc(t)+'</span>';}).join("");}
+function chefCopy(){var t=($("#relance")||{}).value||"";var ok=function(){toast("Message copié");};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok).catch(function(){var e=$("#relance");e.select();try{document.execCommand("copy");ok();}catch(x){}});}
+ else{var e=$("#relance");e.select();try{document.execCommand("copy");ok();}catch(x){}}}
 function renderChef(){
  document.body.className="chef";document.documentElement.className="chef";
  if(!chef.ok){app.innerHTML='<div class="card" style="max-width:420px;margin:0 auto"><h1>Bureau du lutin en chef</h1><p class="hint">Réservé à l\'organisateur.</p><input id="chefcode" type="password" autocomplete="off" placeholder="Code du chef"><button class="btn" data-act="cheflogin">Ouvrir</button></div>';return;}
- var ex=chef.ex,isDone=function(p){return !!(ALL[p.id]&&ALL[p.id].done);};
+ var ex=chef.ex,isDone=function(p){return !!(ALL[p.id]&&ALL[p.id].done);},nm=function(id){return person(id).n;};
  var real=PEOPLE.filter(function(p){return !p.test;});
  var done=PEOPLE.filter(function(p){return isDone(p)&&!ex[p.id];}).map(function(p){return p.id;});
- var h='<div class="card"><h2>Qui a répondu</h2><p class="hint">Touche « Compté » pour écarter les réponses de quelqu\'un des classements, sans les effacer. Touche « Écarté » pour les reprendre.</p>';
- PEOPLE.forEach(function(p){var r=ALL[p.id];var st=!r?'<span class="pill grey">Pas commencé</span>':r.done?'<span class="pill green">Terminé</span>':'<span class="pill amber">En cours</span>',sub=[];
-  if(r&&r.doneAt)sub.push("Envoyé le "+fmt(r.doneAt));if(r&&r.datesAt)sub.push("dates modifiées le "+fmt(r.datesAt));if(r&&r.done)sub.push(PROFILES[profile(norm(Object.assign({id:p.id},r)).a)][0]);
-  h+='<div class="cl who'+(ex[p.id]&&isDone(p)?" off":"")+'"><div class="top"><b>'+esc(p.n)+(p.test?' <span class="hint">(compte d\'essai)</span>':"")+'</b>'+st+(isDone(p)?'<button class="tog'+(ex[p.id]?"":" on")+'" data-act="chefex" data-id="'+p.id+'">'+(ex[p.id]?"Écarté":"Compté")+'</button>':"")+'</div>'+(sub.length?'<div class="sub">'+esc(sub.join(" · "))+'</div>':"")+'</div>';});
- h+='<p class="hint" style="margin-top:10px">'+real.filter(isDone).length+' réponse(s) complète(s) sur '+real.length+', '+done.length+' prise(s) en compte dans les classements. <button class="pill grey" data-act="chefwipe">Effacer le compte Test</button></p></div>';
- if(!done.length){app.innerHTML=h+'<div class="card"><p>Les classements apparaîtront dès qu\'une réponse complète sera prise en compte.</p></div>';return;}
- var g=group(done),nm=function(id){return person(id).n;};
- var tbl=function(title,key,note){var rows=g.rows.slice().sort(function(x,y){return y[key]-x[key]||y.mean-x.mean;});
-  var t='<div class="card"><h2>'+title+'</h2><p class="hint">'+note+'</p>';
-  rows.forEach(function(r,i){t+='<div class="cl"><div class="top"><b>'+(i+1)+'. '+esc(PROPS[r.p].n)+'</b><span class="sc">'+r[key]+'</span></div><div class="meter"><i style="width:'+r[key]+'%"></i></div><div class="sub">Moyenne '+r.mean+' · note la plus basse '+r.min+(r.blocked.length?' · écartée pour '+pills(r.blocked.map(nm),"red"):"")+'</div></div>';});
-  return t+'</div>';};
- h+=tbl("Classement « meilleure moyenne »","mean","Note de 0 à 100 par personne, 100 pour sa proposition préférée. Une ligne rouge ou un nombre de nuits impossible met la note à 0.");
- h+=tbl("Classement « personne de déçu »","min","Classé d'après la note la plus basse du groupe : la proposition en tête est celle qui laisse le moins de monde de côté.");
- h+='<div class="card"><h2>Détail par personne</h2><p class="hint">Touche un prénom pour déplier ses réponses.</p>';
- done.forEach(function(id){var a=norm(Object.assign({id:id},ALL[id])).a,per=g.per[id];
-  var order=PK.slice().sort(function(x,y){return per[y].pct-per[x].pct;});
-  h+='<details><summary>'+esc(nm(id))+'</summary>';
-  order.forEach(function(p){var q=per[p];h+='<div class="cl"><div class="top"><b>'+esc(PROPS[p].n)+'</b><span class="sc">'+q.pct+'</span></div>'+((q.block.length||q.warn.length)?'<div class="sub">'+(q.block.length?'Bloquant : '+pills(q.block,"red")+' ('+q.free+' sans ce blocage) ':"")+(q.warn.length?'À surveiller : '+pills(q.warn,"amber"):"")+'</div>':"")+'</div>';});
-  h+='<p class="hint" style="margin-top:8px"><b>Classements :</b> '+RANKS.map(function(r){return (a.rank[r.id]||[]).map(function(k){return byId(r.items,k)[1];}).join(" > ");}).join(" · ")+'</p>';
-  h+='<p class="hint"><b>Duels :</b> '+DUELS.filter(function(d){return d[0][0]==="d";}).map(function(d){var v=a.duel[d[0]];return v==="A"?d[1]:v==="B"?d[2]:v==="="?"("+d[1]+" = "+d[2]+")":"";}).filter(Boolean).map(esc).join(" · ")+'</p>';
-  h+='<p class="hint"><b>Scènes :</b> '+SCENES.map(function(s){var v=a.scene[s.id];return v?s.q+" "+byId(s.o,v)[1]:"";}).filter(Boolean).map(esc).join(" · ")+'</p>';
-  h+='<p class="hint"><b>Curseurs :</b> '+SLIDERS.map(function(s){return s.id+" "+(a.slider[s.id]==null?"?":a.slider[s.id]);}).join(" · ")+'</p>';
-  h+='<p class="hint"><b>Lignes rouges :</b> '+(REDS.filter(function(r){return a.red[r[0]];}).map(function(r){return esc(r[1]);}).join(" · ")||"aucune")+'</p>';
-  h+='<p class="hint"><b>Déjà fait :</b> '+(DEJA.filter(function(r){return a.deja[r[0]]==="f"||a.deja[r[0]]==="r";}).map(function(r){return esc(r[1])+(a.deja[r[0]]==="r"?" (y retournerait)":"");}).join(" · ")||"rien")+'</p></details>';});
- h+='</div>';
- h+='<div class="card"><h2>Dates précises</h2>';
- SLOTS.forEach(function(s){var o=[],p=[],n=[];done.forEach(function(id){var v=(ALL[id].a&&ALL[id].a.slots||{})[s[0]]||"n";(v==="o"?o:v==="p"?p:n).push(nm(id));});
-  h+='<div class="cl"><div class="top"><b>'+esc(s[1])+'</b><span class="sc sm">'+o.length+' oui · '+p.length+' peut-être · '+n.length+' non</span></div><div class="sub">Sert à : '+s[4].map(function(k){return esc(PROPS[k].n);}).join(", ")+((n.length||p.length)?'<br>'+(n.length?'Non : '+pills(n,"red"):"")+(p.length?' Peut-être : '+pills(p,"amber"):""):"")+'</div></div>';});
- h+='</div>';
- h+='<div class="card"><h2>Disponibilités générales</h2>';
- done.forEach(function(id){var d=norm(Object.assign({id:id},ALL[id])).a.dispo,ng=byId(NIGHTS,d.nights);
-  h+='<div class="cl"><div class="top"><b>'+esc(nm(id))+'</b></div><div class="sub">Mois : '+(MONTHS.filter(function(m){return d.months[m[0]];}).map(function(m){return m[1];}).join(", ")||"aucun")+'<br>Jours : '+(DAYS.filter(function(m){return d.days[m[0]];}).map(function(m){return m[1];}).join(", ")||"aucun")+'<br>Nuits au maximum : '+esc(ng?ng[1]:d.nights)+'<br>Départ au plus tôt : '+esc(d.early)+' · retour au plus tard : '+esc(d.late)+(d.note?'<br>Déjà pris : '+esc(d.note):"")+'</div></div>';});
- h+='</div>';
- h+='<div class="card"><h2>Mots pour les lutins</h2>';
- OPEN.forEach(function(o){h+='<h3 style="margin:12px 0 4px;font-size:16px">'+esc(o[1])+'</h3>';var any=false;done.forEach(function(id){var t=(ALL[id].a&&ALL[id].a.open||{})[o[0]];if(t){any=true;h+='<p><b>'+esc(nm(id))+' :</b> '+esc(t)+'</p>';}});if(!any)h+='<p class="hint">Aucune réponse.</p>';});
- h+='</div>';
+ var TABS=[["syn","Synthèse"],["rank","Classement"],["dates","Dates"],["people","Personnes"],["words","Mots"]],tab=chef.tab||"syn";
+ var nav='<div class="tabs">'+TABS.map(function(t){return '<button data-act="cheftab" data-v="'+t[0]+'" class="'+(tab===t[0]?"on":"")+'">'+t[1]+'</button>';}).join("")+'</div>';
+ var g=done.length?group(done):null,first={},units=[];
+ var why=function(r){return r.blocked.map(function(id){return '<span class="pill red">'+esc(nm(id))+'</span> '+esc(g.per[id][r.p].block.join(" ; "));}).join("<br>");};
+ var slotInfo=function(p){return SLOTS.filter(function(s){return s[4].indexOf(p)>=0;}).map(function(s){var o=[],q=[],n=[];done.forEach(function(id){var v=(ALL[id].a&&ALL[id].a.slots||{})[s[0]]||"n";(v==="o"?o:v==="p"?q:n).push(nm(id));});return{s:s,o:o,q:q,n:n};}).sort(function(x,y){return x.n.length-y.n.length||x.q.length-y.q.length;});};
+ if(g){
+  done.forEach(function(id){var best=null,bv=-1;PK.forEach(function(p){var v=g.per[id][p].pct;if(v>bv){bv=v;best=p;}});if(best&&bv>0)first[best]=(first[best]||0)+1;});
+  var seen={};g.rows.forEach(function(r){var gr=PROPS[r.p].grp;if(!gr){units.push({k:r.p,rows:[r]});return;}if(seen[gr]){seen[gr].rows.push(r);return;}seen[gr]={k:gr,rows:[r]};units.push(seen[gr]);});
+ }
+ var best=function(u,key){return u.rows.slice().sort(function(x,y){return y[key]-x[key]||y.mean-x.mean;})[0];};
+ var sorted=function(key){return units.slice().sort(function(x,y){var a=best(x,key),b=best(y,key);return b[key]-a[key]||b.mean-a.mean;});};
+ var firstOf=function(u){return u.rows.reduce(function(t,r){return t+(first[r.p]||0);},0);};
+ var bud=function(p){var b=BUD[p];return b?'Budget pour le groupe : '+esc(b[0])+(b[1]?'<br>'+esc(b[1]):""):"";};
+ var h=nav;
+ /* ----- synthèse ----- */
+ if(tab==="syn"){
+  if(g){
+   var bm=sorted("mean"),bn=sorted("min"),A=best(bm[0],"mean"),B=best(bn[0],"min"),second=bm[1]?best(bm[1],"mean"):null;
+   h+='<div class="card verdict"><div class="k" style="margin-top:0">Ce que disent les lutins</div>';
+   if(done.length<real.length)h+='<p><span class="pill amber">Provisoire</span> '+done.length+' réponse(s) prise(s) en compte sur '+real.length+'.</p>';
+   if(A.p===B.p)h+='<h2 style="margin:6px 0">'+esc(PROPS[A.p].n)+'</h2><p>En tête des deux classements : meilleure moyenne ('+A.mean+' sur 100) et note la plus basse la plus élevée ('+A.min+').</p>';
+   else h+='<h2 style="margin:6px 0">'+esc(PROPS[A.p].n)+'</h2><p>Meilleure moyenne du groupe : '+A.mean+' sur 100. Mais <b>'+esc(PROPS[B.p].n)+'</b> est la proposition qui laisse le moins de monde de côté (note la plus basse '+B.min+', contre '+A.min+').</p>';
+   if(second)h+='<p class="hint">Avance sur la suivante, '+esc(PROPS[second.p].n)+' : '+(A.mean-second.mean)+' point(s) de moyenne.</p>';
+   if(A.blocked.length)h+='<p><b>Attention, elle est écartée pour :</b><br>'+why(A)+'</p>';
+   else h+='<p class="hint">Personne ne l\'a écartée.</p>';
+   var okSlots=slotInfo(A.p).filter(function(x){return !x.n.length&&!x.q.length;});
+   h+='<p><b>Dates où tout le monde est libre :</b> '+(okSlots.length?okSlots.slice(0,3).map(function(x){return esc(x.s[1]);}).join(" ; ")+(okSlots.length>3?" ; et "+(okSlots.length-3)+" autre(s)":""):"aucune pour l\'instant")+'</p>';
+   if(bud(A.p))h+='<p class="hint">'+bud(A.p)+'</p>';
+   h+='<button class="btn ghost" data-act="cheftab" data-v="rank">Voir tout le classement</button></div>';
+  }else h+='<div class="card"><p>Le verdict apparaîtra dès qu\'une réponse complète sera prise en compte.</p></div>';
+  h+='<div class="card"><h2>Qui a répondu</h2><p class="hint">Touche « Compté » pour écarter les réponses de quelqu\'un des classements, sans les effacer. Touche « Écarté » pour les reprendre.</p>';
+  PEOPLE.forEach(function(p){var r=ALL[p.id];var st=!r?'<span class="pill grey">Pas commencé</span>':r.done?'<span class="pill green">Terminé</span>':'<span class="pill amber">En cours</span>',sub=[];
+   if(r&&r.doneAt)sub.push("Envoyé le "+fmt(r.doneAt));if(r&&r.datesAt)sub.push("dates modifiées le "+fmt(r.datesAt));if(r&&r.done)sub.push(PROFILES[profile(norm(Object.assign({id:p.id},r)).a)][0]);
+   h+='<div class="cl who'+(ex[p.id]&&isDone(p)?" off":"")+'"><div class="top"><b>'+esc(p.n)+(p.test?' <span class="hint">(compte d\'essai)</span>':"")+'</b>'+st+(isDone(p)?'<button class="tog'+(ex[p.id]?"":" on")+'" data-act="chefex" data-id="'+p.id+'">'+(ex[p.id]?"Écarté":"Compté")+'</button>':"")+'</div>'+(sub.length?'<div class="sub">'+esc(sub.join(" · "))+'</div>':"")+'</div>';});
+  h+='<p class="hint" style="margin-top:10px">'+real.filter(isDone).length+' réponse(s) complète(s) sur '+real.length+', '+done.length+' prise(s) en compte. <button class="pill grey" data-act="chefwipe">Effacer le compte Test</button></p></div>';
+  var late=real.filter(function(p){return !isDone(p);});
+  if(late.length){h+='<div class="card"><h2>Relance</h2><p>Pas encore terminé : <b>'+late.map(function(p){return esc(p.n);}).join(", ")+'</b></p><textarea id="relance" readonly style="min-height:150px">Coucou ! Les lutins de la fabrique attendent encore tes réponses pour le cadeau de Noël. Scanne ta carte ou ouvre https://la-fabrique-des-lutins.vercel.app, ton code secret est sur ta carte. Compte 6 à 7 minutes, et c\'est ouvert jusqu\'au 31 décembre.</textarea><button class="btn" data-act="chefcopy">Copier le message</button></div>';}
+ }
+ if(tab!=="syn"&&!g){app.innerHTML=h+'<div class="card"><p>Cette partie se remplira dès qu\'une réponse complète sera prise en compte.</p></div>';return;}
+ /* ----- classement unique ----- */
+ if(tab==="rank"){
+  var key=chef.sort||"mean",line=function(r,rank,small){
+   return '<div class="top"><b>'+(rank?rank+'. ':"")+esc(PROPS[r.p].n)+'</b><span class="sc'+(small?" sm2":"")+'">'+r[key]+'</span></div><div class="meter"><i style="width:'+r[key]+'%"></i></div><div class="sub">Moyenne <b>'+r.mean+'</b> · note la plus basse <b>'+r.min+'</b>'+(first[r.p]?' · premier choix de '+first[r.p]+' personne(s)':"")+(r.blocked.length?'<br>Écartée pour : '+why(r):"")+(small&&BUD[r.p]&&BUD[r.p][1]?'<br>'+esc(BUD[r.p][1]):"")+(!small&&bud(r.p)?'<br>'+bud(r.p):"")+'</div>';};
+  h+='<div class="card"><h2>Classement</h2><p class="hint">Note de 0 à 100 par personne, 100 pour sa proposition préférée. Une ligne rouge ou un nombre de nuits impossible met la note à 0.</p><div class="seg" style="margin-bottom:6px"><button data-act="chefsort" data-v="mean" class="'+(key==="mean"?"on":"")+'">Meilleure moyenne</button><button data-act="chefsort" data-v="min" class="'+(key==="min"?"on":"")+'">Personne de déçu</button></div><p class="hint">'+(key==="mean"?"Classé d\'après la moyenne du groupe.":"Classé d\'après la note la plus basse : en tête, la proposition qui laisse le moins de monde de côté.")+'</p>';
+  sorted(key).forEach(function(u,i){
+   if(u.rows.length===1){h+='<div class="cl">'+line(u.rows[0],i+1)+'</div>';return;}
+   var vs=u.rows.slice().sort(function(x,y){return y[key]-x[key]||y.mean-x.mean;}),b0=vs[0];
+   h+='<div class="cl"><div class="top"><b>'+(i+1)+'. '+esc(GRP[u.k])+'</b><span class="sc">'+b0[key]+'</span></div><div class="meter"><i style="width:'+b0[key]+'%"></i></div><div class="sub">'+vs.length+' versions possibles. La mieux placée : <b>'+esc(PROPS[b0.p].n)+'</b>'+(firstOf(u)?' · premier choix de '+firstOf(u)+' personne(s), toutes versions confondues':"")+'<br>Budget pour le groupe : '+esc(BUD[b0.p][0])+'</div><div class="vars">'+vs.map(function(r){return '<div class="cl">'+line(r,0,true)+'</div>';}).join("")+'</div></div>';});
+  h+='</div>';
+ }
+ /* ----- dates par proposition ----- */
+ if(tab==="dates"){
+  h+='<div class="card"><h2>Dates par proposition</h2><p class="hint">Dans l\'ordre du classement. Pour chaque proposition, les créneaux les plus favorables d\'abord.</p>';
+  g.rows.slice().sort(function(x,y){return y.mean-x.mean;}).forEach(function(r){var inf=slotInfo(r.p),shown=inf.filter(function(x){return x.o.length+x.q.length>0;}),hid=inf.length-shown.length;
+   h+='<h3 class="ph">'+esc(PROPS[r.p].n)+' <span class="hint">moyenne '+r.mean+'</span></h3>';
+   if(!inf.length)h+='<p class="hint">Aucun créneau proposé.</p>';
+   shown.forEach(function(x){var all=!x.n.length&&!x.q.length;
+    h+='<div class="cl"><div class="top"><b>'+esc(x.s[1])+'</b>'+(all?'<span class="pill green">Tout le monde est libre</span>':'<span class="sc sm">'+x.o.length+' sur '+done.length+' libres</span>')+'</div>'+(all?"":'<div class="sub">'+(x.n.length?'Pas libre : '+pills(x.n,"red"):"")+(x.q.length?' Peut-être : '+pills(x.q,"amber"):"")+'</div>')+'</div>';});
+   if(hid)h+='<p class="hint">'+hid+' créneau(x) masqué(s) : personne n\'y est libre.</p>';});
+  h+='</div><div class="card"><h2>Disponibilités générales</h2>';
+  done.forEach(function(id){var d=norm(Object.assign({id:id},ALL[id])).a.dispo,ng=byId(NIGHTS,d.nights);
+   h+='<div class="cl"><div class="top"><b>'+esc(nm(id))+'</b></div><div class="sub">Mois : '+(MONTHS.filter(function(m){return d.months[m[0]];}).map(function(m){return m[1];}).join(", ")||"aucun")+'<br>Jours : '+(DAYS.filter(function(m){return d.days[m[0]];}).map(function(m){return m[1];}).join(", ")||"aucun")+'<br>Nuits au maximum : '+esc(ng?ng[1]:d.nights)+'<br>Départ au plus tôt : '+esc(d.early)+' · retour au plus tard : '+esc(d.late)+(d.note?'<br>Déjà pris : '+esc(d.note):"")+'</div></div>';});
+  h+='</div>';
+ }
+ /* ----- détail par personne ----- */
+ if(tab==="people"){
+  var SLAB={route:["Route acceptée dans la journée"," h"],repas:["Importance du repas"," sur 10"],foule:["Goût pour la foule"," sur 10"],energie:["Énergie souhaitée"," sur 10"],surprise:["Goût des surprises"," sur 10"]};
+  h+='<div class="card"><h2>Détail par personne</h2><p class="hint">Touche un prénom pour déplier ses réponses.</p>';
+  done.forEach(function(id){var a=norm(Object.assign({id:id},ALL[id])).a,per=g.per[id];
+   var order=PK.slice().sort(function(x,y){return per[y].pct-per[x].pct;}),top=order.filter(function(p){return per[p].pct>0;}).slice(0,3),out=PK.filter(function(p){return per[p].block.length;});
+   h+='<details><summary>'+esc(nm(id))+' <span class="hint">'+esc(PROFILES[profile(a)][0])+'</span></summary>';
+   h+='<p><b>Ses préférées :</b> '+(top.map(function(p,i){return (i+1)+'. '+esc(PROPS[p].n)+' ('+per[p].pct+')';}).join(" · ")||"aucune")+'</p>';
+   if(out.length)h+='<p><b>Écartées pour elle ou lui :</b><br>'+out.map(function(p){return esc(PROPS[p].n)+' : '+esc(per[p].block.join(" ; "));}).join("<br>")+'</p>';
+   h+='<p class="hint"><b>Toutes les notes :</b></p>';
+   order.forEach(function(p){var q=per[p];h+='<div class="cl"><div class="top"><b>'+esc(PROPS[p].n)+'</b><span class="sc sm2">'+q.pct+'</span></div>'+((q.block.length||q.warn.length)?'<div class="sub">'+(q.block.length?'Bloquant : '+pills(q.block,"red")+' ('+q.free+' sans ce blocage) ':"")+(q.warn.length?'À surveiller : '+pills(q.warn,"amber"):"")+'</div>':"")+'</div>';});
+   h+='<p class="hint" style="margin-top:8px"><b>Classements :</b> '+RANKS.map(function(r){return (a.rank[r.id]||[]).map(function(k){return byId(r.items,k)[1];}).join(" > ");}).join(" · ")+'</p>';
+   h+='<p class="hint"><b>Curseurs :</b> '+SLIDERS.map(function(s){return SLAB[s.id][0]+" : "+(a.slider[s.id]==null?"non réglé":a.slider[s.id]+SLAB[s.id][1]);}).join(" · ")+'</p>';
+   h+='<p class="hint"><b>Lignes rouges :</b> '+(REDS.filter(function(r){return a.red[r[0]];}).map(function(r){return esc(r[1]);}).join(" · ")||"aucune")+'</p>';
+   h+='<p class="hint"><b>Déjà fait :</b> '+(DEJA.filter(function(r){return a.deja[r[0]]==="f"||a.deja[r[0]]==="r";}).map(function(r){return esc(r[1])+(a.deja[r[0]]==="r"?" (y retournerait)":"");}).join(" · ")||"rien")+'</p>';
+   h+='<p class="hint"><b>Scènes :</b> '+SCENES.map(function(s){var v=a.scene[s.id];return v?s.q+" "+byId(s.o,v)[1]:"";}).filter(Boolean).map(esc).join(" · ")+'</p>';
+   h+='<p class="hint"><b>Duels :</b> '+DUELS.filter(function(d){return d[0][0]==="d";}).map(function(d){var v=a.duel[d[0]];return v==="A"?d[1]:v==="B"?d[2]:v==="="?"("+d[1]+" = "+d[2]+")":"";}).filter(Boolean).map(esc).join(" · ")+'</p></details>';});
+  h+='</div>';
+ }
+ /* ----- mots ----- */
+ if(tab==="words"){
+  h+='<div class="card"><h2>Mots pour les lutins</h2>';
+  OPEN.forEach(function(o){h+='<h3 class="ph">'+esc(o[1])+'</h3>';var any=false;done.forEach(function(id){var t=(ALL[id].a&&ALL[id].a.open||{})[o[0]];if(t){any=true;h+='<p><b>'+esc(nm(id))+' :</b> '+esc(t)+'</p>';}});if(!any)h+='<p class="hint">Aucune réponse.</p>';});
+  h+='<h3 class="ph">Dates déjà prises en 2027</h3>';var anyN=false;
+  done.forEach(function(id){var t=norm(Object.assign({id:id},ALL[id])).a.dispo.note;if(t){anyN=true;h+='<p><b>'+esc(nm(id))+' :</b> '+esc(t)+'</p>';}});if(!anyN)h+='<p class="hint">Aucune réponse.</p>';
+  h+='</div>';
+ }
  app.innerHTML=h;
 }
 
