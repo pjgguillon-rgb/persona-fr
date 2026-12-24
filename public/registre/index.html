@@ -36,7 +36,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .choice{display:block;width:100%;min-height:64px;padding:16px;border-radius:16px;background:#fff;border:2px solid var(--soft);font-size:19px;font-weight:600;text-align:center;margin-top:12px}
 .choice:active,.choice.on{border-color:var(--red);background:#fff3ef}
 .or{text-align:center;color:var(--mute);font-size:14px;margin-top:12px;font-style:italic}
-.both{display:block;width:100%;min-height:48px;margin-top:12px;border-radius:14px;border:2px dashed var(--soft);color:var(--mute);font-weight:600}
+.both{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:62px;margin-top:14px;border-radius:18px;background:#fff;border:3px solid var(--soft);box-shadow:0 5px 0 var(--soft);color:var(--ink);font-weight:700;font-size:17px}
+.both .emo{font-size:26px;line-height:1}
 .back{color:var(--cream);opacity:.75;font-size:14px;padding:10px 6px;margin-top:8px}
 .names{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
 .names button{min-height:52px;border-radius:14px;background:#fff;border:2px solid var(--soft);font-weight:600}
@@ -168,7 +169,7 @@ body.chef #snd{display:none}
 .vcard.win{border-color:var(--red);background:#fff3ef;transform:scale(1.07) rotate(-1.5deg);box-shadow:0 6px 0 var(--red2)}
 .vcard.lose{opacity:.12;transform:scale(.86)}
 .vs{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--pine);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;z-index:2;border:3px solid var(--cream)}
-.both.win{border-style:solid;border-color:var(--red);color:var(--red)}
+.both.win{border-color:var(--red);color:var(--red);box-shadow:0 5px 0 var(--red2)}
 .spark{position:fixed;z-index:9;pointer-events:none;font-size:18px;animation:sp .75s ease-out forwards}
 @keyframes sp{to{transform:translate(var(--dx),var(--dy)) scale(.3) rotate(140deg);opacity:0}}
 .chap .emo{display:inline-block;animation:bounce .9s cubic-bezier(.3,1.6,.5,1) both}
@@ -240,7 +241,7 @@ var FIREBASE_CONFIG={apiKey:"AIzaSyDKNGLLL3Md--FWrboj2kdb2u51CVoZfLc",authDomain
 var ROOT="rooms/atelier-des-lutins-2027";
 var PEOPLE=[{"id": "marie-jeanne", "n": "Marie-Jeanne", "h": "6410a79de7851bd1b3259ae6b959c04418e7f4611fd3cb7fc12b6ceee237bd56"}, {"id": "jean-philippe", "n": "Jean-Philippe", "h": "6e438e541b5f949ec9dee85433a99b1c291685b85add2307d32797be20a2103d"}, {"id": "agathe", "n": "Agathe", "h": "6406b846f6a7c0385114a05290bb5a16ecc98132ff2a9570bf8030c1d40eb97b"}, {"id": "jonathan", "n": "Jonathan", "h": "cedbae36b8eadd3f001be8eb0514e5ede00c993b584465fa43cbef56d104e4a6"}, {"id": "chantal", "n": "Chantal", "h": "624d1438153f1e39efbb1af87d954b5fe8a07145ca1dae370742e8c07a011c68"}, {"id": "morgane", "n": "Morgane", "h": "1bada48a79b224f58b2b2dcad76d9ca71da3f9ac7a10688f7d74bb2096757c45"}, {"id": "pascaline", "n": "Pascaline", "h": "4a0be50373a24185198377565efe9b3954485ccf7793839e6278df9a553df8e0"}, {"id": "pierre", "n": "Pierre", "h": "d0bd3f2d5afc6d0872fd71bec2ce6335349b6268562f4b4a420963b6721f260e"}, {"id": "test", "n": "Test", "h": "86618a5afd4b3183c814e5a3c6e9b0bd1e57782a2bf3d6784622b5227f287908", "test": true}];
 var CHEF_H="22496401a360769d30d8491bb052c1c538bd8672b1b361cb3558808bb30c4ea0";
-var CODES_ENC={"iv": "d8a64208a4bf47ef03795d73", "ct": "0df12e4c7ec6238a8998c96626243f1017e74b07c1411588c797fbc35a58b2a5b0e3b4012ba6ccdfcb7ab8a238852a4cbe1817e7f586b834eaa331ecd4d69c2f9ffa4e79548ce292b0b172d44bcf610b92ea734ae84f56e63ccffe97c1347152579ca7b7f74c68307451608770fd4a821028892e4c95c7afcb64d21c01e97b342e478bce1855cc4e5ca3bbe43d194b1c1f7777359244db2102c7eb96fe608f889e4e7bd8267cc73a3607f00a6d95ba7c3b3f326d7a88f8b6ea35d9db866060483fb0aae6"};
+var CODES_ENC={"iv": "1e6efd72299b6cf166494357", "ct": "82e6ad32f94bfe037b95717a403580454f075ff75bcdf989dded6a61735955e8ccd50d867d5799116ff26fde75af31ec286597cdb8bcb4e8bee1b9f1af29c427960eaeca2399d64ea2a3c4408e2a4f2d9f938771f4781218dccdd93bda1325cd2b71e6b1abbb87f2fd971467eec207dfd9f663c563691adc281d18587603fe39edc264d8761e0e0b18243e0fc88fffa8553d6a8ea698a88fc661d4a3b5082d4cf0d109ebf8077a53aaa888e38e3f359bb6297baf51f855b4873d3d4d78ffba8960ffde90"};
 var SALT="atelier-des-lutins|";
 var DEADLINE=new Date("2026-12-31T23:59:59+01:00").getTime();
 
@@ -652,8 +653,8 @@ function vDuel(id){
  var first=f?["B",d[2],e[1]]:["A",d[1],e[0]],second=f?["A",d[1],e[0]]:["B",d[2],e[1]];
  var card=function(x,cls){return '<button class="vcard '+cls+'" data-act="duel" data-id="'+id+'" data-v="'+x[0]+'"><span class="emo">'+x[2]+'</span><span>'+esc(x[1])+'</span></button>';};
  return '<div class="card duel"><div class="k" style="margin:0;text-align:center">Duel '+k+' sur '+S.order.duels.length+'</div><h2 style="text-align:center;margin:4px 0 0">Tu préfères...</h2>'+
- '<div class="versus">'+card(first,"l")+'<div class="vs">ou</div>'+card(second,"r")+'</div><button class="both" data-act="duel" data-id="'+id+'" data-v="=">Les deux me vont</button>'+
- (k===1?'<p class="hint" style="text-align:center;margin:12px 0 0">Touche la carte que tu préfères.</p>':"")+'</div>';
+ '<div class="versus">'+card(first,"l")+'<div class="vs">ou</div>'+card(second,"r")+'</div><button class="both" data-act="duel" data-id="'+id+'" data-v="="><span class="emo">🤝</span><span>Les deux me vont</span></button>'+
+ (k===1?'<p class="hint" style="text-align:center;margin:12px 0 0">Touche la carte que tu préfères. Si tu n\'arrives pas à choisir, « Les deux me vont » est là pour ça.</p>':"")+'</div>';
 }
 function vScene(id){
  var s=byId(SCENES,id),cur=S.a.scene[id],h='<div class="card"><h2>'+esc(s.q)+'</h2>';
