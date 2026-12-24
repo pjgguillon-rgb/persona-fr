@@ -119,7 +119,21 @@ h1{font-size:32px}h2{font-size:27px}.brand b{font-size:28px}
 
 /* v3 : application plein écran, défilement dans la carte */
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
-body.chef{overflow:auto;height:auto}
+html.chef{height:auto;overflow:auto;overscroll-behavior:auto}
+body.chef{overflow:visible;height:auto}
+.cl{border-top:1px solid var(--soft);padding:10px 0}
+.cl .top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;justify-content:space-between}
+.cl .top b{flex:1 1 150px;min-width:0}
+.who .top b{flex:1 1 90px}
+.cl .sc{font-weight:800;font-size:19px;font-variant-numeric:tabular-nums}
+.cl .sc.sm{font-size:13px;font-weight:700;color:var(--mute)}
+.cl .sub{font-size:13px;color:var(--mute);margin-top:5px;line-height:1.5}
+.cl .meter{margin-top:6px}
+.cl.off b{opacity:.45;text-decoration:line-through}
+.tog{border:2px solid var(--soft);background:#fff;border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700;min-height:38px;color:var(--mute)}
+.tog.on{background:#d6efdd;border-color:#2c7a55;color:#14532d}
+details{border-top:1px solid var(--soft);padding:10px 0}
+summary{font-weight:700;font-size:17px;min-height:32px;cursor:pointer}
 main{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:8px 14px calc(10px + env(safe-area-inset-bottom))}
 body.chef main{height:auto;display:block}
 .brand{margin:0 0 6px;flex:none}.brand b{font-size:24px;line-height:1.1}.brand span{font-size:12px}
@@ -179,6 +193,9 @@ body.chef #snd{display:none}
 .rank .n{width:30px;height:30px}
 .chap{padding:18px 18px 22px}.chap .emo{font-size:clamp(40px,8vh,64px)}
 .chap h1{margin-bottom:4px}
+.card>.btn.ghost{position:relative;z-index:4}
+.card>.btn.locked:not(.ghost){background:#d9aaa5;box-shadow:0 4px 0 #c5938d,0 -12px 14px 4px var(--cream),0 20px 0 10px var(--cream)}
+.hint.sub{font-size:13px;margin:-2px 0 8px}
 #app>.card.login2{margin:0 0 auto}
 .card.login2>.btn:not(.ghost){position:static;box-shadow:0 4px 0 var(--red2)}
 .tlink{display:block;margin:8px auto 0;background:none;border:0;color:var(--mute);font-size:12px;text-decoration:underline;min-height:30px}
@@ -192,7 +209,6 @@ body.chef #snd{display:none}
 <main>
   <div class="brand"><b>La fabrique des lutins</b><span>Cadeaux sur mesure</span></div>
   <button id="snd" class="emo" data-act="snd" aria-label="Son">🔔</button>
-  <label id="hapl" aria-hidden="true" style="position:fixed;left:-200px;top:0;opacity:0;pointer-events:none"><input type="checkbox" switch tabindex="-1"></label>
   <div id="warn">Réponses non envoyées pour le moment. Continue, elles restent sur ce téléphone, et préviens Pierre.</div>
   <div id="app"><div class="card"><p>Les lutins ouvrent le grand registre...</p></div></div>
 </main>
@@ -277,8 +293,8 @@ var OPEN=[
  ["o3","Quelque chose que les lutins doivent absolument savoir ?"]
 ];
 var MONTHS=[["m1","Janvier"],["m2","Février"],["m3","Mars"],["m5","Mai"],["m6","Juin"],["m9","Septembre"],["m10","Octobre"],["m11","Novembre"],["m12","Décembre"]];
-var DAYS=[["sam","Samedi"],["dim","Dimanche"],["ven","Vendredi"],["lun","Lundi"],["sem","Autres jours de semaine, en posant un congé"]];
-var NIGHTS=[["0","Aucune"],["1","Une"],["2","Deux"],["3","Trois"]];
+var DAYS=[["sam","Samedi"],["dim","Dimanche"],["ven","Vendredi"],["lun","Lundi"],["sem","Mardi, mercredi ou jeudi"]];
+var NIGHTS=[["0","Aucune"],["1","1 nuit"],["2","2 nuits"],["3","3 ou plus"]];
 var EARLY=["Pas de contrainte","5 h","6 h","7 h","8 h","9 h","10 h","11 h","Midi"];
 var LATE=["Pas de contrainte","Même en pleine nuit","18 h","19 h","20 h","21 h","22 h","23 h","Minuit","1 h","2 h"];
 var SLOTS=[
@@ -312,10 +328,10 @@ var PROFILES={
 
 var CHAPS={
  c1:["🧝","Chapitre 1","Le grand tri","Le lutin archiviste","Trois classements pour commencer. Ne réfléchis pas trop, ton premier élan est le bon."],
- c2:["🛷","Chapitre 2","Les duels du traîneau","La lutine en chef","Deux cartes à chaque fois. Touche ou pousse celle que tu préfères. Si tu hésites vraiment, il reste « Les deux me vont »."],
+ c2:["🛷","Chapitre 2","Les duels du traîneau","La lutine en chef","Deux cartes à chaque fois. Touche celle que tu préfères. Si tu hésites vraiment, il reste « Les deux me vont »."],
  c2b:["☕","Pause","Chocolat chaud","Le lutin cuisinier","Tu as fait la moitié des duels. Une gorgée, et on repart."],
  c3:["🌙","Chapitre 3","Ferme les yeux","La lutine rêveuse","Quatre petites scènes. Imagine-toi dedans et choisis ce qui te ressemble."],
- c4:["🎚️","Chapitre 4","Les réglages fins","Le lutin mécanicien","Cinq curseurs à pousser. Il n'y a pas de bonne position."],
+ c4:["🎚️","Chapitre 4","Les réglages fins","Le lutin mécanicien","Cinq curseurs à régler. Il n'y a pas de bonne position."],
  c5:["🚫","Chapitre 5","Les lignes rouges","Le lutin prudent","Dis-nous ce dont tu ne veux surtout pas. Promis, personne ne jugera."],
  c6:["🧳","Chapitre 6","Le carnet de voyage","La lutine curieuse","Tu as déjà roulé ta bosse ? Montre-nous ce que tu connais déjà."],
  c7:["✉️","Chapitre 7","Trois mots","Le lutin facteur","Trois petites questions libres. Tu peux passer si tu n'as rien à ajouter."],
@@ -471,14 +487,18 @@ function kick(){
  if(AU.on&&!AU.playing)music();
 }
 document.addEventListener("touchend",kick,{passive:true});document.addEventListener("click",kick,true);
-function haptic(){try{if(navigator.vibrate){navigator.vibrate(14);return;}var l=document.getElementById("hapl");if(l)l.click();}catch(e){}}
+function haptic(){try{if(navigator.vibrate){navigator.vibrate(14);return;}var l=document.createElement("label");l.setAttribute("aria-hidden","true");l.style.display="none";var i=document.createElement("input");i.type="checkbox";i.setAttribute("switch","");l.appendChild(i);document.head.appendChild(l);l.click();document.head.removeChild(l);}catch(e){}}
 function burst(x,y,set){set=set||["✨","⭐","❄️"];for(var i=0;i<12;i++){var s=document.createElement("span");s.className="spark emo";s.textContent=set[i%set.length];var a=Math.random()*6.28,r=50+Math.random()*80;
  s.style.left=x+"px";s.style.top=y+"px";s.style.setProperty("--dx",Math.cos(a)*r+"px");s.style.setProperty("--dy",Math.sin(a)*r+"px");document.body.appendChild(s);setTimeout(function(e){e.remove();},800,s);}}
-function cue(cd){
- if(!cd)return;
+function cue(cd,key){
+ if(!cd)return;key=key||ui.lastKey||"";ui.seen=ui.seen||{};
+ var bt=cd.classList.contains("end")?null:cd.querySelector(":scope > .btn:not(.ghost)");
  var upd=function(){var more=cd.scrollHeight-cd.clientHeight-cd.scrollTop>24,el=cd.querySelector(".cue");
-  if(more&&!el){el=document.createElement("div");el.className="cue";el.innerHTML="<span>▾ Fais défiler</span>";var bt=cd.querySelector(":scope > .btn:not(.ghost)");if(bt&&!cd.classList.contains("end")){el.classList.add("hi");cd.insertBefore(el,bt);}else cd.appendChild(el);}
-  else if(!more&&el)el.remove();};
+  if(!more)ui.seen[key]=1;
+  var lock=!!bt&&more&&!ui.seen[key];if(bt)bt.classList.toggle("locked",lock);
+  if(more&&!el){el=document.createElement("div");el.className="cue";el.innerHTML="<span></span>";if(bt){el.classList.add("hi");cd.insertBefore(el,bt);}else cd.appendChild(el);}
+  else if(!more&&el){el.remove();el=null;}
+  if(el)el.firstChild.textContent=lock?"▾ Fais défiler jusqu'en bas":"▾ Fais défiler";};
  cd.addEventListener("scroll",upd,{passive:true});setTimeout(upd,60);setTimeout(upd,500);
 }
 function sndIcon(){var b=document.getElementById("snd");if(b)b.textContent=AU.on?"🔔":"🔕";}
@@ -630,11 +650,11 @@ function sel(id,list,v){return '<select id="'+id+'"><option value="">Choisis...<
 function vDispo(){
  var d=S.a.dispo,h='<div class="card"><h2>Tes disponibilités, en général</h2><p class="hint">Dernière ligne droite. Ici, tout le monde a les mêmes questions.</p>';
  h+='<label class="q">Quels mois te conviennent en 2027 ?</label><div class="chips">'+MONTHS.map(function(m){return '<label><input type="checkbox" data-month="'+m[0]+'" '+(d.months[m[0]]?"checked":"")+'><span>'+m[1]+'</span></label>';}).join("")+'</div>';
- h+='<label class="q">Quels jours peux-tu te libérer ?</label><div class="checks">'+DAYS.map(function(m){return '<label><input type="checkbox" data-day="'+m[0]+'" '+(d.days[m[0]]?"checked":"")+'><span>'+m[1]+'</span></label>';}).join("")+'</div>';
- h+='<label class="q">Combien de nuits peux-tu t\'absenter sans difficulté ?</label><div class="seg">'+NIGHTS.map(function(n){return '<button data-act="nights" data-v="'+n[0]+'" class="'+(d.nights===n[0]?"on":"")+'">'+n[1]+'</button>';}).join("")+'</div>';
+ h+='<label class="q">Quels jours pourrais-tu être libre ?</label><p class="hint sub">Coche tous les jours possibles, y compris ceux où il te faudrait poser un congé.</p><div class="checks">'+DAYS.map(function(m){return '<label><input type="checkbox" data-day="'+m[0]+'" '+(d.days[m[0]]?"checked":"")+'><span>'+m[1]+'</span></label>';}).join("")+'</div>';
+ h+='<label class="q">Au maximum, combien de nuits d\'affilée peux-tu t\'absenter ?</label><p class="hint sub">Donne ton maximum : si tu réponds 2 nuits, une seule te va aussi.</p><div class="seg">'+NIGHTS.map(function(n){return '<button data-act="nights" data-v="'+n[0]+'" class="'+(d.nights===n[0]?"on":"")+'">'+n[1]+'</button>';}).join("")+'</div>';
  h+='<label class="q" for="early">Le matin, tu peux partir au plus tôt à...</label>'+sel("early",EARLY,d.early);
  h+='<label class="q" for="late">Le soir, tu dois être rentré au plus tard à...</label>'+sel("late",LATE,d.late);
- h+='<label class="q" for="note">Des périodes déjà prises ? (facultatif)</label><textarea id="note" maxlength="400">'+esc(d.note)+'</textarea>';
+ h+='<label class="q" for="note">Des dates de 2027 où tu sais déjà que tu ne seras pas libre ? (facultatif)</label><textarea id="note" maxlength="400" placeholder="Exemple : en vacances du 2 au 16 août, un mariage le 12 juin">'+esc(d.note)+'</textarea>';
  return h+'<button class="btn" data-act="dispo">Voir les dates précises</button></div>';
 }
 function prefill(){
@@ -706,8 +726,8 @@ function vEnd(){
 }
 function render(){
  if(location.hash==="#chef"){renderChef();return;}
- document.body.className="";
- if(!S){app.innerHTML=vLogin();var c=$("#code");if(c){c.focus();c.addEventListener("input",function(){if(/^\d{4}$/.test((c.value||"").trim()))login();});}cue(app.querySelector(".card"));return;}
+ document.body.className="";document.documentElement.className="";
+ if(!S){app.innerHTML=vLogin();var c=$("#code");if(c){c.focus();c.addEventListener("input",function(){if(/^\d{4}$/.test((c.value||"").trim()))login();});}cue(app.querySelector(".card"),"login"+(ui.pick||""));return;}
  var st=seq()[S.pos],h="";
  if(S.done&&!ui.editDates)st={t:"end"};
  if(st.t==="intro")h=vIntro();else if(st.t==="chap")h=vChap(st.id);else if(st.t==="rank")h=vRank(st.id);else if(st.t==="duel")h=vDuel(st.id);else if(st.t==="scene")h=vScene(st.id);
@@ -747,6 +767,7 @@ function start(id,remote){
 document.addEventListener("click",function(e){
  var b=e.target.closest("[data-act]");
  if(!b)return;var a=b.dataset.act,id=b.dataset.id,v=b.dataset.v;
+ if(b.classList.contains("locked")){var lc=b.closest(".card");if(lc)lc.scrollBy({top:lc.clientHeight*.75,behavior:"smooth"});sfx("tick");return;}
  if(a==="snd"){AU.on=!AU.on;ls("lutins_sound",AU.on?1:0);au();if(AU.out)AU.out.gain.value=AU.on?1:0;if(AU.on){AU.started=1;music();sfx("tick");}sndIcon();return;}
  if(a==="next"||a==="back"||a==="sliders"||a==="open"||a==="dispo"||a==="scene")sfx("tick");
  if(a==="pick"){ui.pick=id;ui.err="";render();}
@@ -762,7 +783,7 @@ document.addEventListener("click",function(e){
   var rc=b.getBoundingClientRect();burst(rc.left+rc.width/2,rc.top+rc.height/2);
   setTimeout(function(){S.a.duel[id]=v;next();},420);
  }
- else if(a==="scene"){S.a.scene[id]=v;next();}
+ else if(a==="scene"){haptic();S.a.scene[id]=v;next();}
  else if(a==="sliders"){document.querySelectorAll("[data-sl]").forEach(function(i){S.a.slider[i.dataset.sl]=+i.value;});next();}
  else if(a==="seal"){
   if(ui.busy)return;ui.busy=true;AU.started=1;au();haptic();sfx("seal");music();
@@ -773,7 +794,7 @@ document.addEventListener("click",function(e){
  else if(a==="dejac"){var nv={n:"f",f:"r",r:"n"}[S.a.deja[id]||"n"];S.a.deja[id]=nv;b.className="chip "+nv;b.querySelector("small").textContent=DLAB[nv];}
  else if(a==="deja"){haptic();S.a.deja[id]=v;b.parentNode.querySelectorAll("button").forEach(function(x){x.className=x===b?"on":"";});}
  else if(a==="open"){document.querySelectorAll("[data-open]").forEach(function(t){S.a.open[t.dataset.open]=t.value.trim();});next();}
- else if(a==="nights"){S.a.dispo.nights=v;b.parentNode.querySelectorAll("button").forEach(function(x){x.className=x===b?"on":"";});}
+ else if(a==="nights"){haptic();S.a.dispo.nights=v;b.parentNode.querySelectorAll("button").forEach(function(x){x.className=x===b?"on":"";});}
  else if(a==="dispo"){
   var d=S.a.dispo;d.early=$("#early").value;d.late=$("#late").value;d.note=$("#note").value.trim();
   var nm=Object.keys(d.months).filter(function(k){return d.months[k];}).length,nd=Object.keys(d.days).filter(function(k){return d.days[k];}).length;
@@ -830,53 +851,54 @@ function group(ids){
 }
 
 /* ---------- page du chef ---------- */
-var chef={ok:false,test:false};
+var chef={ok:false,ex:ls("lutins_chef_ex")||{test:true}};
 function chefLogin(){var c=($("#chefcode").value||"").trim();sha(SALT+"chef|"+c).then(function(h){if(h!==CHEF_H){toast("Code incorrect");return;}chef.ok=true;ls("lutins_chef",1);DB.watch(function(all){ALL=all;renderChef();});});}
 function chefAct(a,id){
  if(a==="cheflogin")chefLogin();
- else if(a==="cheftest"){chef.test=!chef.test;renderChef();}
+ else if(a==="chefex"){chef.ex[id]=!chef.ex[id];ls("lutins_chef_ex",chef.ex);renderChef();}
  else if(a==="chefwipe"){if(confirm("Effacer les réponses du compte Test ?"))DB.remove("test").then(function(){ls("lutins_state_test",null);toast("Compte Test effacé");});}
 }
 function fmt(t){if(!t)return "";var d=new Date(t);return d.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});}
 function pills(list,cls){return list.map(function(t){return '<span class="pill '+cls+'">'+esc(t)+'</span>';}).join("");}
 function renderChef(){
- document.body.className="chef";
+ document.body.className="chef";document.documentElement.className="chef";
  if(!chef.ok){app.innerHTML='<div class="card" style="max-width:420px;margin:0 auto"><h1>Bureau du lutin en chef</h1><p class="hint">Réservé à l\'organisateur.</p><input id="chefcode" type="password" autocomplete="off" placeholder="Code du chef"><button class="btn" data-act="cheflogin">Ouvrir</button></div>';return;}
- var people=PEOPLE.filter(function(p){return chef.test?true:!p.test;});
- var done=people.filter(function(p){return ALL[p.id]&&ALL[p.id].done;}).map(function(p){return p.id;});
+ var ex=chef.ex,isDone=function(p){return !!(ALL[p.id]&&ALL[p.id].done);};
  var real=PEOPLE.filter(function(p){return !p.test;});
- var h='<div class="card"><h2>Qui a répondu</h2><table><tr><th>Prénom</th><th>État</th><th>Envoyé le</th><th>Dates modifiées le</th><th>Profil</th></tr>';
- people.forEach(function(p){var r=ALL[p.id];var st=!r?'<span class="pill grey">Pas commencé</span>':r.done?'<span class="pill green">Terminé</span>':'<span class="pill amber">En cours</span>';
-  h+='<tr><td><b>'+esc(p.n)+'</b></td><td>'+st+'</td><td>'+esc(fmt(r&&r.doneAt))+'</td><td>'+esc(fmt(r&&r.datesAt))+'</td><td>'+(r&&r.done?esc(PROFILES[profile(norm(Object.assign({id:p.id},r)).a)][0]):"")+'</td></tr>';});
- h+='</table><p class="hint" style="margin-top:10px">'+real.filter(function(p){return ALL[p.id]&&ALL[p.id].done;}).length+' réponse(s) complète(s) sur '+real.length+'. <button class="pill grey" data-act="cheftest">'+(chef.test?"Masquer":"Inclure")+' le compte Test</button> <button class="pill grey" data-act="chefwipe">Effacer le compte Test</button></p></div>';
- if(!done.length){app.innerHTML=h+'<div class="card"><p>Les classements apparaîtront dès la première réponse complète.</p></div>';return;}
+ var done=PEOPLE.filter(function(p){return isDone(p)&&!ex[p.id];}).map(function(p){return p.id;});
+ var h='<div class="card"><h2>Qui a répondu</h2><p class="hint">Touche « Compté » pour écarter les réponses de quelqu\'un des classements, sans les effacer. Touche « Écarté » pour les reprendre.</p>';
+ PEOPLE.forEach(function(p){var r=ALL[p.id];var st=!r?'<span class="pill grey">Pas commencé</span>':r.done?'<span class="pill green">Terminé</span>':'<span class="pill amber">En cours</span>',sub=[];
+  if(r&&r.doneAt)sub.push("Envoyé le "+fmt(r.doneAt));if(r&&r.datesAt)sub.push("dates modifiées le "+fmt(r.datesAt));if(r&&r.done)sub.push(PROFILES[profile(norm(Object.assign({id:p.id},r)).a)][0]);
+  h+='<div class="cl who'+(ex[p.id]&&isDone(p)?" off":"")+'"><div class="top"><b>'+esc(p.n)+(p.test?' <span class="hint">(compte d\'essai)</span>':"")+'</b>'+st+(isDone(p)?'<button class="tog'+(ex[p.id]?"":" on")+'" data-act="chefex" data-id="'+p.id+'">'+(ex[p.id]?"Écarté":"Compté")+'</button>':"")+'</div>'+(sub.length?'<div class="sub">'+esc(sub.join(" · "))+'</div>':"")+'</div>';});
+ h+='<p class="hint" style="margin-top:10px">'+real.filter(isDone).length+' réponse(s) complète(s) sur '+real.length+', '+done.length+' prise(s) en compte dans les classements. <button class="pill grey" data-act="chefwipe">Effacer le compte Test</button></p></div>';
+ if(!done.length){app.innerHTML=h+'<div class="card"><p>Les classements apparaîtront dès qu\'une réponse complète sera prise en compte.</p></div>';return;}
  var g=group(done),nm=function(id){return person(id).n;};
  var tbl=function(title,key,note){var rows=g.rows.slice().sort(function(x,y){return y[key]-x[key]||y.mean-x.mean;});
-  var t='<div class="card"><h2>'+title+'</h2><p class="hint">'+note+'</p><table><tr><th>#</th><th>Proposition</th><th class="num">Moyenne</th><th class="num">Plus bas</th><th></th><th>Écartée pour</th></tr>';
-  rows.forEach(function(r,i){t+='<tr><td>'+(i+1)+'</td><td><b>'+esc(PROPS[r.p].n)+'</b></td><td class="num">'+r.mean+'</td><td class="num">'+r.min+'</td><td><div class="meter"><i style="width:'+r[key]+'%"></i></div></td><td>'+pills(r.blocked.map(nm),"red")+'</td></tr>';});
-  return t+'</table></div>';};
+  var t='<div class="card"><h2>'+title+'</h2><p class="hint">'+note+'</p>';
+  rows.forEach(function(r,i){t+='<div class="cl"><div class="top"><b>'+(i+1)+'. '+esc(PROPS[r.p].n)+'</b><span class="sc">'+r[key]+'</span></div><div class="meter"><i style="width:'+r[key]+'%"></i></div><div class="sub">Moyenne '+r.mean+' · note la plus basse '+r.min+(r.blocked.length?' · écartée pour '+pills(r.blocked.map(nm),"red"):"")+'</div></div>';});
+  return t+'</div>';};
  h+=tbl("Classement « meilleure moyenne »","mean","Note de 0 à 100 par personne, 100 pour sa proposition préférée. Une ligne rouge ou un nombre de nuits impossible met la note à 0.");
  h+=tbl("Classement « personne de déçu »","min","Classé d'après la note la plus basse du groupe : la proposition en tête est celle qui laisse le moins de monde de côté.");
- h+='<div class="card"><h2>Détail par personne</h2>';
+ h+='<div class="card"><h2>Détail par personne</h2><p class="hint">Touche un prénom pour déplier ses réponses.</p>';
  done.forEach(function(id){var a=norm(Object.assign({id:id},ALL[id])).a,per=g.per[id];
   var order=PK.slice().sort(function(x,y){return per[y].pct-per[x].pct;});
-  h+='<details><summary>'+esc(nm(id))+'</summary><table><tr><th>Proposition</th><th class="num">Note</th><th>Bloquant</th><th>À surveiller</th></tr>';
-  order.forEach(function(p){h+='<tr><td>'+esc(PROPS[p].n)+'</td><td class="num">'+per[p].pct+(per[p].block.length?' <span class="hint">('+per[p].free+' sans blocage)</span>':"")+'</td><td>'+pills(per[p].block,"red")+'</td><td>'+pills(per[p].warn,"amber")+'</td></tr>';});
-  h+='</table><p class="hint" style="margin-top:8px"><b>Classements :</b> '+RANKS.map(function(r){return (a.rank[r.id]||[]).map(function(k){return byId(r.items,k)[1];}).join(" > ");}).join(" · ")+'</p>';
+  h+='<details><summary>'+esc(nm(id))+'</summary>';
+  order.forEach(function(p){var q=per[p];h+='<div class="cl"><div class="top"><b>'+esc(PROPS[p].n)+'</b><span class="sc">'+q.pct+'</span></div>'+((q.block.length||q.warn.length)?'<div class="sub">'+(q.block.length?'Bloquant : '+pills(q.block,"red")+' ('+q.free+' sans ce blocage) ':"")+(q.warn.length?'À surveiller : '+pills(q.warn,"amber"):"")+'</div>':"")+'</div>';});
+  h+='<p class="hint" style="margin-top:8px"><b>Classements :</b> '+RANKS.map(function(r){return (a.rank[r.id]||[]).map(function(k){return byId(r.items,k)[1];}).join(" > ");}).join(" · ")+'</p>';
   h+='<p class="hint"><b>Duels :</b> '+DUELS.filter(function(d){return d[0][0]==="d";}).map(function(d){var v=a.duel[d[0]];return v==="A"?d[1]:v==="B"?d[2]:v==="="?"("+d[1]+" = "+d[2]+")":"";}).filter(Boolean).map(esc).join(" · ")+'</p>';
   h+='<p class="hint"><b>Scènes :</b> '+SCENES.map(function(s){var v=a.scene[s.id];return v?s.q+" "+byId(s.o,v)[1]:"";}).filter(Boolean).map(esc).join(" · ")+'</p>';
   h+='<p class="hint"><b>Curseurs :</b> '+SLIDERS.map(function(s){return s.id+" "+(a.slider[s.id]==null?"?":a.slider[s.id]);}).join(" · ")+'</p>';
   h+='<p class="hint"><b>Lignes rouges :</b> '+(REDS.filter(function(r){return a.red[r[0]];}).map(function(r){return esc(r[1]);}).join(" · ")||"aucune")+'</p>';
   h+='<p class="hint"><b>Déjà fait :</b> '+(DEJA.filter(function(r){return a.deja[r[0]]==="f"||a.deja[r[0]]==="r";}).map(function(r){return esc(r[1])+(a.deja[r[0]]==="r"?" (y retournerait)":"");}).join(" · ")||"rien")+'</p></details>';});
  h+='</div>';
- h+='<div class="card"><h2>Dates précises</h2><table><tr><th>Créneau</th><th>Sert à</th><th class="num">Oui</th><th class="num">Peut-être</th><th class="num">Non</th><th>Indisponibles</th></tr>';
+ h+='<div class="card"><h2>Dates précises</h2>';
  SLOTS.forEach(function(s){var o=[],p=[],n=[];done.forEach(function(id){var v=(ALL[id].a&&ALL[id].a.slots||{})[s[0]]||"n";(v==="o"?o:v==="p"?p:n).push(nm(id));});
-  h+='<tr><td><b>'+esc(s[1])+'</b></td><td>'+s[4].map(function(k){return esc(PROPS[k].n);}).join(", ")+'</td><td class="num">'+o.length+'</td><td class="num">'+p.length+'</td><td class="num">'+n.length+'</td><td>'+pills(n,"red")+pills(p,"amber")+'</td></tr>';});
- h+='</table></div>';
- h+='<div class="card"><h2>Disponibilités générales</h2><table><tr><th>Prénom</th><th>Mois</th><th>Jours</th><th class="num">Nuits</th><th>Départ au plus tôt</th><th>Retour au plus tard</th><th>Périodes prises</th></tr>';
- done.forEach(function(id){var d=norm(Object.assign({id:id},ALL[id])).a.dispo;
-  h+='<tr><td><b>'+esc(nm(id))+'</b></td><td>'+MONTHS.filter(function(m){return d.months[m[0]];}).map(function(m){return m[1].slice(0,4);}).join(", ")+'</td><td>'+DAYS.filter(function(m){return d.days[m[0]];}).map(function(m){return m[0];}).join(", ")+'</td><td class="num">'+esc(d.nights)+'</td><td>'+esc(d.early)+'</td><td>'+esc(d.late)+'</td><td>'+esc(d.note)+'</td></tr>';});
- h+='</table></div>';
+  h+='<div class="cl"><div class="top"><b>'+esc(s[1])+'</b><span class="sc sm">'+o.length+' oui · '+p.length+' peut-être · '+n.length+' non</span></div><div class="sub">Sert à : '+s[4].map(function(k){return esc(PROPS[k].n);}).join(", ")+((n.length||p.length)?'<br>'+(n.length?'Non : '+pills(n,"red"):"")+(p.length?' Peut-être : '+pills(p,"amber"):""):"")+'</div></div>';});
+ h+='</div>';
+ h+='<div class="card"><h2>Disponibilités générales</h2>';
+ done.forEach(function(id){var d=norm(Object.assign({id:id},ALL[id])).a.dispo,ng=byId(NIGHTS,d.nights);
+  h+='<div class="cl"><div class="top"><b>'+esc(nm(id))+'</b></div><div class="sub">Mois : '+(MONTHS.filter(function(m){return d.months[m[0]];}).map(function(m){return m[1];}).join(", ")||"aucun")+'<br>Jours : '+(DAYS.filter(function(m){return d.days[m[0]];}).map(function(m){return m[1];}).join(", ")||"aucun")+'<br>Nuits au maximum : '+esc(ng?ng[1]:d.nights)+'<br>Départ au plus tôt : '+esc(d.early)+' · retour au plus tard : '+esc(d.late)+(d.note?'<br>Déjà pris : '+esc(d.note):"")+'</div></div>';});
+ h+='</div>';
  h+='<div class="card"><h2>Mots pour les lutins</h2>';
  OPEN.forEach(function(o){h+='<h3 style="margin:12px 0 4px;font-size:16px">'+esc(o[1])+'</h3>';var any=false;done.forEach(function(id){var t=(ALL[id].a&&ALL[id].a.open||{})[o[0]];if(t){any=true;h+='<p><b>'+esc(nm(id))+' :</b> '+esc(t)+'</p>';}});if(!any)h+='<p class="hint">Aucune réponse.</p>';});
  h+='</div>';
