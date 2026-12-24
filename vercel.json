@@ -3,7 +3,7 @@
   "redirects": [
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "atelier-des-lutins.vercel.app" }],
+      "has": [{ "type": "host", "value": "la-fabrique-des-lutins.vercel.app" }],
       "destination": "/registre/",
       "permanent": false
     }

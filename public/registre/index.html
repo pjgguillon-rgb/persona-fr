@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0f2a22">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
-<title>L'atelier des lutins</title>
+<title>La fabrique des lutins</title>
 <style>
 :root{--night:#0f2a22;--pine:#17402f;--cream:#fbf5e9;--ink:#1d2a24;--red:#b3261e;--red2:#8f1c16;--gold:#d8a531;--soft:#e9dfc9;--mute:#6b6f66}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -185,7 +185,7 @@ body.chef #snd{display:none}
 <body>
 <div id="snow"></div>
 <main>
-  <div class="brand"><b>L'atelier des lutins</b><span>Service des cadeaux en retard</span></div>
+  <div class="brand"><b>La fabrique des lutins</b><span>Service des cadeaux en retard</span></div>
   <button id="snd" class="emo" data-act="snd" aria-label="Son">🔔</button>
   <label id="hapl" aria-hidden="true" style="position:fixed;left:-200px;top:0;opacity:0;pointer-events:none"><input type="checkbox" switch tabindex="-1"></label>
   <div id="warn">Réponses non envoyées pour le moment. Continue, elles restent sur ce téléphone, et préviens Pierre.</div>
@@ -502,19 +502,19 @@ function isOpen(){return Date.now()<DEADLINE;}
 function bar(){var q=seq(),p=Math.round(100*S.pos/(q.length-1));return '<div class="bar"><i style="width:'+p+'%"></i><span class="sl emo" style="left:'+p+'%">🛷</span></div>';}
 function backBtn(){return S.pos>0&&!S.done?'<button class="back" data-act="back">← Écran précédent</button>':"";}
 function vLogin(){
- var h='<div class="card"><h1>Ho ho ho !</h1><p>Qui frappe à la porte de l\'atelier ?</p><div class="names">';
+ var h='<div class="card"><h1>Ho ho ho !</h1><p>Qui frappe à la porte de la fabrique ?</p><div class="names">';
  PEOPLE.forEach(function(p){h+='<button data-act="pick" data-id="'+p.id+'" class="'+(ui.pick===p.id?"on":"")+'">'+esc(p.n)+'</button>';});
  h+='</div>';
- if(ui.pick){h+='<label class="q" for="code">Ton code secret, '+esc(person(ui.pick).n)+'</label><input id="code" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="····">'+(ui.err?'<p class="hint" style="color:#b3261e;margin-top:8px">'+esc(ui.err)+'</p>':"")+'<button class="btn" data-act="login">Entrer dans l\'atelier</button>';}
+ if(ui.pick){h+='<label class="q" for="code">Ton code secret, '+esc(person(ui.pick).n)+'</label><input id="code" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="····">'+(ui.err?'<p class="hint" style="color:#b3261e;margin-top:8px">'+esc(ui.err)+'</p>':"")+'<button class="btn" data-act="login">Entrer dans la fabrique</button>';}
  else h+='<p class="hint">Touche ton prénom, puis saisis le code de ton enveloppe.</p>';
  return h+'</div>';
 }
 function vIntro(){
  var n=person(S.id).n;
  if(!ui.letter)return '<div class="card" style="text-align:center"><div class="k">Un pli vient d\'arriver du pôle Nord</div><div class="envelope"><div class="flap"></div><div class="to">Pour '+esc(n)+'</div><button class="seal emo" data-act="seal" aria-label="Briser le sceau">🎅</button></div><p class="hint" style="margin:18px 0 0">Touche le sceau pour ouvrir ta lettre.</p></div>';
- var P=["Ici l'atelier du Père Noël, service des cadeaux en retard.",
+ var P=["Ici la fabrique des lutins du Père Noël, service des cadeaux en retard.",
   "Notre grand registre est formel : à Noël dernier, une journée au Parc Astérix t'a été promise. Elle n'est jamais arrivée jusqu'à toi. Les lutins responsables ont été privés de chocolat chaud.",
-  "Pour se faire pardonner, l'atelier a réuni le cadeau de l'an dernier et celui de cette année en un seul : un moment tous ensemble, deux fois plus beau.",
+  "Pour se faire pardonner, la fabrique a réuni le cadeau de l'an dernier et celui de cette année en un seul : un moment tous ensemble, deux fois plus beau.",
   "Reste à savoir lequel. Réponds pour toi, sans copier sur ton voisin : les lutins ont mélangé les questions exprès. Certaines te paraîtront étranges, c'est voulu.",
   "Tes réponses guideront le Père Noël, mais c'est lui qui aura le dernier mot. Reviens sur ce même lien début janvier pour découvrir ce qui t'attend.",
   "Compte 6 à 7 minutes. Tes dates restent modifiables jusqu'au 31 décembre."];
@@ -644,8 +644,8 @@ function treeRefresh(){
 }
 function vEnd(){
  var p=PROFILES[profile(S.a)],tot=PEOPLE.filter(function(x){return !x.test;}).length,n=person(S.id).n;
- var h='<div class="card end"><div class="diploma"><div class="k" style="margin-top:0">Diplôme de l\'atelier des lutins</div><p class="hint" style="margin:8px 0 0">décerné à</p><div class="to">'+esc(n)+'</div><p class="hint" style="margin:6px 0 0">qui reçoit le titre de</p><div class="big">'+esc(p[0])+'</div><p style="margin:0">'+esc(p[1])+'</p><div class="stamp emo">🎖️</div><p class="hint" style="margin:0">Fait au pôle Nord, Noël 2026</p></div>'+
- '<p style="margin-top:16px">Merci '+esc(n)+'. Tes réponses sont bien arrivées à l\'atelier.</p>'+
+ var h='<div class="card end"><div class="diploma"><div class="k" style="margin-top:0">Diplôme de la fabrique des lutins</div><p class="hint" style="margin:8px 0 0">décerné à</p><div class="to">'+esc(n)+'</div><p class="hint" style="margin:6px 0 0">qui reçoit le titre de</p><div class="big">'+esc(p[0])+'</div><p style="margin:0">'+esc(p[1])+'</p><div class="stamp emo">🎖️</div><p class="hint" style="margin:0">Fait au pôle Nord, Noël 2026</p></div>'+
+ '<p style="margin-top:16px">Merci '+esc(n)+'. Tes réponses sont bien arrivées à la fabrique.</p>'+
  '<h2 style="margin-top:20px;text-align:center">Le sapin des réponses</h2><p class="hint" style="text-align:center">Une boule s\'allume chaque fois que quelqu\'un a terminé.</p><div id="tree">'+treeSvg()+'</div><div class="count" id="count">'+countDone()+' sur '+tot+' ont répondu</div>';
  if(isOpen())h+='<p class="hint" style="margin-top:14px">Un changement de programme ? Tes dates restent modifiables jusqu\'au 31 décembre.</p><button class="btn" data-act="editdates">Modifier mes dates</button>';
  else h+='<p class="hint" style="margin-top:14px">Les réponses sont closes. Le Père Noël délibère.</p>';
