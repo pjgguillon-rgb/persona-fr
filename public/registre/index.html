@@ -240,7 +240,7 @@ var FIREBASE_CONFIG={apiKey:"AIzaSyDKNGLLL3Md--FWrboj2kdb2u51CVoZfLc",authDomain
 var ROOT="rooms/atelier-des-lutins-2027";
 var PEOPLE=[{"id": "marie-jeanne", "n": "Marie-Jeanne", "h": "6410a79de7851bd1b3259ae6b959c04418e7f4611fd3cb7fc12b6ceee237bd56"}, {"id": "jean-philippe", "n": "Jean-Philippe", "h": "6e438e541b5f949ec9dee85433a99b1c291685b85add2307d32797be20a2103d"}, {"id": "agathe", "n": "Agathe", "h": "6406b846f6a7c0385114a05290bb5a16ecc98132ff2a9570bf8030c1d40eb97b"}, {"id": "jonathan", "n": "Jonathan", "h": "cedbae36b8eadd3f001be8eb0514e5ede00c993b584465fa43cbef56d104e4a6"}, {"id": "chantal", "n": "Chantal", "h": "624d1438153f1e39efbb1af87d954b5fe8a07145ca1dae370742e8c07a011c68"}, {"id": "morgane", "n": "Morgane", "h": "1bada48a79b224f58b2b2dcad76d9ca71da3f9ac7a10688f7d74bb2096757c45"}, {"id": "pascaline", "n": "Pascaline", "h": "4a0be50373a24185198377565efe9b3954485ccf7793839e6278df9a553df8e0"}, {"id": "pierre", "n": "Pierre", "h": "d0bd3f2d5afc6d0872fd71bec2ce6335349b6268562f4b4a420963b6721f260e"}, {"id": "test", "n": "Test", "h": "933cb7e8ab1eba4fbb798fbea06d408130e8905e306ecc0331d6b7365b8161a7", "test": true}];
 var CHEF_H="3d78f70f70bace3d247c651a248d15fd08132ed75129fd3eacdcf13b5d13b383";
-var CODES_ENC={"iv": "b3dee5396fff658f8c733185", "ct": "3e07f4952dfdec6bcc0b70387726d83417bd45bf1010440045f9957cb30f39c2017bf5ddf92445511eff80f648fd4f97e9f41d2fbc62133db93ea9b58bf91b93c7e628f5451deac490d6a7425046302b88f761399b6ef4f2c2c596a16f83ad7c3aa0cd685cdd24e43faebe345e34ac0d0eefd8d414d5028502f217ddafb0d1c4abdd0f76644a657d8f84c452575bddc7204b1b3aa6da73b33bc9f0d13c6fa1a0b0d6956e550d016517b4361a1e859d0949c7aa0f190a4b73b4cfb70aaf02590a3b074fd6"};
+var CODES_ENC={"iv": "7517b9d5283b8a5f0c375550", "ct": "f0c046547d639b966e5eb5957aa7d2bde97b8fc8be5135873994833d50b045053aea22e77ae976ad4e593f6597fd029b01cf1ba8632ac3d373190b300541e53b4aa05970d9bccb29d238bd5c2767af8809e9be0ed60e501cf77ca127c6a660e60e1cad2497ade4f17a7ff63cca63bd17480cd317befe638ebb0a4c75f5b4fa0d002bf983f85720e16e5012588dd0c16524c4de4da8d452e5dc8b743d59ff592d4671ab9c7a8a1f6e2e2f9a35f6884ed5abf6d8c05cb451a21acdc88dd945ccb1724a2c11"};
 var SALT="atelier-des-lutins|";
 var DEADLINE=new Date("2026-12-31T23:59:59+01:00").getTime();
 
@@ -312,7 +312,7 @@ var OPEN=[
  ["o2","Y a-t-il des choses que tu ne manges pas ?"],
  ["o3","Quelque chose que les lutins doivent absolument savoir ?"]
 ];
-var MONTHS=[["m1","Janvier"],["m2","Février"],["m3","Mars"],["m5","Mai"],["m6","Juin"],["m9","Septembre"],["m10","Octobre"],["m11","Novembre"],["m12","Décembre"]];
+var MONTHS=[["m1","Janvier"],["m2","Février"],["m3","Mars"],["m4","Avril"],["m5","Mai"],["m6","Juin"],["m7","Juillet"],["m8","Août"],["m9","Septembre"],["m10","Octobre"],["m11","Novembre"],["m12","Décembre"]];
 var DAYS=[["sam","Samedi"],["dim","Dimanche"],["ven","Vendredi"],["lun","Lundi"],["sem","Mardi, mercredi ou jeudi"]];
 var NIGHTS=[["0","Aucune"],["1","1 nuit"],["2","2 nuits"],["3","3 ou plus"]];
 var EARLY=["Pas de contrainte","5 h","6 h","7 h","8 h","9 h","10 h","11 h","Midi"];
@@ -700,8 +700,8 @@ function vDispo(){
  h+='<label class="q" for="note">Une précision sur tes dates ? (facultatif)</label><textarea id="note" maxlength="400" placeholder="Exemple : je ne connais pas encore mon planning de juin">'+esc(d.note)+'</textarea>';
  return h+'<button class="btn" data-act="dispo">Voir mon calendrier</button></div>';
 }
-var CALM=[5,6,9,10,11,12],MN={5:"Mai",6:"Juin",9:"Septembre",10:"Octobre",11:"Novembre",12:"Décembre"},JN=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"],CLAB={o:"libre",p:"peut-être",n:"pas libre"};
-var HOL={d0506:1,d0517:1,d1101:1,d1111:1},STAR={};
+var CALM=[1,2,3,4,5,6,7,8,9,10,11,12],MN={1:"Janvier",2:"Février",3:"Mars",4:"Avril",5:"Mai",6:"Juin",7:"Juillet",8:"Août",9:"Septembre",10:"Octobre",11:"Novembre",12:"Décembre"},JN=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"],CLAB={o:"libre",p:"peut-être",n:"pas libre"};
+var HOL={d0101:1,d0329:1,d0506:1,d0517:1,d0714:1,d1101:1,d1111:1},STAR={};
 function k2(m,d){return "d"+(m<10?"0":"")+m+(d<10?"0":"")+d;}
 SLOTS.forEach(function(s){for(var d=s[5][1];d<=s[5][2];d++)STAR[k2(s[5][0],d)]=1;});
 function calBase(d,k){var m=+k.slice(1,3),dd=+k.slice(3);if(d.avoid&&d.avoid["m"+m])return "n";if(HOL[k])return "o";var w=new Date(2027,m-1,dd).getDay();
