@@ -250,7 +250,7 @@ var FIREBASE_CONFIG={apiKey:"AIzaSyDKNGLLL3Md--FWrboj2kdb2u51CVoZfLc",authDomain
 var ROOT="rooms/atelier-des-lutins-2027";
 var PEOPLE=[{"id": "marie-jeanne", "n": "Marie-Jeanne", "h": "6410a79de7851bd1b3259ae6b959c04418e7f4611fd3cb7fc12b6ceee237bd56", "g": "f"}, {"id": "jean-philippe", "n": "Jean-Philippe", "h": "6e438e541b5f949ec9dee85433a99b1c291685b85add2307d32797be20a2103d", "g": "m"}, {"id": "agathe", "n": "Agathe", "h": "6406b846f6a7c0385114a05290bb5a16ecc98132ff2a9570bf8030c1d40eb97b", "g": "f"}, {"id": "jonathan", "n": "Jonathan", "h": "cedbae36b8eadd3f001be8eb0514e5ede00c993b584465fa43cbef56d104e4a6", "g": "m"}, {"id": "chantal", "n": "Chantal", "h": "624d1438153f1e39efbb1af87d954b5fe8a07145ca1dae370742e8c07a011c68", "g": "f"}, {"id": "morgane", "n": "Morgane", "h": "1bada48a79b224f58b2b2dcad76d9ca71da3f9ac7a10688f7d74bb2096757c45", "g": "f"}, {"id": "pascaline", "n": "Pascaline", "h": "4a0be50373a24185198377565efe9b3954485ccf7793839e6278df9a553df8e0", "g": "f"}, {"id": "pierre", "n": "Pierre", "h": "d0bd3f2d5afc6d0872fd71bec2ce6335349b6268562f4b4a420963b6721f260e", "g": "m"}, {"id": "test", "n": "Test", "h": "86618a5afd4b3183c814e5a3c6e9b0bd1e57782a2bf3d6784622b5227f287908", "g": "", "test": true}];
 var CHEF_H="22496401a360769d30d8491bb052c1c538bd8672b1b361cb3558808bb30c4ea0";
-var CODES_ENC={"iv": "fdbb971e048dbde57d728946", "ct": "bbe7f7d44b14d7e7cab4bc9ab460fcc7df7a2d850ffc9fa7fa9ecc14a30afe8760131b3dad1315add388e308136d123aeb4af305902774470e1e3ed88c2ae83ad231d67ed9eb8431832d24f7a414a8f9b4b18a74bf38722db18f51b2c3072da59969043854866574cab553d6b850b0590d3b1a8294442ec77322b9f41b6eecd0a27e3c131830503d29c852e7dcdd64d1d342e21bb438a37c6bd3e1f823b2d1609f56371ad3e9ba272091bb557a77011c5e606e069163ad5eb79fda3aebb7736324ef17ae"};
+var CODES_ENC={"iv": "e178f5057ae36cda291115d4", "ct": "1d2cf5b656313710c8a472f9407d7dfd0e059fd9834ea265e875b0444d81b2967f63dfc2940d9169a1a8b48ee4134ef8de7d234be890ae35d4157f1fe60656da98321920ed30c5f800717712ad8ef415619c6b502a4477d40c0c5af21d9ff89adf5af9a44257cf1800d39876edd4866045b3ec4254dbff610fbb7e52b95759739ddb66ef85334723ea5f3f0bb3233e4fa4a0ccb789b6ee695f850f6b74dca7e39b2bfa6fa3cca693730e980c794d901a1cc4be3b588f98b6d3016c90ef727b07a7d729a7"};
 var SALT="atelier-des-lutins|";
 var DEADLINE=new Date("2026-12-31T23:59:59+01:00").getTime();
 
@@ -1013,6 +1013,52 @@ function chefSend(id){
  toast("Carte de "+p.n+" téléchargée, message copié");
 }
 
+/* ---------- export complet des réponses ---------- */
+function htmlText(h){
+ h=h.replace(/<textarea[\s\S]*?<\/textarea>/g,"").replace(/<button(?![^>]*data-act="chefex")[\s\S]*?<\/button>/g,"").replace(/<svg[\s\S]*?<\/svg>/g,"");
+ h=h.replace(/<h[1-4][^>]*>/g,"\n## ").replace(/<br\s*\/?>/g,"\n").replace(/<\/(p|div|h[1-4]|li|tr|summary|details|table)>/g,"\n").replace(/<\/(td|th)>/g," | ").replace(/<\/(span|b|button)>/g," ").replace(/<[^>]+>/g,"");
+ var t=document.createElement("textarea");t.innerHTML=h;
+ return t.value.replace(/[ \t]+/g," ").replace(/ ?\n ?/g,"\n").replace(/\n{3,}/g,"\n\n").trim();
+}
+function chefExportText(){
+ var keep={tab:chef.tab,codes:chef.showCodes,day:chef.day},out=[],safe=function(f){try{return f();}catch(e){return "erreur : "+e.message;}};
+ var real=PEOPLE.filter(function(p){return !p.test;}),isDone=function(p){return !!(ALL[p.id]&&ALL[p.id].done);};
+ var done=PEOPLE.filter(function(p){return isDone(p)&&!chef.ex[p.id];}).map(function(p){return p.id;});
+ out.push("EXPORT DES RÉPONSES : LA FABRIQUE DES LUTINS");
+ out.push("Questionnaire du cadeau de Noël 2026 de Pierre : choisir une sortie à 8 adultes pour 2027. Chacun a répondu seul, sans voir les propositions. Pierre décide ; ces réponses sont une aide à la décision.");
+ out.push("Exporté le "+new Date().toLocaleString("fr-FR")+" depuis "+SITE+". "+real.filter(isDone).length+" réponse(s) complète(s) sur "+real.length+", "+done.length+" prise(s) en compte dans les calculs.");
+ out.push("Partie 1 : ce que montre la page de résultats, onglet par onglet. Partie 2 : données brutes en JSON (réponses exactes, libellés des questions, propositions, budgets, grille de notation, calculs).");
+ chef.showCodes=false;chef.day=null;
+ [["syn","SYNTHÈSE"],["rank","CLASSEMENT"],["dates","DATES"],["people","PERSONNES"],["words","MOTS"]].forEach(function(t){
+  out.push("\n==================== PARTIE 1 : "+t[1]+" ====================");
+  out.push(safe(function(){chef.tab=t[0];renderChef();var p=app.querySelector(".chefpane");return p?htmlText(p.innerHTML):"(vide)";}));});
+ chef.tab=keep.tab;chef.showCodes=keep.codes;chef.day=keep.day;safe(renderChef);
+ var AN={},rep={};PEOPLE.forEach(function(p){if(!ALL[p.id])return;var n=safe(function(){return norm(Object.assign({id:p.id},ALL[p.id]));});AN[p.id]=n&&n.a;rep[p.id]={prenom:p.n,essai:!!p.test,termine:!!ALL[p.id].done,ecarte:!!chef.ex[p.id],brut:ALL[p.id],normalise:n&&n.a};});
+ var data={
+  aide:"reponses[id].brut = ce qui est enregistré ; normalise = les mêmes réponses complétées par les valeurs par défaut. Dans cal, les clés dMMJJ sont les jours de 2027 modifiés à la main (o = libre, p = peut-être, n = pas libre) ; les autres jours suivent les réponses générales (dispo). creneaux donne, pour chaque date précise proposée, l'état de chaque personne. calcul.rows est le classement du groupe (note sur 100, 50 = neutre, 0 = écartée par une ligne rouge) et calcul.per le détail par personne et par proposition.",
+  personnes:PEOPLE.map(function(p){return{id:p.id,prenom:p.n,genre:p.g||"",essai:!!p.test};}),
+  pris_en_compte:done,
+  reponses:rep,
+  creneaux:safe(function(){return SLOTS.map(function(sl){var e={};Object.keys(AN).forEach(function(id){if(AN[id])e[id]=slotState(AN[id],sl);});return{creneau:sl,etats:e};});}),
+  calcul:safe(function(){return done.length?group(done):null;}),
+  questions:{RANKS:RANKS,DUELS:DUELS,SCENES:SCENES,SLIDERS:SLIDERS,REDS:REDS,DEJA:DEJA,OPEN:OPEN,MONTHS:MONTHS,DAYS:DAYS,NIGHTS:NIGHTS,EARLY:EARLY,LATE:LATE,YN:YN,NOTICE:NOTICE,PROFILES:PROFILES},
+  propositions:PROPS,budgets:BUD,
+  grille:{GD:GD,GI:GI,GS:GS,GSC:GSC,GR:GR,GX:GX}
+ };
+ out.push("\n==================== PARTIE 2 : DONNÉES BRUTES (JSON) ====================");
+ out.push(safe(function(){return JSON.stringify(data);}));
+ return out.join("\n");
+}
+function chefExport(mode){
+ var txt=chefExportText(),ok=function(){toast("Export copié, colle-le dans la conversation");};
+ if(mode==="copy"){
+  var fb=function(){var t=document.createElement("textarea");t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand("copy");ok();}catch(e){toast("Copie impossible, utilise le fichier");}t.remove();};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,fb);else fb();return;}
+ var f=new File([txt],"Reponses fabrique des lutins.txt",{type:"text/plain"});
+ if(navigator.share&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){});return;}
+ try{var a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();toast("Fichier téléchargé");}catch(e){toast("Téléchargement impossible, utilise Copier");}
+}
+
 /* ---------- page du chef ---------- */
 var chef={ok:false,ex:ls("lutins_chef_ex")||{test:true}};
 function chefLogin(){var c=($("#chefcode").value||"").trim();sha(SALT+"chef|"+c).then(function(h){if(h!==CHEF_H){toast("Code incorrect");return;}chef.ok=true;ls("lutins_chef",1);DB.watch(function(all){ALL=all;renderChef();});
@@ -1027,6 +1073,7 @@ function chefAct(a,id,v){
  else if(a==="chefsort"){chef.sort=v;renderChef();}
  else if(a==="chefcopy")chefCopy();
  else if(a==="chefsend")chefSend(id);
+ else if(a==="chefexport")chefExport(v);
  else if(a==="chefwipe"){if(confirm("Effacer les réponses du compte Test ?"))DB.remove("test").then(function(){ls("lutins_state_test",null);toast("Compte Test effacé");});}
 }
 function fmt(t){if(!t)return "";var d=new Date(t);return d.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});}
@@ -1075,6 +1122,7 @@ function renderChef(){
    if(chef.showCodes)sub.push("Code : "+((chef.codes||{})[p.id]||"indisponible"));if(r&&r.doneAt)sub.push("Envoyé le "+fmt(r.doneAt));if(r&&r.datesAt)sub.push("dates modifiées le "+fmt(r.datesAt));if(r&&r.done)sub.push(PROFILES[profile(norm(Object.assign({id:p.id},r)).a)][0]);
    h+='<div class="cl who'+(ex[p.id]&&isDone(p)?" off":"")+'"><div class="top"><b>'+esc(p.n)+(p.test?' <span class="hint">(compte d\'essai)</span>':"")+'</b>'+st+(isDone(p)?'<button class="tog'+(ex[p.id]?"":" on")+'" data-act="chefex" data-id="'+p.id+'">'+(ex[p.id]?"Écarté":"Compté")+'</button>':"")+'</div>'+(sub.length?'<div class="sub">'+esc(sub.join(" · "))+'</div>':"")+(p.test?"":'<div class="sub"><button class="tog" data-act="chefsend" data-id="'+p.id+'">Renvoyer sa carte</button></div>')+'</div>';});
   h+='<p class="hint" style="margin-top:10px">'+real.filter(isDone).length+' réponse(s) complète(s) sur '+real.length+', '+done.length+' prise(s) en compte.</p><p><button class="tog" data-act="chefcodes">'+(chef.showCodes?"Masquer les codes":"Afficher les codes secrets")+'</button> <button class="tog" data-act="chefwipe">Effacer le compte Test</button></p></div>';
+  h+='<div class="card"><h2>Exporter les réponses</h2><p class="hint">Toutes les réponses de chacun, les classements et les dates, dans un seul texte à donner à Claude pour t\'aider à choisir. Les codes secrets n\'y figurent pas.</p><p><button class="tog" data-act="chefexport" data-v="file">Exporter en fichier</button> <button class="tog" data-act="chefexport" data-v="copy">Copier le texte</button></p></div>';
   var late=real.filter(function(p){return !isDone(p);});
   if(late.length){h+='<div class="card"><h2>Relance</h2><p>Pas encore terminé : <b>'+late.map(function(p){return esc(p.n);}).join(", ")+'</b></p><textarea id="relance" readonly style="min-height:150px">Coucou ! Les lutins de la fabrique attendent encore tes réponses pour le cadeau de Noël. Scanne ta carte ou ouvre https://la-fabrique-des-lutins.vercel.app, ton code secret est sur ta carte. Compte moins de 10 minutes, et c\'est ouvert jusqu\'au 31 décembre.</textarea><button class="btn" data-act="chefcopy">Copier le message</button></div>';}
  }
