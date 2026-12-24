@@ -204,6 +204,17 @@ body.chef #snd{display:none}
 .card>.btn.ghost{position:relative;z-index:4}
 .card>.btn.locked:not(.ghost){background:#d9aaa5;box-shadow:0 4px 0 #c5938d,0 -12px 14px 4px var(--cream),0 20px 0 10px var(--cream)}
 .hint.sub{font-size:13px;margin:-2px 0 8px}
+.seg.col{flex-direction:column}.seg.col button{min-height:46px;text-align:left;padding:6px 14px;font-size:15px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px}
+.cal i{font-style:normal;font-size:11px;font-weight:700;color:var(--mute);text-align:center}
+.cd,.hd{position:relative;aspect-ratio:1;min-height:38px;border-radius:10px;border:2px solid transparent;font-size:15px;font-weight:700;padding:0}
+.cd.o,.lg.o{background:#cdeed8;color:#14532d}.cd.p,.lg.p{background:#fbe39a;color:#6b4a00}.cd.n,.lg.n{background:#efe8da;color:#a8a294}.cd.n{text-decoration:line-through}
+.cd.star,.hd.star{border-color:#c9962f}.cd.star:after,.hd.star:after{content:"★";position:absolute;top:0;right:2px;font-size:9px;color:#b3261e}
+.legend{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}.lg{border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}.lg.st{background:#fff;border:2px solid #c9962f;color:#8f1c16;padding:1px 8px}
+.hd{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;font-size:14px}.hd small{font-size:10px;font-weight:600;opacity:.85}
+.h0{background:#f1ece0;color:#a39e92}.h1{background:#dcefe0;color:#2a5a3f}.h2{background:#a9d6b6;color:#14432b}.h3{background:#5fae7f;color:#fff}.h4{background:#17633d;color:#fff}
+.hd.sel{outline:3px solid #b3261e;outline-offset:1px}.hd.h3.star:after,.hd.h4.star:after{color:#ffe08a}
+.dayd{background:#fff;border:2px solid var(--soft);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14px;line-height:1.6}
 #app>.card.login2{margin:0 0 auto}
 .card.login2>.btn:not(.ghost){position:static;box-shadow:0 4px 0 var(--red2)}
 .tlink{display:block;margin:8px auto 0;background:none;border:0;color:var(--mute);font-size:12px;text-decoration:underline;min-height:30px}
@@ -229,7 +240,7 @@ var FIREBASE_CONFIG={apiKey:"AIzaSyDKNGLLL3Md--FWrboj2kdb2u51CVoZfLc",authDomain
 var ROOT="rooms/atelier-des-lutins-2027";
 var PEOPLE=[{"id": "marie-jeanne", "n": "Marie-Jeanne", "h": "6410a79de7851bd1b3259ae6b959c04418e7f4611fd3cb7fc12b6ceee237bd56"}, {"id": "jean-philippe", "n": "Jean-Philippe", "h": "6e438e541b5f949ec9dee85433a99b1c291685b85add2307d32797be20a2103d"}, {"id": "agathe", "n": "Agathe", "h": "6406b846f6a7c0385114a05290bb5a16ecc98132ff2a9570bf8030c1d40eb97b"}, {"id": "jonathan", "n": "Jonathan", "h": "cedbae36b8eadd3f001be8eb0514e5ede00c993b584465fa43cbef56d104e4a6"}, {"id": "chantal", "n": "Chantal", "h": "624d1438153f1e39efbb1af87d954b5fe8a07145ca1dae370742e8c07a011c68"}, {"id": "morgane", "n": "Morgane", "h": "1bada48a79b224f58b2b2dcad76d9ca71da3f9ac7a10688f7d74bb2096757c45"}, {"id": "pascaline", "n": "Pascaline", "h": "4a0be50373a24185198377565efe9b3954485ccf7793839e6278df9a553df8e0"}, {"id": "pierre", "n": "Pierre", "h": "d0bd3f2d5afc6d0872fd71bec2ce6335349b6268562f4b4a420963b6721f260e"}, {"id": "test", "n": "Test", "h": "933cb7e8ab1eba4fbb798fbea06d408130e8905e306ecc0331d6b7365b8161a7", "test": true}];
 var CHEF_H="3d78f70f70bace3d247c651a248d15fd08132ed75129fd3eacdcf13b5d13b383";
-var CODES_ENC={"iv": "59e0495f353aa4bdc9446e79", "ct": "38c556d26404e15da1db4419974ff2092da17b59dbc862713b1e4b57dd3bb189980283042b59c66e187954b801e0fc8053274a32b894606479e95387375f1c1a15128d72850d3cbd74bb8929a8886509677b9321dd4f8981d6e12a387a49e32e01f9fa9e83921e69cc9c72ebc524618b1c09515c8e4762e3cc6c1cea6e8e6bac406c12329bbcc89be65a482840b69e03808148b5f56cbb0cb6e9f2a1f01a456cc15380204fb434da1b0504328ced2960ad2a735c623ba9d38936b8843e92db192f99f423"};
+var CODES_ENC={"iv": "b3dee5396fff658f8c733185", "ct": "3e07f4952dfdec6bcc0b70387726d83417bd45bf1010440045f9957cb30f39c2017bf5ddf92445511eff80f648fd4f97e9f41d2fbc62133db93ea9b58bf91b93c7e628f5451deac490d6a7425046302b88f761399b6ef4f2c2c596a16f83ad7c3aa0cd685cdd24e43faebe345e34ac0d0eefd8d414d5028502f217ddafb0d1c4abdd0f76644a657d8f84c452575bddc7204b1b3aa6da73b33bc9f0d13c6fa1a0b0d6956e550d016517b4361a1e859d0949c7aa0f190a4b73b4cfb70aaf02590a3b074fd6"};
 var SALT="atelier-des-lutins|";
 var DEADLINE=new Date("2026-12-31T23:59:59+01:00").getTime();
 
@@ -307,22 +318,22 @@ var NIGHTS=[["0","Aucune"],["1","1 nuit"],["2","2 nuits"],["3","3 ou plus"]];
 var EARLY=["Pas de contrainte","5 h","6 h","7 h","8 h","9 h","10 h","11 h","Midi"];
 var LATE=["Pas de contrainte","Même en pleine nuit","18 h","19 h","20 h","21 h","22 h","23 h","Minuit","1 h","2 h"];
 var SLOTS=[
- ["c1","Lundi 3 au mercredi 5 mai","m5",["lun","sem"],["AST"]],
- ["c2","Vendredi 14 au lundi 17 mai (Pentecôte)","m5",["ven","sam","dim","lun"],["BAT","LOI"]],
- ["c3","Samedi 22 et dimanche 23 mai","m5",["sam","dim"],["LY2","LY1"]],
- ["c4","Samedi 29 et dimanche 30 mai","m5",["sam","dim"],["VAU","BAT","LOI","ALS"]],
- ["c5","Samedi 5 et dimanche 6 juin","m6",["sam","dim"],["VAU","BAT","LOI","ALS"]],
- ["c6","Samedi 12 et dimanche 13 juin","m6",["sam","dim"],["LY3","LY1"]],
- ["c7","Vendredi 18 au dimanche 20 juin","m6",["ven","sam","dim"],["LY4","LY1"]],
- ["c8","Samedi 26 et dimanche 27 juin","m6",["sam","dim"],["VAU","BAT","LOI","ALS"]],
- ["c9","Samedi 4 et dimanche 5 septembre","m9",["sam","dim"],["VER","VAU","BAT"]],
- ["c10","Samedi 11 et dimanche 12 septembre","m9",["sam","dim"],["VER","VAU","BAT"]],
- ["c11","Samedi 18 et dimanche 19 septembre","m9",["sam","dim"],["VER","VAU","BAT"]],
- ["c12","Samedi 25 et dimanche 26 septembre","m9",["sam","dim"],["BAT","LOI","ALS"]],
- ["c13","Samedi 2 et dimanche 3 octobre","m10",["sam","dim"],["BAT","ALS","CUI"]],
- ["c14","Samedi 9 et dimanche 10 octobre","m10",["sam","dim"],["BAT","ALS","CUI"]],
- ["c15","Samedi 20 et dimanche 21 novembre","m11",["sam","dim"],["LY5","LY1","CUI"]],
- ["c16","Samedi 11 et dimanche 12 décembre","m12",["sam","dim"],["LY6"]]
+ ["c1","Lundi 3 au mercredi 5 mai","m5",["lun","sem"],["AST"],[5,3,5]],
+ ["c2","Vendredi 14 au lundi 17 mai (Pentecôte)","m5",["ven","sam","dim","lun"],["BAT","LOI"],[5,14,17]],
+ ["c3","Samedi 22 et dimanche 23 mai","m5",["sam","dim"],["LY2","LY1"],[5,22,23]],
+ ["c4","Samedi 29 et dimanche 30 mai","m5",["sam","dim"],["VAU","BAT","LOI","ALS"],[5,29,30]],
+ ["c5","Samedi 5 et dimanche 6 juin","m6",["sam","dim"],["VAU","BAT","LOI","ALS"],[6,5,6]],
+ ["c6","Samedi 12 et dimanche 13 juin","m6",["sam","dim"],["LY3","LY1"],[6,12,13]],
+ ["c7","Vendredi 18 au dimanche 20 juin","m6",["ven","sam","dim"],["LY4","LY1"],[6,18,20]],
+ ["c8","Samedi 26 et dimanche 27 juin","m6",["sam","dim"],["VAU","BAT","LOI","ALS"],[6,26,27]],
+ ["c9","Samedi 4 et dimanche 5 septembre","m9",["sam","dim"],["VER","VAU","BAT"],[9,4,5]],
+ ["c10","Samedi 11 et dimanche 12 septembre","m9",["sam","dim"],["VER","VAU","BAT"],[9,11,12]],
+ ["c11","Samedi 18 et dimanche 19 septembre","m9",["sam","dim"],["VER","VAU","BAT"],[9,18,19]],
+ ["c12","Samedi 25 et dimanche 26 septembre","m9",["sam","dim"],["BAT","LOI","ALS"],[9,25,26]],
+ ["c13","Samedi 2 et dimanche 3 octobre","m10",["sam","dim"],["BAT","ALS","CUI"],[10,2,3]],
+ ["c14","Samedi 9 et dimanche 10 octobre","m10",["sam","dim"],["BAT","ALS","CUI"],[10,9,10]],
+ ["c15","Samedi 20 et dimanche 21 novembre","m11",["sam","dim"],["LY5","LY1","CUI"],[11,20,21]],
+ ["c16","Samedi 11 et dimanche 12 décembre","m12",["sam","dim"],["LY6"],[12,11,12]]
 ];
 var PROFILES={
  explo:["Lutin explorateur","Toujours partant pour un endroit inconnu, à condition d'y aller tranquillement."],
@@ -570,9 +581,9 @@ function blank(id){
 }
 function norm(s){
  var b=blank(s.id);s.order=s.order||b.order;s.flip=s.flip||b.flip;s.a=s.a||{};
- ["rank","duel","scene","slider","red","deja","open","slots","touched"].forEach(function(k){s.a[k]=s.a[k]||{};});
- s.a.dispo=s.a.dispo||{};s.a.dispo.months=s.a.dispo.months||{};s.a.dispo.days=s.a.dispo.days||{};
- ["nights","early","late","note"].forEach(function(k){if(s.a.dispo[k]==null)s.a.dispo[k]="";});
+ ["rank","duel","scene","slider","red","deja","open","slots","touched","cal"].forEach(function(k){s.a[k]=s.a[k]||{};});
+ s.a.dispo=s.a.dispo||{};s.a.dispo.months=s.a.dispo.months||{};s.a.dispo.days=s.a.dispo.days||{};s.a.dispo.avoid=s.a.dispo.avoid||{};if(s.a.dispo.days.sam==null)s.a.dispo.days.sam=1;if(s.a.dispo.days.dim==null)s.a.dispo.days.dim=1;
+ ["nights","early","late","note","fl","wk","notice"].forEach(function(k){if(s.a.dispo[k]==null)s.a.dispo[k]="";});
  Object.keys(b.order).forEach(function(k){if(!s.order[k])s.order[k]=b.order[k];});
  s.pos=s.pos||0;return s;
 }
@@ -673,26 +684,43 @@ function vOpen(){
  return h+'<button class="btn" data-act="open">Valider</button></div>';
 }
 function sel(id,list,v){return '<select id="'+id+'"><option value="">Choisis...</option>'+list.map(function(o){return '<option '+(v===o?"selected":"")+'>'+esc(o)+'</option>';}).join("")+'</select>';}
+var YN=[["o","Oui"],["a","Oui, si c'est prévu à l'avance"],["n","Non"]];
+var NOTICE=["Pas de délai","2 semaines","1 mois","2 mois","3 mois ou plus","Je n'ai pas de congés à poser"];
+function seg3(act,cur){return '<div class="seg col">'+YN.map(function(o){return '<button data-act="'+act+'" data-v="'+o[0]+'" class="'+(cur===o[0]?"on":"")+'">'+esc(o[1])+'</button>';}).join("")+'</div>';}
 function vDispo(){
- var d=S.a.dispo,h='<div class="card"><h2>Tes disponibilités, en général</h2><p class="hint">Dernière ligne droite. Ici, tout le monde a les mêmes questions.</p>';
- h+='<label class="q">Quels mois te conviennent en 2027 ?</label><div class="chips">'+MONTHS.map(function(m){return '<label><input type="checkbox" data-month="'+m[0]+'" '+(d.months[m[0]]?"checked":"")+'><span>'+m[1]+'</span></label>';}).join("")+'</div>';
- h+='<label class="q">Quels jours pourrais-tu être libre ?</label><p class="hint sub">Coche tous les jours possibles, y compris ceux où il te faudrait poser un congé.</p><div class="checks">'+DAYS.map(function(m){return '<label><input type="checkbox" data-day="'+m[0]+'" '+(d.days[m[0]]?"checked":"")+'><span>'+m[1]+'</span></label>';}).join("")+'</div>';
+ norm(S);var d=S.a.dispo,h='<div class="card"><h2>Tes disponibilités, en général</h2><p class="hint">Dernière ligne droite. Ici, tout le monde a les mêmes questions.</p>';
+ h+='<label class="q">Y a-t-il des mois à éviter en 2027 ?</label><p class="hint sub">Coche seulement les mois où ce n\'est vraiment pas possible. Tu peux n\'en cocher aucun.</p><div class="chips">'+MONTHS.map(function(m){return '<label><input type="checkbox" data-avoid="'+m[0]+'" '+(d.avoid[m[0]]?"checked":"")+'><span>'+m[1]+'</span></label>';}).join("")+'</div>';
+ h+='<label class="q">Le week-end, tu es libre en général...</label><div class="checks">'+[["sam","Le samedi"],["dim","Le dimanche"]].map(function(m){return '<label><input type="checkbox" data-day="'+m[0]+'" '+(d.days[m[0]]?"checked":"")+'><span>'+m[1]+'</span></label>';}).join("")+'</div>';
+ h+='<label class="q">Peux-tu poser un vendredi ou un lundi ?</label>'+seg3("fl",d.fl);
+ h+='<label class="q">Peux-tu poser deux ou trois jours en pleine semaine ?</label>'+seg3("wk",d.wk);
+ h+='<label class="q" for="notice">Combien de temps à l\'avance dois-tu poser tes congés ?</label>'+sel("notice",NOTICE,d.notice);
  h+='<label class="q">Au maximum, combien de nuits d\'affilée peux-tu t\'absenter ?</label><p class="hint sub">Donne ton maximum : si tu réponds 2 nuits, une seule te va aussi.</p><div class="seg">'+NIGHTS.map(function(n){return '<button data-act="nights" data-v="'+n[0]+'" class="'+(d.nights===n[0]?"on":"")+'">'+n[1]+'</button>';}).join("")+'</div>';
- h+='<label class="q" for="early">Le matin, tu peux partir au plus tôt à...</label>'+sel("early",EARLY,d.early);
- h+='<label class="q" for="late">Le soir, tu dois être rentré au plus tard à...</label>'+sel("late",LATE,d.late);
- h+='<label class="q" for="note">Des dates de 2027 où tu sais déjà que tu ne seras pas libre ? (facultatif)</label><textarea id="note" maxlength="400" placeholder="Exemple : en vacances du 2 au 16 août, un mariage le 12 juin">'+esc(d.note)+'</textarea>';
- return h+'<button class="btn" data-act="dispo">Voir les dates précises</button></div>';
+ h+='<label class="q" for="early">Pour une sortie à la journée, tu peux partir au plus tôt à...</label>'+sel("early",EARLY,d.early);
+ h+='<label class="q" for="late">Et tu dois être rentré au plus tard à...</label>'+sel("late",LATE,d.late);
+ h+='<label class="q" for="note">Une précision sur tes dates ? (facultatif)</label><textarea id="note" maxlength="400" placeholder="Exemple : je ne connais pas encore mon planning de juin">'+esc(d.note)+'</textarea>';
+ return h+'<button class="btn" data-act="dispo">Voir mon calendrier</button></div>';
 }
+var CALM=[5,6,9,10,11,12],MN={5:"Mai",6:"Juin",9:"Septembre",10:"Octobre",11:"Novembre",12:"Décembre"},JN=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"],CLAB={o:"libre",p:"peut-être",n:"pas libre"};
+var HOL={d0506:1,d0517:1,d1101:1,d1111:1},STAR={};
+function k2(m,d){return "d"+(m<10?"0":"")+m+(d<10?"0":"")+d;}
+SLOTS.forEach(function(s){for(var d=s[5][1];d<=s[5][2];d++)STAR[k2(s[5][0],d)]=1;});
+function calBase(d,k){var m=+k.slice(1,3),dd=+k.slice(3);if(d.avoid&&d.avoid["m"+m])return "n";if(HOL[k])return "o";var w=new Date(2027,m-1,dd).getDay();
+ if(w===6)return d.days.sam?"o":"n";if(w===0)return d.days.dim?"o":"n";if(w===5||w===1)return !d.fl||d.fl==="n"?"n":"o";return !d.wk||d.wk==="n"?"n":"o";}
+function calState(a,k){return (a.cal&&a.cal[k])||calBase(a.dispo,k);}
+function slotState(a,s){
+ if(!a.dispo.fl&&a.slots&&Object.keys(a.slots).length)return a.slots[s[0]]||"n";
+ var st="o";for(var d=s[5][1];d<=s[5][2];d++){var v=calState(a,k2(s[5][0],d));if(v==="n")return "n";if(v==="p")st="p";}return st;}
+function monthGrid(m,cell,after){var first=(new Date(2027,m-1,1).getDay()+6)%7,n=new Date(2027,m,0).getDate(),h='<div class="month">'+MN[m]+' 2027</div><div class="cal"><i>L</i><i>M</i><i>M</i><i>J</i><i>V</i><i>S</i><i>D</i>';
+ for(var i=0;i<first;i++)h+='<span></span>';for(var d=1;d<=n;d++)h+=cell(k2(m,d),d);return h+'</div>'+(after?after(m):"");}
+function dayName(k){var m=+k.slice(1,3),d=+k.slice(3);return JN[new Date(2027,m-1,d).getDay()]+" "+d+" "+MN[m].toLowerCase();}
 function prefill(){
  var d=S.a.dispo;
  SLOTS.forEach(function(s){if(S.a.touched[s[0]])return;var ok=!!d.months[s[2]]&&s[3].every(function(x){return !!d.days[x];});S.a.slots[s[0]]=ok?"o":"n";});
 }
+function calCell(a,k,d){var st=calState(a,k);return '<button class="cd '+st+(STAR[k]?" star":"")+'" data-act="cal" data-id="'+k+'" aria-label="'+dayName(k)+', '+CLAB[st]+'">'+d+'</button>';}
 function vSlots(){
- var h='<div class="card"><h2>Et pour ces dates précises ?</h2><p class="hint">Les lutins ont prérempli d\'après tes réponses. Confirme ou corrige chaque ligne.</p>',cur="";
- SLOTS.forEach(function(s){var v=S.a.slots[s[0]]||"n",m=byId(MONTHS,s[2])[1];
-  if(m!==cur){cur=m;h+='<div class="month">'+m+' 2027</div>';}
-  var lab=s[1].replace(/ (mai|juin|septembre|octobre|novembre|décembre)/g,"");
-  h+='<div class="row slot"><b>'+esc(lab)+'</b><div class="seg">'+[["o","Oui"],["p","Peut-être"],["n","Non"]].map(function(o){return '<button data-act="slot" data-id="'+s[0]+'" data-v="'+o[0]+'" class="'+(v===o[0]?"on":"")+'">'+o[1]+'</button>';}).join("")+'</div></div>';});
+ norm(S);var a=S.a,h='<div class="card"><h2>Ton calendrier 2027</h2><p class="hint">Les lutins l\'ont colorié d\'après tes réponses. Touche un jour pour le changer : libre, peut-être, pas libre. Vérifie surtout les jours marqués d\'une étoile, les lutins y ont une idée.</p><div class="legend"><span class="lg o">Libre</span><span class="lg p">Peut-être</span><span class="lg n">Pas libre</span><span class="lg st">★ à vérifier</span></div>';
+ CALM.forEach(function(m){h+=monthGrid(m,function(k,d){return calCell(a,k,d);});});
  return h+'<button class="btn" data-act="finish">'+(S.done?"Enregistrer mes dates":"Envoyer aux lutins")+'</button></div>';
 }
 function profile(a){
@@ -784,7 +812,7 @@ function login(){
 function start(id,remote){
  var local=ls("lutins_state_"+id);
  var s=remote&&local?((remote.ts||0)>=(local.ts||0)?remote:local):(remote||local);
- S=s?norm(Object.assign({id:id},s)):blank(id);S.id=id;
+ S=norm(s?Object.assign({id:id},s):blank(id));S.id=id;
  if(S.v!==2){S.v=2;if(!S.done)S.pos=0;}
  ui.letter=S.pos>0;ui.letterShown=S.pos>0;
  RANKS.forEach(function(r){if(!S.order.opts["rk_"+r.id])S.order.opts["rk_"+r.id]=shuffle(r.items.map(function(i){return i[0];}));});
@@ -821,11 +849,13 @@ document.addEventListener("click",function(e){
  else if(a==="deja"){haptic();S.a.deja[id]=v;b.parentNode.querySelectorAll("button").forEach(function(x){x.className=x===b?"on":"";});}
  else if(a==="open"){document.querySelectorAll("[data-open]").forEach(function(t){S.a.open[t.dataset.open]=t.value.trim();});next();}
  else if(a==="nights"){haptic();S.a.dispo.nights=v;b.parentNode.querySelectorAll("button").forEach(function(x){x.className=x===b?"on":"";});}
+ else if(a==="fl"||a==="wk"){haptic();S.a.dispo[a]=v;b.parentNode.querySelectorAll("button").forEach(function(x){x.className=x===b?"on":"";});}
+ else if(a==="cal"){haptic();sfx("tick");var nx={o:"p",p:"n",n:"o"}[calState(S.a,id)];S.a.cal[id]=nx;b.className="cd "+nx+(STAR[id]?" star":"");b.setAttribute("aria-label",dayName(id)+", "+CLAB[nx]);}
  else if(a==="dispo"){
-  var d=S.a.dispo;d.early=$("#early").value;d.late=$("#late").value;d.note=$("#note").value.trim();
-  var nm=Object.keys(d.months).filter(function(k){return d.months[k];}).length,nd=Object.keys(d.days).filter(function(k){return d.days[k];}).length;
-  if(!nm||!nd||d.nights===""||!d.early||!d.late){toast("Il manque une réponse : mois, jours, nuits ou horaires");return;}
-  prefill();next();
+  var d=S.a.dispo;d.early=$("#early").value;d.late=$("#late").value;d.notice=$("#notice").value;d.note=$("#note").value.trim();
+  if(!d.fl||!d.wk||!d.notice||d.nights===""||!d.early||!d.late){toast("Il manque une réponse : congés, nuits ou horaires");return;}
+  d.days.ven=d.days.lun=d.fl==="n"?0:1;d.days.sem=d.wk==="n"?0:1;MONTHS.forEach(function(m){d.months[m[0]]=d.avoid[m[0]]?0:1;});
+  next();
  }
  else if(a==="slot"){haptic();S.a.slots[id]=v;S.a.touched[id]=1;b.parentNode.querySelectorAll("button").forEach(function(x){x.className=x===b?"on":"";});}
  else if(a==="finish"){
@@ -839,7 +869,7 @@ document.addEventListener("click",function(e){
 document.addEventListener("change",function(e){
  var t=e.target;if(!S)return;
  if(t.dataset.red){S.a.red[t.dataset.red]=t.checked?1:0;}
- if(t.dataset.month){S.a.dispo.months[t.dataset.month]=t.checked?1:0;}
+ if(t.dataset.avoid){S.a.dispo.avoid[t.dataset.avoid]=t.checked?1:0;}
  if(t.dataset.day){S.a.dispo.days[t.dataset.day]=t.checked?1:0;}
 });
 document.addEventListener("input",function(e){var t=e.target;if(t.dataset&&t.dataset.sl){var l=$("#lab_"+t.dataset.sl);if(l)l.textContent=t.value+" h";}});
@@ -884,6 +914,7 @@ function chefAct(a,id,v){
  if(a==="cheflogin")chefLogin();
  else if(a==="chefex"){chef.ex[id]=!chef.ex[id];ls("lutins_chef_ex",chef.ex);renderChef();}
  else if(a==="cheftab"){chef.tab=v;renderChef();}
+ else if(a==="chefday"){chef.day=chef.day===id?null:id;renderChef();}
  else if(a==="chefcodes"){chef.showCodes=!chef.showCodes;renderChef();}
  else if(a==="chefsort"){chef.sort=v;renderChef();}
  else if(a==="chefcopy")chefCopy();
@@ -902,9 +933,9 @@ function renderChef(){
  var done=PEOPLE.filter(function(p){return isDone(p)&&!ex[p.id];}).map(function(p){return p.id;});
  var TABS=[["syn","Synthèse"],["rank","Classement"],["dates","Dates"],["people","Personnes"],["words","Mots"]],tab=chef.tab||"syn";
  var nav='<div class="tabs">'+TABS.map(function(t){return '<button data-act="cheftab" data-v="'+t[0]+'" class="'+(tab===t[0]?"on":"")+'">'+t[1]+'</button>';}).join("")+'</div>';
- var g=done.length?group(done):null,first={},units=[];
+ var g=done.length?group(done):null,first={},units=[],AN={};done.forEach(function(id){AN[id]=norm(Object.assign({id:id},ALL[id])).a;});
  var why=function(r){return r.blocked.map(function(id){return '<span class="pill red">'+esc(nm(id))+'</span> '+esc(g.per[id][r.p].block.join(" ; "));}).join("<br>");};
- var slotInfo=function(p){return SLOTS.filter(function(s){return s[4].indexOf(p)>=0;}).map(function(s){var o=[],q=[],n=[];done.forEach(function(id){var v=(ALL[id].a&&ALL[id].a.slots||{})[s[0]]||"n";(v==="o"?o:v==="p"?q:n).push(nm(id));});return{s:s,o:o,q:q,n:n};}).sort(function(x,y){return x.n.length-y.n.length||x.q.length-y.q.length;});};
+ var slotInfo=function(p){return SLOTS.filter(function(s){return s[4].indexOf(p)>=0;}).map(function(s){var o=[],q=[],n=[];done.forEach(function(id){var v=slotState(AN[id],s);(v==="o"?o:v==="p"?q:n).push(nm(id));});return{s:s,o:o,q:q,n:n};}).sort(function(x,y){return x.n.length-y.n.length||x.q.length-y.q.length;});};
  if(g){
   done.forEach(function(id){var best=null,bv=-1;PK.forEach(function(p){var v=g.per[id][p].pct;if(v>bv){bv=v;best=p;}});if(best&&bv>0)first[best]=(first[best]||0)+1;});
   var seen={};g.rows.forEach(function(r){var gr=PROPS[r.p].grp;if(!gr){units.push({k:r.p,rows:[r]});return;}if(seen[gr]){seen[gr].rows.push(r);return;}seen[gr]={k:gr,rows:[r]};units.push(seen[gr]);});
@@ -952,14 +983,19 @@ function renderChef(){
  }
  /* ----- dates par proposition ----- */
  if(tab==="dates"){
-  h+='<div class="card"><h2>Dates par proposition</h2><p class="hint">Dans l\'ordre du classement. Pour chaque proposition, les créneaux les plus favorables d\'abord.</p>';
+  var NN=done.length,heat=function(k){var o=[],q=[],n=[];done.forEach(function(id){var st=calState(AN[id],k);(st==="o"?o:st==="p"?q:n).push(nm(id));});var r=(o.length+q.length*.5)/NN;return{o:o,q:q,n:n,l:r>=1?4:r>=.75?3:r>=.5?2:r>=.25?1:0};};
+  h+='<div class="card"><h2>Calendrier du groupe</h2><p class="hint">Plus la case est foncée, plus il y a de monde libre. Le petit chiffre donne le nombre de personnes libres sur '+NN+'. Touche un jour pour voir qui est libre. Les jours encadrés d\'une étoile sont ceux des propositions.</p><div class="legend"><span class="lg h0">Personne</span><span class="lg h2">La moitié</span><span class="lg h3">Presque tous</span><span class="lg h4">Tout le monde</span></div>';
+  CALM.forEach(function(m){h+=monthGrid(m,function(k,d){var x=heat(k);return '<button class="hd h'+x.l+(STAR[k]?" star":"")+(chef.day===k?" sel":"")+'" data-act="chefday" data-id="'+k+'">'+d+'<small>'+x.o.length+'</small></button>';},function(mm){
+    if(!chef.day||+chef.day.slice(1,3)!==mm)return "";var x=heat(chef.day),pr=SLOTS.filter(function(s){var dd=+chef.day.slice(3);return s[5][0]===mm&&dd>=s[5][1]&&dd<=s[5][2];});
+    return '<div class="dayd"><b>'+esc(dayName(chef.day))+'</b>'+(pr.length?'<br><span class="hint">Jour de : '+pr.map(function(s){return s[4].map(function(p){return esc(PROPS[p].n);}).join(", ");}).join(", ")+'</span>':"")+'<br>Libres : '+(pills(x.o,"green")||"personne")+(x.q.length?'<br>Peut-être : '+pills(x.q,"amber"):"")+(x.n.length?'<br>Pas libres : '+pills(x.n,"red"):"")+'</div>';});});
+  h+='</div><div class="card"><h2>Dates par proposition</h2><p class="hint">Dans l\'ordre du classement. Pour chaque proposition, les créneaux les plus favorables d\'abord.</p>';
   g.rows.slice().sort(function(x,y){return y.mean-x.mean;}).forEach(function(r){var inf=slotInfo(r.p),shown=inf.filter(function(x){return x.o.length+x.q.length>0;}),hid=inf.length-shown.length;
    h+='<h3 class="ph">'+esc(PROPS[r.p].n)+' <span class="hint">moyenne '+r.mean+'</span></h3>';
    if(!inf.length)h+='<p class="hint">Aucun créneau proposé.</p>';
    shown.forEach(function(x){var all=!x.n.length&&!x.q.length;
     h+='<div class="cl"><div class="top"><b>'+esc(x.s[1])+'</b>'+(all?'<span class="pill green">Tout le monde est libre</span>':'<span class="sc sm">'+x.o.length+' sur '+done.length+' libres</span>')+'</div>'+(all?"":'<div class="sub">'+(x.n.length?'Pas libre : '+pills(x.n,"red"):"")+(x.q.length?' Peut-être : '+pills(x.q,"amber"):"")+'</div>')+'</div>';});
    if(hid)h+='<p class="hint">'+hid+' créneau(x) masqué(s) : personne n\'y est libre.</p>';});
-  var D={},N=done.length;done.forEach(function(id){D[id]=norm(Object.assign({id:id},ALL[id])).a.dispo;});
+  var D={},N=done.length;done.forEach(function(id){D[id]=AN[id].dispo;});
   var chips=function(list,field){return list.map(function(m){var c=done.filter(function(id){return D[id][field][m[0]];}).length;return '<span class="pill '+(c===N?"green":c>=N-1&&N>1?"amber":"grey")+'">'+esc(m[1])+' '+c+'/'+N+'</span>';}).join(" ");};
   var nmin=Math.min.apply(null,done.map(function(id){return D[id].nights===""?0:+D[id].nights;})),nlim=done.filter(function(id){return (D[id].nights===""?0:+D[id].nights)===nmin;}).map(nm);
   var ei=function(id){return Math.max(0,EARLY.indexOf(D[id].early));},li=function(id){var k=LATE.indexOf(D[id].late);return k<2?99:k;};
@@ -970,8 +1006,9 @@ function renderChef(){
   h+='<div class="cl"><div class="top"><b>Nuits</b><span class="sc sm">'+(nmin>=3?"3 nuits ou plus":nmin+" nuit"+(nmin>1?"s":""))+' pour tous</span></div><div class="sub">'+(nmin<3&&nlim.length<N?'Limité par : '+pills(nlim,"amber"):"Tout le monde donne le même maximum.")+'</div></div>';
   h+='<div class="cl"><div class="top"><b>Départ le matin</b><span class="sc sm">'+(emax>0?"pas avant "+esc(EARLY[emax]):"aucune contrainte")+'</span></div>'+(emax>0?'<div class="sub">Contrainte de : '+(done.filter(function(id){return ei(id)===emax;}).length===N?"tout le monde":pills(done.filter(function(id){return ei(id)===emax;}).map(nm),"amber"))+'</div>':"")+'</div>';
   h+='<div class="cl"><div class="top"><b>Retour le soir</b><span class="sc sm">'+(lmin<99?"au plus tard "+esc(LATE[lmin]):"aucune contrainte")+'</span></div>'+(lmin<99?'<div class="sub">Contrainte de : '+(done.filter(function(id){return li(id)===lmin;}).length===N?"tout le monde":pills(done.filter(function(id){return li(id)===lmin;}).map(nm),"amber"))+'</div>':"")+'</div>';
+  h+='<div class="cl"><div class="top"><b>Délai pour poser un congé</b></div><div class="sub">'+done.map(function(id){return '<b>'+esc(nm(id))+' :</b> '+esc(D[id].notice||"non renseigné");}).join("<br>")+'</div></div>';
   var notes=done.filter(function(id){return D[id].note;});
-  h+='<div class="cl"><div class="top"><b>Dates déjà prises</b></div><div class="sub">'+(notes.map(function(id){return '<b>'+esc(nm(id))+' :</b> '+esc(D[id].note);}).join("<br>")||"Personne n\'en a signalé.")+'</div></div>';
+  h+='<div class="cl"><div class="top"><b>Précisions sur les dates</b></div><div class="sub">'+(notes.map(function(id){return '<b>'+esc(nm(id))+' :</b> '+esc(D[id].note);}).join("<br>")||"Personne n\'en a signalé.")+'</div></div>';
   h+='<details><summary>Le détail par personne</summary>';
   done.forEach(function(id){var d=D[id],ng=byId(NIGHTS,d.nights);
    h+='<div class="cl"><div class="top"><b>'+esc(nm(id))+'</b></div><div class="sub">Mois : '+(MONTHS.filter(function(m){return d.months[m[0]];}).map(function(m){return m[1];}).join(", ")||"aucun")+'<br>Jours : '+(DAYS.filter(function(m){return d.days[m[0]];}).map(function(m){return m[1];}).join(", ")||"aucun")+'<br>Nuits au maximum : '+esc(ng?ng[1]:d.nights)+'<br>Départ au plus tôt : '+esc(d.early)+' · retour au plus tard : '+esc(d.late)+(d.note?'<br>Déjà pris : '+esc(d.note):"")+'</div></div>';});
@@ -1000,7 +1037,7 @@ function renderChef(){
  if(tab==="words"){
   h+='<div class="card"><h2>Mots pour les lutins</h2>';
   OPEN.forEach(function(o){h+='<h3 class="ph">'+esc(o[1])+'</h3>';var any=false;done.forEach(function(id){var t=(ALL[id].a&&ALL[id].a.open||{})[o[0]];if(t){any=true;h+='<p><b>'+esc(nm(id))+' :</b> '+esc(t)+'</p>';}});if(!any)h+='<p class="hint">Aucune réponse.</p>';});
-  h+='<h3 class="ph">Dates déjà prises en 2027</h3>';var anyN=false;
+  h+='<h3 class="ph">Précisions sur les dates</h3>';var anyN=false;
   done.forEach(function(id){var t=norm(Object.assign({id:id},ALL[id])).a.dispo.note;if(t){anyN=true;h+='<p><b>'+esc(nm(id))+' :</b> '+esc(t)+'</p>';}});if(!anyN)h+='<p class="hint">Aucune réponse.</p>';
   h+='</div>';
  }
