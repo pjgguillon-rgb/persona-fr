@@ -119,13 +119,11 @@ h1{font-size:32px}h2{font-size:27px}.brand b{font-size:28px}
 
 /* v3 : application plein écran, défilement dans la carte */
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
-html.chef{height:auto;overflow:auto;overscroll-behavior:auto}
-body.chef{overflow:visible;height:auto}
 .cl{border-top:1px solid var(--soft);padding:10px 0}
 .cl .top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;justify-content:space-between}
 .cl .top b{flex:1 1 150px;min-width:0}
 .who .top b{flex:1 1 90px}
-.tabs{position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;padding:8px 0 10px;margin:0 0 6px;background:var(--pine,#17402f);-webkit-overflow-scrolling:touch}
+.tabs{flex:none;display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .tabs button{flex:none;border:0;border-radius:999px;padding:9px 14px;min-height:40px;font-size:14px;font-weight:700;background:rgba(255,255,255,.14);color:#fff}
 .tabs button.on{background:var(--cream);color:var(--ink,#14301f)}
 .verdict{border:2px solid #c9962f}
@@ -143,15 +141,17 @@ h3.ph{margin:18px 0 2px;font-size:17px}
 details{border-top:1px solid var(--soft);padding:10px 0}
 summary{font-weight:700;font-size:17px;min-height:32px;cursor:pointer}
 main{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:8px 14px calc(10px + env(safe-area-inset-bottom))}
-body.chef main{height:auto;display:block}
 .brand{margin:0 0 6px;flex:none}.brand b{font-size:24px;line-height:1.1}.brand span{font-size:12px}
 #warn{flex:none}
 #app{flex:1;min-height:0;display:flex;flex-direction:column}
-body.chef #app{display:block}
 #app>.bar,#app>.back{flex:none}
 #app>.card{flex:0 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin:auto 0;animation:cardin .34s cubic-bezier(.2,.9,.3,1.2) both;scrollbar-width:thin}
 @keyframes cardin{from{opacity:0;transform:translateY(18px) scale(.97)}}
-body.chef #app>.card{overflow:visible;margin:0 0 16px;animation:none}
+body.chef #app>.card{margin:0 auto auto;animation:none;width:100%}
+.chefpane{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border-radius:20px;scrollbar-width:thin}
+.chefpane>.card{margin:0 0 12px}
+.chefpane>.card:last-child{margin-bottom:0}
+.chefpane .card>.btn:not(.ghost){position:static;box-shadow:0 4px 0 var(--red2)}
 .card>.btn:not(.ghost){position:sticky;bottom:2px;z-index:3;box-shadow:0 4px 0 var(--red2),0 -12px 14px 4px var(--cream),0 20px 0 10px var(--cream)}
 .card>.btn[disabled]{box-shadow:0 -12px 14px 4px var(--cream),0 20px 0 10px var(--cream)}
 .bar{position:relative;overflow:visible;margin:14px 6px 12px}
@@ -229,6 +229,7 @@ var FIREBASE_CONFIG={apiKey:"AIzaSyDKNGLLL3Md--FWrboj2kdb2u51CVoZfLc",authDomain
 var ROOT="rooms/atelier-des-lutins-2027";
 var PEOPLE=[{"id": "marie-jeanne", "n": "Marie-Jeanne", "h": "6410a79de7851bd1b3259ae6b959c04418e7f4611fd3cb7fc12b6ceee237bd56"}, {"id": "jean-philippe", "n": "Jean-Philippe", "h": "6e438e541b5f949ec9dee85433a99b1c291685b85add2307d32797be20a2103d"}, {"id": "agathe", "n": "Agathe", "h": "6406b846f6a7c0385114a05290bb5a16ecc98132ff2a9570bf8030c1d40eb97b"}, {"id": "jonathan", "n": "Jonathan", "h": "cedbae36b8eadd3f001be8eb0514e5ede00c993b584465fa43cbef56d104e4a6"}, {"id": "chantal", "n": "Chantal", "h": "624d1438153f1e39efbb1af87d954b5fe8a07145ca1dae370742e8c07a011c68"}, {"id": "morgane", "n": "Morgane", "h": "1bada48a79b224f58b2b2dcad76d9ca71da3f9ac7a10688f7d74bb2096757c45"}, {"id": "pascaline", "n": "Pascaline", "h": "4a0be50373a24185198377565efe9b3954485ccf7793839e6278df9a553df8e0"}, {"id": "pierre", "n": "Pierre", "h": "d0bd3f2d5afc6d0872fd71bec2ce6335349b6268562f4b4a420963b6721f260e"}, {"id": "test", "n": "Test", "h": "933cb7e8ab1eba4fbb798fbea06d408130e8905e306ecc0331d6b7365b8161a7", "test": true}];
 var CHEF_H="3d78f70f70bace3d247c651a248d15fd08132ed75129fd3eacdcf13b5d13b383";
+var CODES_ENC={"iv": "59e0495f353aa4bdc9446e79", "ct": "38c556d26404e15da1db4419974ff2092da17b59dbc862713b1e4b57dd3bb189980283042b59c66e187954b801e0fc8053274a32b894606479e95387375f1c1a15128d72850d3cbd74bb8929a8886509677b9321dd4f8981d6e12a387a49e32e01f9fa9e83921e69cc9c72ebc524618b1c09515c8e4762e3cc6c1cea6e8e6bac406c12329bbcc89be65a482840b69e03808148b5f56cbb0cb6e9f2a1f01a456cc15380204fb434da1b0504328ced2960ad2a735c623ba9d38936b8843e92db192f99f423"};
 var SALT="atelier-des-lutins|";
 var DEADLINE=new Date("2026-12-31T23:59:59+01:00").getTime();
 
@@ -876,11 +877,14 @@ function group(ids){
 
 /* ---------- page du chef ---------- */
 var chef={ok:false,ex:ls("lutins_chef_ex")||{test:true}};
-function chefLogin(){var c=($("#chefcode").value||"").trim();sha(SALT+"chef|"+c).then(function(h){if(h!==CHEF_H){toast("Code incorrect");return;}chef.ok=true;ls("lutins_chef",1);DB.watch(function(all){ALL=all;renderChef();});});}
+function chefLogin(){var c=($("#chefcode").value||"").trim();sha(SALT+"chef|"+c).then(function(h){if(h!==CHEF_H){toast("Code incorrect");return;}chef.ok=true;ls("lutins_chef",1);DB.watch(function(all){ALL=all;renderChef();});
+ var hb=function(x){var a=new Uint8Array(x.length/2);for(var i=0;i<a.length;i++)a[i]=parseInt(x.substr(i*2,2),16);return a;};
+ crypto.subtle.digest("SHA-256",new TextEncoder().encode(SALT+"chefkey|"+c)).then(function(k){return crypto.subtle.importKey("raw",k,"AES-GCM",false,["decrypt"]);}).then(function(key){return crypto.subtle.decrypt({name:"AES-GCM",iv:hb(CODES_ENC.iv)},key,hb(CODES_ENC.ct));}).then(function(b){chef.codes=JSON.parse(new TextDecoder().decode(b));if(chef.showCodes)renderChef();}).catch(function(){});});}
 function chefAct(a,id,v){
  if(a==="cheflogin")chefLogin();
  else if(a==="chefex"){chef.ex[id]=!chef.ex[id];ls("lutins_chef_ex",chef.ex);renderChef();}
- else if(a==="cheftab"){chef.tab=v;renderChef();window.scrollTo(0,0);}
+ else if(a==="cheftab"){chef.tab=v;renderChef();}
+ else if(a==="chefcodes"){chef.showCodes=!chef.showCodes;renderChef();}
  else if(a==="chefsort"){chef.sort=v;renderChef();}
  else if(a==="chefcopy")chefCopy();
  else if(a==="chefwipe"){if(confirm("Effacer les réponses du compte Test ?"))DB.remove("test").then(function(){ls("lutins_state_test",null);toast("Compte Test effacé");});}
@@ -909,7 +913,7 @@ function renderChef(){
  var sorted=function(key){return units.slice().sort(function(x,y){var a=best(x,key),b=best(y,key);return b[key]-a[key]||b.mean-a.mean;});};
  var firstOf=function(u){return u.rows.reduce(function(t,r){return t+(first[r.p]||0);},0);};
  var bud=function(p){var b=BUD[p];return b?'Budget pour le groupe : '+esc(b[0])+(b[1]?'<br>'+esc(b[1]):""):"";};
- var h=nav;
+ var h="",fin=function(body){var op=app.querySelector(".chefpane"),keep=op&&chef._tab===tab?op.scrollTop:0;app.innerHTML=nav+'<div class="chefpane">'+body+'</div>';var np=app.querySelector(".chefpane");if(np)np.scrollTop=keep;chef._tab=tab;};
  /* ----- synthèse ----- */
  if(tab==="syn"){
   if(g){
@@ -928,13 +932,13 @@ function renderChef(){
   }else h+='<div class="card"><p>Le verdict apparaîtra dès qu\'une réponse complète sera prise en compte.</p></div>';
   h+='<div class="card"><h2>Qui a répondu</h2><p class="hint">Touche « Compté » pour écarter les réponses de quelqu\'un des classements, sans les effacer. Touche « Écarté » pour les reprendre.</p>';
   PEOPLE.forEach(function(p){var r=ALL[p.id];var st=!r?'<span class="pill grey">Pas commencé</span>':r.done?'<span class="pill green">Terminé</span>':'<span class="pill amber">En cours</span>',sub=[];
-   if(r&&r.doneAt)sub.push("Envoyé le "+fmt(r.doneAt));if(r&&r.datesAt)sub.push("dates modifiées le "+fmt(r.datesAt));if(r&&r.done)sub.push(PROFILES[profile(norm(Object.assign({id:p.id},r)).a)][0]);
+   if(chef.showCodes)sub.push("Code : "+((chef.codes||{})[p.id]||"indisponible"));if(r&&r.doneAt)sub.push("Envoyé le "+fmt(r.doneAt));if(r&&r.datesAt)sub.push("dates modifiées le "+fmt(r.datesAt));if(r&&r.done)sub.push(PROFILES[profile(norm(Object.assign({id:p.id},r)).a)][0]);
    h+='<div class="cl who'+(ex[p.id]&&isDone(p)?" off":"")+'"><div class="top"><b>'+esc(p.n)+(p.test?' <span class="hint">(compte d\'essai)</span>':"")+'</b>'+st+(isDone(p)?'<button class="tog'+(ex[p.id]?"":" on")+'" data-act="chefex" data-id="'+p.id+'">'+(ex[p.id]?"Écarté":"Compté")+'</button>':"")+'</div>'+(sub.length?'<div class="sub">'+esc(sub.join(" · "))+'</div>':"")+'</div>';});
-  h+='<p class="hint" style="margin-top:10px">'+real.filter(isDone).length+' réponse(s) complète(s) sur '+real.length+', '+done.length+' prise(s) en compte. <button class="pill grey" data-act="chefwipe">Effacer le compte Test</button></p></div>';
+  h+='<p class="hint" style="margin-top:10px">'+real.filter(isDone).length+' réponse(s) complète(s) sur '+real.length+', '+done.length+' prise(s) en compte.</p><p><button class="tog" data-act="chefcodes">'+(chef.showCodes?"Masquer les codes":"Afficher les codes secrets")+'</button> <button class="tog" data-act="chefwipe">Effacer le compte Test</button></p></div>';
   var late=real.filter(function(p){return !isDone(p);});
   if(late.length){h+='<div class="card"><h2>Relance</h2><p>Pas encore terminé : <b>'+late.map(function(p){return esc(p.n);}).join(", ")+'</b></p><textarea id="relance" readonly style="min-height:150px">Coucou ! Les lutins de la fabrique attendent encore tes réponses pour le cadeau de Noël. Scanne ta carte ou ouvre https://la-fabrique-des-lutins.vercel.app, ton code secret est sur ta carte. Compte 6 à 7 minutes, et c\'est ouvert jusqu\'au 31 décembre.</textarea><button class="btn" data-act="chefcopy">Copier le message</button></div>';}
  }
- if(tab!=="syn"&&!g){app.innerHTML=h+'<div class="card"><p>Cette partie se remplira dès qu\'une réponse complète sera prise en compte.</p></div>';return;}
+ if(tab!=="syn"&&!g){fin(h+'<div class="card"><p>Cette partie se remplira dès qu\'une réponse complète sera prise en compte.</p></div>');return;}
  /* ----- classement unique ----- */
  if(tab==="rank"){
   var key=chef.sort||"mean",line=function(r,rank,small){
@@ -955,10 +959,23 @@ function renderChef(){
    shown.forEach(function(x){var all=!x.n.length&&!x.q.length;
     h+='<div class="cl"><div class="top"><b>'+esc(x.s[1])+'</b>'+(all?'<span class="pill green">Tout le monde est libre</span>':'<span class="sc sm">'+x.o.length+' sur '+done.length+' libres</span>')+'</div>'+(all?"":'<div class="sub">'+(x.n.length?'Pas libre : '+pills(x.n,"red"):"")+(x.q.length?' Peut-être : '+pills(x.q,"amber"):"")+'</div>')+'</div>';});
    if(hid)h+='<p class="hint">'+hid+' créneau(x) masqué(s) : personne n\'y est libre.</p>';});
-  h+='</div><div class="card"><h2>Disponibilités générales</h2>';
-  done.forEach(function(id){var d=norm(Object.assign({id:id},ALL[id])).a.dispo,ng=byId(NIGHTS,d.nights);
+  var D={},N=done.length;done.forEach(function(id){D[id]=norm(Object.assign({id:id},ALL[id])).a.dispo;});
+  var chips=function(list,field){return list.map(function(m){var c=done.filter(function(id){return D[id][field][m[0]];}).length;return '<span class="pill '+(c===N?"green":c>=N-1&&N>1?"amber":"grey")+'">'+esc(m[1])+' '+c+'/'+N+'</span>';}).join(" ");};
+  var nmin=Math.min.apply(null,done.map(function(id){return D[id].nights===""?0:+D[id].nights;})),nlim=done.filter(function(id){return (D[id].nights===""?0:+D[id].nights)===nmin;}).map(nm);
+  var ei=function(id){return Math.max(0,EARLY.indexOf(D[id].early));},li=function(id){var k=LATE.indexOf(D[id].late);return k<2?99:k;};
+  var emax=Math.max.apply(null,done.map(ei)),lmin=Math.min.apply(null,done.map(li));
+  h+='</div><div class="card"><h2>Disponibilités du groupe</h2><p class="hint">Ce qui vaut pour les '+N+' personne(s) prise(s) en compte. En vert, tout le monde ; en jaune, il manque une personne.</p>';
+  h+='<div class="cl"><div class="top"><b>Mois</b></div><div class="sub">'+chips(MONTHS,"months")+'</div></div>';
+  h+='<div class="cl"><div class="top"><b>Jours</b></div><div class="sub">'+chips(DAYS,"days")+'</div></div>';
+  h+='<div class="cl"><div class="top"><b>Nuits</b><span class="sc sm">'+(nmin>=3?"3 nuits ou plus":nmin+" nuit"+(nmin>1?"s":""))+' pour tous</span></div><div class="sub">'+(nmin<3&&nlim.length<N?'Limité par : '+pills(nlim,"amber"):"Tout le monde donne le même maximum.")+'</div></div>';
+  h+='<div class="cl"><div class="top"><b>Départ le matin</b><span class="sc sm">'+(emax>0?"pas avant "+esc(EARLY[emax]):"aucune contrainte")+'</span></div>'+(emax>0?'<div class="sub">Contrainte de : '+(done.filter(function(id){return ei(id)===emax;}).length===N?"tout le monde":pills(done.filter(function(id){return ei(id)===emax;}).map(nm),"amber"))+'</div>':"")+'</div>';
+  h+='<div class="cl"><div class="top"><b>Retour le soir</b><span class="sc sm">'+(lmin<99?"au plus tard "+esc(LATE[lmin]):"aucune contrainte")+'</span></div>'+(lmin<99?'<div class="sub">Contrainte de : '+(done.filter(function(id){return li(id)===lmin;}).length===N?"tout le monde":pills(done.filter(function(id){return li(id)===lmin;}).map(nm),"amber"))+'</div>':"")+'</div>';
+  var notes=done.filter(function(id){return D[id].note;});
+  h+='<div class="cl"><div class="top"><b>Dates déjà prises</b></div><div class="sub">'+(notes.map(function(id){return '<b>'+esc(nm(id))+' :</b> '+esc(D[id].note);}).join("<br>")||"Personne n\'en a signalé.")+'</div></div>';
+  h+='<details><summary>Le détail par personne</summary>';
+  done.forEach(function(id){var d=D[id],ng=byId(NIGHTS,d.nights);
    h+='<div class="cl"><div class="top"><b>'+esc(nm(id))+'</b></div><div class="sub">Mois : '+(MONTHS.filter(function(m){return d.months[m[0]];}).map(function(m){return m[1];}).join(", ")||"aucun")+'<br>Jours : '+(DAYS.filter(function(m){return d.days[m[0]];}).map(function(m){return m[1];}).join(", ")||"aucun")+'<br>Nuits au maximum : '+esc(ng?ng[1]:d.nights)+'<br>Départ au plus tôt : '+esc(d.early)+' · retour au plus tard : '+esc(d.late)+(d.note?'<br>Déjà pris : '+esc(d.note):"")+'</div></div>';});
-  h+='</div>';
+  h+='</details></div>';
  }
  /* ----- détail par personne ----- */
  if(tab==="people"){
@@ -987,7 +1004,7 @@ function renderChef(){
   done.forEach(function(id){var t=norm(Object.assign({id:id},ALL[id])).a.dispo.note;if(t){anyN=true;h+='<p><b>'+esc(nm(id))+' :</b> '+esc(t)+'</p>';}});if(!anyN)h+='<p class="hint">Aucune réponse.</p>';
   h+='</div>';
  }
- app.innerHTML=h;
+ fin(h);
 }
 
 /* ---------- diagnostic ---------- */
