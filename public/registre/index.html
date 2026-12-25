@@ -45,6 +45,11 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 input[type=tel],input[type=password],textarea,select{font:inherit;width:100%;padding:14px;border-radius:14px;border:2px solid var(--soft);background:#fff;color:var(--ink)}
 input[type=tel]{font-size:28px;letter-spacing:.4em;text-align:center}
 textarea{min-height:84px;resize:vertical}
+input[type=text]{font:inherit;width:100%;padding:14px;border-radius:14px;border:2px solid var(--soft);background:#fff;color:var(--ink)}
+.rev{text-align:center}.rev .dest{font-family:"Mountains of Christmas",Georgia,serif;font-size:40px;line-height:1.05;color:var(--red);margin:12px 0 8px}.rev .when{font-size:19px;font-weight:700;color:var(--pine);margin:0 0 10px}.rev .mot{font-style:italic;margin:14px 0}
+.rev .box{text-align:left;background:#fff;border:2px solid var(--soft);border-radius:16px;padding:14px 16px;margin-top:14px}.rev .box h3{margin:0 0 6px}.rev .box ul{margin:0;padding-left:20px}.rev .box li{margin:4px 0}
+.gift{display:block;margin:20px auto 12px;width:150px;height:150px;border-radius:32px;border:0;background:var(--red);box-shadow:0 8px 0 var(--red2);font-size:84px;line-height:1;animation:giftb 1.6s ease-in-out infinite}@keyframes giftb{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+.revprev{border:2px dashed var(--gold)}.flab{display:block;font-weight:700;margin:14px 0 6px}
 label.q{display:block;font-weight:700;margin:16px 0 6px}
 .rank .choice{display:flex;align-items:center;gap:12px;text-align:left}
 .rank .n{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--soft);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--mute)}
@@ -250,7 +255,7 @@ var FIREBASE_CONFIG={apiKey:"AIzaSyDKNGLLL3Md--FWrboj2kdb2u51CVoZfLc",authDomain
 var ROOT="rooms/atelier-des-lutins-2027";
 var PEOPLE=[{"id": "marie-jeanne", "n": "Marie-Jeanne", "h": "6410a79de7851bd1b3259ae6b959c04418e7f4611fd3cb7fc12b6ceee237bd56", "g": "f"}, {"id": "jean-philippe", "n": "Jean-Philippe", "h": "6e438e541b5f949ec9dee85433a99b1c291685b85add2307d32797be20a2103d", "g": "m"}, {"id": "agathe", "n": "Agathe", "h": "6406b846f6a7c0385114a05290bb5a16ecc98132ff2a9570bf8030c1d40eb97b", "g": "f"}, {"id": "jonathan", "n": "Jonathan", "h": "cedbae36b8eadd3f001be8eb0514e5ede00c993b584465fa43cbef56d104e4a6", "g": "m"}, {"id": "chantal", "n": "Chantal", "h": "624d1438153f1e39efbb1af87d954b5fe8a07145ca1dae370742e8c07a011c68", "g": "f"}, {"id": "morgane", "n": "Morgane", "h": "1bada48a79b224f58b2b2dcad76d9ca71da3f9ac7a10688f7d74bb2096757c45", "g": "f"}, {"id": "pascaline", "n": "Pascaline", "h": "4a0be50373a24185198377565efe9b3954485ccf7793839e6278df9a553df8e0", "g": "f"}, {"id": "pierre", "n": "Pierre", "h": "d0bd3f2d5afc6d0872fd71bec2ce6335349b6268562f4b4a420963b6721f260e", "g": "m"}, {"id": "test", "n": "Test", "h": "86618a5afd4b3183c814e5a3c6e9b0bd1e57782a2bf3d6784622b5227f287908", "g": "", "test": true}];
 var CHEF_H="22496401a360769d30d8491bb052c1c538bd8672b1b361cb3558808bb30c4ea0";
-var CODES_ENC={"iv": "6d34065c8c75fb8a3320d483", "ct": "d8710373b0b5ea82164f11462edd678c29626ece7e43431c2b1ae1015563cb25f978d340a7991b6259366268b9c133f05f840ff0f28934d27f5d3bc78ecbe5ae8c2e3c304ebfd5a615f010e94d4894591337ce4989e680f15544bb78bb75e34f3e740defd44a3a083c8cbf8282dd25f3aa3ff308f94d184c37a6dcbfa88f3f6f904e6d264aed207dc57ecbbb372d219663957e1b18f130ce08db7187509edd6e3c0a11f77a71942caeb4e3cc5c906e3eb8e92f1c7da3c3a073019e7faf4d9a36c1c6c0f5"};
+var CODES_ENC={"iv": "0fcf469510c4c8cafdf54263", "ct": "6b714a5aaa3bdfd0ae6249a1431a45d0525d477d71c223a0789dd338bfd4fe95f5e58bf4145b6215bbabcf97004e2ddfdd92c8618e11b0165dc2fa6f550ab45f43e09659db3658a00550bec33fd73495264b544cf717ad96757d710cd376a31f838b0a7f70268da0c1ae85c9b04338f6f84289ac3a55be268c5c5a232af6c77ad7eaba79fbc7fef908a3831a72f8d593ead3180d25c08d582661cd56bcaea31fdc0dd6fed79fa907b1f31ce0bcfb647ceba4e92000754978a78872fdc315a5012e0a74b4"};
 var SALT="atelier-des-lutins|";
 var DEADLINE=new Date("2026-12-31T23:59:59+01:00").getTime();
 
@@ -813,14 +818,15 @@ function vEnd(){
 function render(){
  if(location.hash==="#chef"){renderChef();return;}
  document.body.className="";document.documentElement.className="";
- if(!S){app.innerHTML=vLogin();var c=$("#code");if(c){c.focus();c.addEventListener("input",function(){if(/^\d{4}$/.test((c.value||"").trim()))login();});}cue(app.querySelector(".card"),"login"+(ui.pick||""));return;}
- var st=seq()[S.pos],h="";
+ if(!S){app.innerHTML=vLogin();var c=$("#code");if(c){c.focus();c.addEventListener("input",function(){if(/^\d{4}$/.test((c.value||"").trim()))login();});}if(rev()&&!ui.pick){var hp=app.querySelector(".card p");if(hp)hp.textContent="Le verdict des lutins est arrivé ! Touche ton prénom pour le découvrir.";}cue(app.querySelector(".card"),"login"+(ui.pick||""));return;}
+ var st=seq()[S.pos],h="",rv=rev();
  if(S.done&&!ui.editDates)st={t:"end"};
- if(st.t==="intro")h=vIntro();else if(st.t==="chap")h=vChap(st.id);else if(st.t==="rank")h=vRank(st.id);else if(st.t==="duel")h=vDuel(st.id);else if(st.t==="scene")h=vScene(st.id);
+ if(rv){ui.editDates=0;st={t:"reveal",id:(revSeen()?"b":"a")+(ui.revMore?"m":"")};h=vReveal();}
+ else if(st.t==="intro")h=vIntro();else if(st.t==="chap")h=vChap(st.id);else if(st.t==="rank")h=vRank(st.id);else if(st.t==="duel")h=vDuel(st.id);else if(st.t==="scene")h=vScene(st.id);
  else if(st.t==="sliders")h=vSliders();else if(st.t==="reds")h=vReds();else if(st.t==="deja")h=vDeja();else if(st.t==="dj")h=vDj(st.id);else if(st.t==="open")h=vOpen();
  else if(st.t==="dispo")h=vDispo();else if(st.t==="slots")h=vSlots();else h=vEnd();
  var old=app.querySelector(".card"),keep=old?old.scrollTop:0;
- app.innerHTML=(st.t==="end"?"":bar())+h+(st.t==="end"?"":backBtn());
+ var bare=st.t==="end"||st.t==="reveal";app.innerHTML=(bare?"":bar())+h+(bare?"":backBtn());
  var key=st.t+(st.id||""),same=key===ui.lastKey,cd=app.querySelector(".card");ui.lastKey=key;ui.busy=false;
  if(same&&cd){cd.style.animation="none";cd.scrollTop=keep;}
  cue(cd);
@@ -830,6 +836,23 @@ function render(){
  }
  if(st.t==="intro"&&ui.letter)showLetter(false);
 }
+
+/* ---------- révélation ---------- */
+var REVK="zz_revelation";
+function rev(){var r=ALL&&ALL[REVK];return r&&r.on&&PROPS[r.p]?r:null;}
+function revLines(t){return String(t||"").split(/\n+/).map(function(x){return x.replace(/^\s*[-•*]\s*/,"").trim();}).filter(Boolean);}
+function revBody(r,n,more){
+ var prog=revLines(r.prog),prat=revLines(r.prat),li=function(x){return '<li>'+esc(x)+'</li>';};
+ var h='<div class="k" style="margin-top:0">Le verdict des lutins</div><p style="margin:6px 0 0">'+esc(n)+', en 2027, on t\'emmène…</p><div class="dest">'+esc(r.title||PROPS[r.p].n)+'</div>'+(r.when?'<div class="when">'+esc(r.when)+'</div>':"")+(r.mot?'<p class="mot">'+esc(r.mot).replace(/\n/g,"<br>")+'</p>':"");
+ if(prog.length||prat.length){
+  if(more)h+=(prog.length?'<div class="box"><h3>Au programme</h3><ul>'+prog.map(li).join("")+'</ul></div>':"")+(prat.length?'<div class="box"><h3>Infos pratiques</h3><ul>'+prat.map(li).join("")+'</ul></div>':"");
+  else h+='<p class="hint" style="margin-top:16px">Tu préfères garder la surprise ? Arrête-toi ici.</p><button class="btn" data-act="revmore">Voir le programme</button>';}
+ return h;
+}
+function revSeen(){var r=rev();return !!(r&&(ui.revOpen||ls("lutins_rev_seen_"+S.id)===(r.t||1)));}
+function vReveal(){var r=rev(),n=person(S.id).n;
+ if(!revSeen())return '<div class="card rev"><h1>Ho ho ho, '+esc(n)+' !</h1><p>Les lutins ont terminé leur travail. Ton cadeau est prêt.</p><button class="gift emo" data-act="revopen" aria-label="Ouvrir le cadeau">🎁</button><p class="hint">Touche le cadeau pour l\'ouvrir.</p></div>';
+ return '<div class="card rev">'+revBody(r,n,ui.revMore)+'</div>';}
 
 /* ---------- actions ---------- */
 function login(){
@@ -866,6 +889,8 @@ document.addEventListener("click",function(e){
  else if(a==="reds"){if(!Object.keys(S.a.red).some(function(k){return S.a.red[k];})){ui.redAsk=1;render();var rc=app.querySelector(".card");if(rc)rc.scrollTop=rc.scrollHeight;return;}ui.redAsk=0;ui.redLvl=1;render();window.scrollTo(0,0);var rc2=app.querySelector(".card");if(rc2)rc2.scrollTop=0;}
  else if(a==="redlvl"){S.a.redlvl[id]=v;save();var kc=app.querySelector(".card"),kp=kc?kc.scrollTop:0;render();kc=app.querySelector(".card");if(kc)kc.scrollTop=kp;sfx("tick");}
  else if(a==="redsback"){ui.redLvl=0;render();}
+ else if(a==="revopen"){var rr=rev();ui.revOpen=1;if(rr)ls("lutins_rev_seen_"+S.id,rr.t||1);render();sfx("win");burst(window.innerWidth/2,window.innerHeight*.3,["🎉","✨","🎄","⭐"]);setTimeout(function(){burst(window.innerWidth*.25,window.innerHeight*.4,["🎁","✨"]);burst(window.innerWidth*.75,window.innerHeight*.4,["🎁","✨"]);},350);}
+ else if(a==="revmore"){ui.revMore=1;render();}
  else if(a==="redsok"){var onl=Object.keys(S.a.red).filter(function(k){return S.a.red[k];});if(onl.some(function(k){return !S.a.redlvl[k];})){toast("Précise chaque ligne cochée");return;}Object.keys(S.a.redlvl).forEach(function(k){if(!S.a.red[k])delete S.a.redlvl[k];});ui.redLvl=0;next();}
  else if(a==="redsyes"){ui.redAsk=0;next();}
  else if(a==="redsno"){ui.redAsk=0;render();var rc2=app.querySelector(".card");if(rc2)rc2.scrollTop=0;}
@@ -911,6 +936,10 @@ document.addEventListener("click",function(e){
  else chefAct(a,id,v);
 });
 document.addEventListener("change",function(e){
+ var rt=e.target;if(rt&&rt.id&&rt.id.indexOf("rv_")===0&&chef.rev){chefRevRead();
+  if(rt.id==="rv_p"){chef.rev.p=rt.value;chef.rev.title="";chef.rev.slot="";chef.rev.when="";ls("lutins_rev_draft",chef.rev);renderChef();}
+  else if(rt.id==="rv_slot"){chef.rev.slot=rt.value;var so=SLOTS.filter(function(x){return x[0]===rt.value;})[0];chef.rev.when=so?so[1]+" 2027":"";ls("lutins_rev_draft",chef.rev);renderChef();}
+  return;}
  var t=e.target;if(!S)return;
  if(t.dataset.red){S.a.red[t.dataset.red]=t.checked?1:0;if(!t.checked)delete S.a.redlvl[t.dataset.red];if(ui.redAsk){ui.redAsk=0;render();}}
  if(t.dataset.avoid){S.a.dispo.avoid[t.dataset.avoid]=t.checked?1:0;}
@@ -1055,6 +1084,7 @@ function chefExportText(){
   creneaux:safe(function(){return SLOTS.map(function(sl){var e={};Object.keys(AN).forEach(function(id){if(AN[id])e[id]=slotState(AN[id],sl);});return{creneau:sl,etats:e};});}),
   calcul:safe(function(){return done.length?group(done):null;}),
   questions:{RANKS:RANKS,DUELS:DUELS,SCENES:SCENES,SLIDERS:SLIDERS,REDS:REDS,DEJA:DEJA,OPEN:OPEN,MONTHS:MONTHS,DAYS:DAYS,NIGHTS:NIGHTS,EARLY:EARLY,LATE:LATE,YN:YN,NOTICE:NOTICE,PROFILES:PROFILES},
+  revelation:ALL[REVK]||null,
   propositions:PROPS,budgets:BUD,
   grille:{GD:GD,GI:GI,GS:GS,GSC:GSC,GR:GR,GX:GX}
  };
@@ -1108,9 +1138,25 @@ function chefRestore(i){var list=ls("lutins_backups")||[],b=list[+i];if(!b)retur
  if(!confirm("Restaurer les réponses de "+todo.map(function(id){return person(id).n;}).join(", ")+" à partir de la sauvegarde du "+fmt(b.t)+" ?"))return;
  Promise.all(todo.map(function(id){return DB.save(id,snap[id]);})).then(function(){toast(todo.length+" réponse(s) restaurée(s)");},function(){toast("Restauration impossible");});}
 
+/* ---------- choix de la sortie et révélation (organisateur) ---------- */
+function chefTyping(){var e=document.activeElement;return !!(chef.tab==="rev"&&e&&e.id&&e.id.indexOf("rv_")===0&&e.tagName!=="SELECT");}
+function chefRevRead(){var f=function(id){var e=$("#"+id);return e?e.value:null;},r=chef.rev;if(!r)return;
+ ["title","mot","prog","prat"].forEach(function(k){var v=f("rv_"+k);if(v!=null)r[k]=v;});var w=f("rv_when");if(w!=null)r.when=w;var mm=f("rv_msg");if(mm!=null)chef.revMsg=mm;
+ r.et=Date.now();ls("lutins_rev_draft",r);}
+function chefRevSave(on){chefRevRead();var r=chef.rev,cur=ALL[REVK]||{};
+ if(on&&(!r.p||!String(r.when||"").trim())){toast("Choisis la sortie et la date avant de publier");return;}
+ var o={p:r.p,title:(r.title||"").trim(),when:(r.when||"").trim(),slot:r.slot||"",mot:(r.mot||"").trim(),prog:r.prog||"",prat:r.prat||"",on:!!on};
+ if(on)o.t=cur.on&&cur.t?cur.t:Date.now();
+ if(on&&!cur.on&&!confirm("Publier la révélation ? Dès maintenant, chaque invité qui ouvre le lien découvrira : "+(o.title||PROPS[o.p].n)+", "+o.when+"."))return;
+ DB.save(REVK,o).then(function(){toast(on?(cur.on?"Révélation mise à jour":"Révélation publiée"):"Brouillon enregistré");},function(){toast("Enregistrement impossible, vérifie la connexion");});}
+function chefRevOff(){if(!confirm("Retirer la révélation ? Les invités reverront l'écran d'attente."))return;DB.save(REVK,{on:false}).then(function(){toast("Révélation retirée");},function(){toast("Impossible, vérifie la connexion");});}
+function chefRevMsg(mode){var e=$("#rv_msg"),t=e?e.value:"";if(mode==="share"&&navigator.share){navigator.share({text:t}).catch(function(){});return;}
+ var ok=function(){toast("Message copié");},fb=function(){if(e){e.select();try{document.execCommand("copy");ok();}catch(x){toast("Copie impossible");}}};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb();}
+
 /* ---------- page du chef ---------- */
 var chef={ok:false,ex:ls("lutins_chef_ex")||{test:true}};
-function chefLogin(){var c=($("#chefcode").value||"").trim();sha(SALT+"chef|"+c).then(function(h){if(h!==CHEF_H){toast("Code incorrect");return;}chef.ok=true;ls("lutins_chef",1);DB.watch(function(all){ALL=all;chefBackup();renderChef();});
+function chefLogin(){var c=($("#chefcode").value||"").trim();sha(SALT+"chef|"+c).then(function(h){if(h!==CHEF_H){toast("Code incorrect");return;}chef.ok=true;ls("lutins_chef",1);DB.watch(function(all){ALL=all;chefBackup();if(chefTyping()){chef.stale=1;return;}renderChef();});
  var hb=function(x){var a=new Uint8Array(x.length/2);for(var i=0;i<a.length;i++)a[i]=parseInt(x.substr(i*2,2),16);return a;};
  crypto.subtle.digest("SHA-256",new TextEncoder().encode(SALT+"chefkey|"+c)).then(function(k){return crypto.subtle.importKey("raw",k,"AES-GCM",false,["decrypt"]);}).then(function(key){return crypto.subtle.decrypt({name:"AES-GCM",iv:hb(CODES_ENC.iv)},key,hb(CODES_ENC.ct));}).then(function(b){chef.codes=JSON.parse(new TextDecoder().decode(b));chefCards();if(chef.showCodes)renderChef();}).catch(function(){});});}
 function chefAct(a,id,v){
@@ -1124,6 +1170,10 @@ function chefAct(a,id,v){
  else if(a==="chefcopy")chefCopy();
  else if(a==="chefsend")chefSend(id);
  else if(a==="chefrestore")chefRestore(id);
+ else if(a==="chefrevprev"){chefRevRead();chef.revPrev=!chef.revPrev;renderChef();}
+ else if(a==="chefrevsave")chefRevSave(v==="1");
+ else if(a==="chefrevoff")chefRevOff();
+ else if(a==="chefrevmsg")chefRevMsg(v);
  else if(a==="chefexport")chefExport(v);
  else if(a==="chefwipe"){if(confirm("Effacer les réponses du compte Test ?"))DB.remove("test").then(function(){ls("lutins_state_test",null);toast("Compte Test effacé");});}
 }
@@ -1138,7 +1188,7 @@ function renderChef(){
  var ex=chef.ex,isDone=function(p){return !!(ALL[p.id]&&ALL[p.id].done);},nm=function(id){return person(id).n;};
  var real=PEOPLE.filter(function(p){return !p.test;});
  var done=PEOPLE.filter(function(p){return isDone(p)&&!ex[p.id];}).map(function(p){return p.id;});
- var TABS=[["syn","Synthèse"],["rank","Classement"],["dates","Dates"],["people","Personnes"],["words","Mots"]],tab=chef.tab||"syn";
+ var TABS=[["syn","Synthèse"],["rank","Classement"],["dates","Dates"],["people","Personnes"],["words","Mots"],["rev","Révélation"]],tab=chef.tab||"syn";
  var nav='<div class="tabs">'+TABS.map(function(t){return '<button data-act="cheftab" data-v="'+t[0]+'" class="'+(tab===t[0]?"on":"")+'">'+t[1]+'</button>';}).join("")+'</div>';
  var g=done.length?group(done):null,first={},units=[],AN={};done.forEach(function(id){AN[id]=norm(Object.assign({id:id},ALL[id])).a;});
  var why=function(r){return r.blocked.map(function(id){return '<span class="pill red">'+esc(nm(id))+'</span> '+esc(g.per[id][r.p].block.join(" ; "));}).join("<br>");};
@@ -1200,7 +1250,7 @@ function renderChef(){
   var late=real.filter(function(p){return !isDone(p);});
   if(late.length){h+='<div class="card"><h2>Relance</h2><p>Pas encore terminé : <b>'+late.map(function(p){return esc(p.n);}).join(", ")+'</b></p><textarea id="relance" readonly style="min-height:150px">Coucou ! Les lutins de la fabrique attendent encore tes réponses pour le cadeau de Noël. Scanne ta carte ou ouvre https://la-fabrique-des-lutins.vercel.app, ton code secret est sur ta carte. Compte moins de 10 minutes, et c\'est ouvert jusqu\'au 31 décembre.</textarea><button class="btn" data-act="chefcopy">Copier le message</button></div>';}
  }
- if(tab!=="syn"&&!g){fin(h+'<div class="card"><p>Cette partie se remplira dès qu\'une réponse complète sera prise en compte.</p></div>');return;}
+ if(tab!=="syn"&&tab!=="rev"&&!g){fin(h+'<div class="card"><p>Cette partie se remplira dès qu\'une réponse complète sera prise en compte.</p></div>');return;}
  /* ----- classement unique ----- */
  if(tab==="rank"){
   var key=chef.sort||"mean",line=function(r,rank,small){
@@ -1273,6 +1323,28 @@ function renderChef(){
   done.forEach(function(id){var t=norm(Object.assign({id:id},ALL[id])).a.dispo.note;if(t){anyN=true;h+='<p><b>'+esc(nm(id))+' :</b> '+esc(t)+'</p>';}});if(!anyN)h+='<p class="hint">Aucune réponse.</p>';
   h+='</div>';
  }
+ /* ----- révélation ----- */
+ if(tab==="rev"){
+  var cur=ALL[REVK]||{},order=g?g.rows.slice().sort(function(x,y){return y.mean-x.mean;}).map(function(r){return r.p;}):PK.slice();
+  if(!chef.rev){var d0=ls("lutins_rev_draft"),src=(d0&&d0.p&&(!cur.p||(d0.et||0)>(cur.t||0)))?d0:cur;chef.rev={p:PROPS[src.p]?src.p:"",title:src.title||"",when:src.when||"",slot:src.slot||"",mot:src.mot||"",prog:src.prog||"",prat:src.prat||""};}
+  var R=chef.rev;if(!R.p)R.p=order[0];
+  var sl=g?slotInfo(R.p):SLOTS.filter(function(x){return x[4].indexOf(R.p)>=0;}).map(function(x){return{s:x,o:[],q:[],n:[]};});
+  if(!R.slot&&!R.when&&sl.length){R.slot=sl[0].s[0];R.when=sl[0].s[1]+" 2027";}
+  var custom=R.slot==="autre"||!sl.length;
+  h+='<div class="card"><h2>La sortie retenue</h2><p>'+(cur.on?'<span class="pill green">Publiée</span> depuis le '+esc(fmt(cur.t||Date.now()))+'. Les invités la voient en ouvrant le lien.':'<span class="pill grey">Pas encore publiée</span> Les invités ne voient rien pour l\'instant.')+'</p>';
+  h+='<label class="flab" for="rv_p">La sortie</label><select id="rv_p">'+order.map(function(p){var r=g&&g.rows.filter(function(x){return x.p===p;})[0];return '<option value="'+p+'"'+(p===R.p?" selected":"")+'>'+esc(PROPS[p].n)+(r?' · note '+r.mean+(r.vetoed.length?' · '+r.vetoed.length+' veto':"")+(r.blocked.length?' · impossible pour '+r.blocked.length:""):"")+'</option>';}).join("")+'</select>';
+  h+='<label class="flab" for="rv_slot">La date</label><select id="rv_slot">'+sl.map(function(x){return '<option value="'+x.s[0]+'"'+(R.slot===x.s[0]?" selected":"")+'>'+esc(x.s[1])+(g?' · '+x.o.length+' libres sur '+done.length:"")+'</option>';}).join("")+'<option value="autre"'+(custom?" selected":"")+'>Autre date, à saisir</option></select>';
+  if(custom)h+='<input type="text" id="rv_when" style="margin-top:8px" placeholder="Par exemple : samedi 12 et dimanche 13 juin 2027" value="'+esc(R.when)+'">';
+  h+='<label class="flab" for="rv_title">Le nom affiché aux invités</label><input type="text" id="rv_title" placeholder="'+esc(PROPS[R.p].n)+'" value="'+esc(R.title)+'"><p class="hint">Laisse vide pour afficher « '+esc(PROPS[R.p].n)+' ».</p>';
+  h+='<label class="flab" for="rv_mot">Ton mot d\'accompagnement (facultatif)</label><textarea id="rv_mot" placeholder="Quelques mots de toi, affichés sous la destination.">'+esc(R.mot)+'</textarea>';
+  h+='<label class="flab" for="rv_prog">Au programme, une ligne par élément (facultatif)</label><textarea id="rv_prog" placeholder="Une ligne par étape.">'+esc(R.prog)+'</textarea>';
+  h+='<label class="flab" for="rv_prat">Infos pratiques, une ligne par élément (facultatif)</label><textarea id="rv_prat" placeholder="Heure de départ, covoiturage, ce qu\'il faut emporter…">'+esc(R.prat)+'</textarea>';
+  h+='<p class="hint">Le programme et les infos pratiques restent cachés derrière le bouton « Voir le programme », pour ceux qui préfèrent garder la surprise.</p>';
+  h+='<button class="tog" data-act="chefrevprev">'+(chef.revPrev?"Masquer l\'aperçu":"Voir l\'aperçu")+'</button> <button class="tog" data-act="chefrevsave" data-v="'+(cur.on?"1":"0")+'">'+(cur.on?"Mettre à jour la révélation publiée":"Enregistrer le brouillon")+'</button>';
+  if(chef.revPrev)h+='<div class="card rev revprev" style="margin-top:14px">'+revBody({p:R.p,title:R.title,when:R.when,mot:R.mot,prog:R.prog,prat:R.prat},"Prénom",true)+'</div>';
+  h+=(cur.on?'<button class="btn ghost" data-act="chefrevoff">Retirer la révélation</button>':'<button class="btn" data-act="chefrevsave" data-v="1">Publier la révélation</button>')+'</div>';
+  h+='<div class="card"><h2>Prévenir tout le monde</h2><p class="hint">À envoyer une fois la révélation publiée. Tu peux modifier le texte avant de le copier.</p><textarea id="rv_msg" style="min-height:170px">'+esc(chef.revMsg||("Ho ho ho ! Les lutins de la fabrique ont terminé leur travail : notre sortie de 2027 est choisie. Pour la découvrir, retourne sur "+SITE+", touche ton prénom et saisis le code de ta carte. Carte perdue ? Dis-le-moi, je te la renvoie."))+'</textarea><button class="btn" data-act="chefrevmsg" data-v="share">Partager le message</button><button class="btn ghost" data-act="chefrevmsg" data-v="copy">Copier le message</button><p class="hint">Si quelqu\'un a perdu son code, le bouton « Renvoyer sa carte » est dans l\'onglet Synthèse.</p></div>';
+ }
  fin(h);
 }
 
@@ -1285,13 +1357,15 @@ function diag(){
   .then(function(s){clearTimeout(t);$("#dg").textContent="Écriture et lecture OK ("+(s.val()&&s.val().t?"valeur relue":"valeur absente")+").";})
   .catch(function(e){clearTimeout(t);$("#dg").textContent="Écriture refusée : "+(e&&e.code||e);});
 }
+document.addEventListener("input",function(e){var t=e.target;if(t&&t.id&&t.id.indexOf("rv_")===0&&chef.rev)chefRevRead();});
+document.addEventListener("focusout",function(){if(chef.stale)setTimeout(function(){if(chef.stale&&!chefTyping()){chef.stale=0;renderChef();}},80);});
 /* ---------- démarrage ---------- */
 (function(){
  sndIcon();
  var s=$("#snow"),n=window.innerWidth<600?22:40,h="";for(var i=0;i<n;i++){var z=2+Math.random()*5;h+='<i style="left:'+(Math.random()*100)+'%;width:'+z+'px;height:'+z+'px;animation-duration:'+(8+Math.random()*12)+'s;animation-delay:-'+(Math.random()*20)+'s;opacity:'+(.25+Math.random()*.5)+'"></i>';}s.innerHTML=h;
  if(/[?&]diag=1/.test(location.search)){diag();return;}
  if(location.hash==="#chef"){render();return;}
- DB.watch(function(all){ALL=all;var c=$("#count");if(c)c.textContent=countDone()+" sur "+PEOPLE.filter(function(x){return !x.test;}).length+" ont répondu";treeRefresh();});
+ DB.watch(function(all){ALL=all;var rs=JSON.stringify(all[REVK]||null);if(rs!==ui.revSig){var first=ui.revSig===undefined;ui.revSig=rs;if(S)render();else if(!first&&!$("#code"))render();else if(first&&all[REVK]&&all[REVK].on&&!$("#code")&&!ls("lutins_me"))render();}var c=$("#count");if(c)c.textContent=countDone()+" sur "+PEOPLE.filter(function(x){return !x.test;}).length+" ont répondu";treeRefresh();});
  var me=ls("lutins_me");
  if(me&&person(me)){DB.get().then(function(all){ALL=all;start(me,all[me]);}).catch(function(){start(me,null);});}
  else render();
