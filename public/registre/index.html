@@ -219,7 +219,7 @@ body.chef #snd{display:none}
 .cal i{font-style:normal;font-size:11px;font-weight:700;color:var(--mute);text-align:center}
 .cd,.hd{position:relative;aspect-ratio:1;min-height:38px;border-radius:10px;border:2px solid transparent;font-size:15px;font-weight:700;padding:0}
 .cd.o,.lg.o{background:#cdeed8;color:#14532d}.cd.p,.lg.p{background:#fbe39a;color:#6b4a00}.cd.n,.lg.n{background:#efe8da;color:#a8a294}.cd.n{text-decoration:line-through}
-.cd.star,.hd.star{border-color:#c9962f}.cd.star:after,.hd.star:after{content:"★";position:absolute;top:0;right:2px;font-size:9px;color:#b3261e}
+.hd.vac{box-shadow:inset 0 -4px 0 #7a5cc7}.lg.vacl{background:#fff;box-shadow:inset 0 -4px 0 #7a5cc7;color:#4b3a86}.cd.star,.hd.star{border-color:#c9962f}.cd.star:after,.hd.star:after{content:"★";position:absolute;top:0;right:2px;font-size:9px;color:#b3261e}
 .legend{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}.lg{border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}.lg.st{background:#fff;border:2px solid #c9962f;color:#8f1c16;padding:1px 8px}
 .hd{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;font-size:14px}.hd small{font-size:10px;font-weight:600;opacity:.85}
 .h0{background:#f1ece0;color:#a39e92}.h1{background:#dcefe0;color:#2a5a3f}.h2{background:#a9d6b6;color:#14432b}.h3{background:#5fae7f;color:#fff}.h4{background:#17633d;color:#fff}
@@ -250,7 +250,7 @@ var FIREBASE_CONFIG={apiKey:"AIzaSyDKNGLLL3Md--FWrboj2kdb2u51CVoZfLc",authDomain
 var ROOT="rooms/atelier-des-lutins-2027";
 var PEOPLE=[{"id": "marie-jeanne", "n": "Marie-Jeanne", "h": "6410a79de7851bd1b3259ae6b959c04418e7f4611fd3cb7fc12b6ceee237bd56", "g": "f"}, {"id": "jean-philippe", "n": "Jean-Philippe", "h": "6e438e541b5f949ec9dee85433a99b1c291685b85add2307d32797be20a2103d", "g": "m"}, {"id": "agathe", "n": "Agathe", "h": "6406b846f6a7c0385114a05290bb5a16ecc98132ff2a9570bf8030c1d40eb97b", "g": "f"}, {"id": "jonathan", "n": "Jonathan", "h": "cedbae36b8eadd3f001be8eb0514e5ede00c993b584465fa43cbef56d104e4a6", "g": "m"}, {"id": "chantal", "n": "Chantal", "h": "624d1438153f1e39efbb1af87d954b5fe8a07145ca1dae370742e8c07a011c68", "g": "f"}, {"id": "morgane", "n": "Morgane", "h": "1bada48a79b224f58b2b2dcad76d9ca71da3f9ac7a10688f7d74bb2096757c45", "g": "f"}, {"id": "pascaline", "n": "Pascaline", "h": "4a0be50373a24185198377565efe9b3954485ccf7793839e6278df9a553df8e0", "g": "f"}, {"id": "pierre", "n": "Pierre", "h": "d0bd3f2d5afc6d0872fd71bec2ce6335349b6268562f4b4a420963b6721f260e", "g": "m"}, {"id": "test", "n": "Test", "h": "86618a5afd4b3183c814e5a3c6e9b0bd1e57782a2bf3d6784622b5227f287908", "g": "", "test": true}];
 var CHEF_H="22496401a360769d30d8491bb052c1c538bd8672b1b361cb3558808bb30c4ea0";
-var CODES_ENC={"iv": "1aba01c48510730df2eeebdf", "ct": "061a89634671af25cdfe0d3744d1ec61b58a93901924240e8254f4e8ead6bcaf7b05e354f4ce85664f287c6da8a301fc2669a2c5c83cb2428d4aa9a01938a252e2be9acfe490f2a4e60896a7227b134a3dfc3895c6aa30fd70f5e6052b35ff8db2c7f016bec2b93be577955874bd9461c796af4c54ed3aee080a861a7dddaebf71ccef234bebe89e59dbf167323591cd378d33c2cbef9045865de739df8c2a9659a46fa0f6aeaf31f25ff6d7fdf9c88737ab3f8f3063c46c0d40ff91318af06c208a5af5"};
+var CODES_ENC={"iv": "6d34065c8c75fb8a3320d483", "ct": "d8710373b0b5ea82164f11462edd678c29626ece7e43431c2b1ae1015563cb25f978d340a7991b6259366268b9c133f05f840ff0f28934d27f5d3bc78ecbe5ae8c2e3c304ebfd5a615f010e94d4894591337ce4989e680f15544bb78bb75e34f3e740defd44a3a083c8cbf8282dd25f3aa3ff308f94d184c37a6dcbfa88f3f6f904e6d264aed207dc57ecbbb372d219663957e1b18f130ce08db7187509edd6e3c0a11f77a71942caeb4e3cc5c906e3eb8e92f1c7da3c3a073019e7faf4d9a36c1c6c0f5"};
 var SALT="atelier-des-lutins|";
 var DEADLINE=new Date("2026-12-31T23:59:59+01:00").getTime();
 
@@ -383,8 +383,8 @@ var PROPS={
  LY6:{n:"Lyon : Fête des Lumières",nights:1,route:3,day:false,grp:"LYO"},
  VER:{n:"Versailles",nights:1,route:3,day:false},
  ALS:{n:"Alsace",nights:1,route:3,day:false},
- VAU:{n:"Vaux-le-Vicomte aux chandelles",nights:0,route:2.5,day:true},
- CUI:{n:"Cours de cuisine près de Dijon",nights:0,route:1,day:true}
+ VAU:{n:"Vaux-le-Vicomte aux chandelles",nights:0,route:2.5,day:true,dep:14,ret:25.5},
+ CUI:{n:"Cours de cuisine près de Dijon",nights:0,route:1,day:true,dep:9,ret:16}
 };
 var PK=Object.keys(PROPS),LY=["LY1","LY2","LY3","LY4","LY5","LY6"],GRP={LYO:"Week-end à Lyon"};
 var LYB="885 à 1 140 € selon l'activité";
@@ -952,6 +952,9 @@ function scoreOne(a){
  add(["CUI","VAU"].concat(LY),lean("repas"));add(["AST","VER","LY2","LY4","LY6"],lean("foule"));add(["AST","LOI","ALS","VER"],lean("energie"));add(["BAT","CUI","VAU"],-lean("energie"));
  PK.forEach(function(p){var drive=PROPS[p].day?2*PROPS[p].route:PROPS[p].route;if(drive>sl("route")){sc[p]-=3;flags[p].warn.push("route : "+drive+" h le même jour, maximum souhaité "+sl("route")+" h");}});
  Object.keys(GR).forEach(function(id){if(!a.red[id])return;var lab=byId(REDS,id)[1],soft=(a.redlvl||{})[id]==="e";(GR[id].block||[]).forEach(function(p){if(soft){flags[p].warn.push(lab+" (préfère éviter)");sc[p]-=1;}else{flags[p].veto.push(lab);sc[p]-=2;}});(GR[id].warn||[]).forEach(function(p){flags[p].warn.push(lab);});});
+ var hr=function(t){if(!t||t==="Pas de contrainte")return null;if(t==="Midi")return 12;if(t==="Minuit")return 24;var n=parseInt(t,10);return isNaN(n)?null:n;},fh=function(x){var hh=Math.floor(x)%24,mi=Math.round((x-Math.floor(x))*60);return hh+" h"+(mi?" "+mi:"")+(x>=24?" du matin":"");};
+ var eh=hr(a.dispo&&a.dispo.early),lh=hr(a.dispo&&a.dispo.late);if(lh!=null&&lh<=3)lh+=24;
+ PK.forEach(function(p){var P=PROPS[p];if(!P.day)return;if(eh!=null&&P.dep!=null&&P.dep<eh)flags[p].warn.push("départ estimé vers "+fh(P.dep)+", ne peut partir qu'à partir de "+a.dispo.early);if(lh!=null&&P.ret!=null&&P.ret>lh)flags[p].warn.push("retour estimé vers "+fh(P.ret)+", doit être de retour à "+a.dispo.late);});
  Object.keys(GX).forEach(function(id){if(a.deja[id]==="f"){var g=GX[id];exl([g[0]]).forEach(function(p){sc[p]-=g[1];flags[p].warn.push("déjà fait : "+byId(DEJA,id)[1]);});}});
  var n=a.dispo&&a.dispo.nights!==""?+a.dispo.nights:null;
  if(n!=null)PK.forEach(function(p){if(PROPS[p].nights>n)flags[p].block.push("ne peut s'absenter que "+n+" nuit"+(n>1?"s":""));});
@@ -1069,9 +1072,45 @@ function chefExport(mode){
  try{var a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();toast("Fichier téléchargé");}catch(e){toast("Téléchargement impossible, utilise Copier");}
 }
 
+/* ---------- aides à la décision ---------- */
+/* vacances scolaires 2027 des trois zones, d'après le calendrier officiel */
+var VAC=[[1,1,1,3,"A, B, C"],[2,6,2,21,"C"],[2,13,2,28,"A"],[2,20,3,7,"B"],[4,3,4,18,"C"],[4,10,4,25,"A"],[4,17,5,2,"B"],[5,7,5,9,"A, B, C, pont de l'Ascension"],[7,3,9,1,"A, B, C"],[10,23,11,7,"A, B, C"],[12,18,12,31,"A, B, C"]];
+function vacOf(m,d){var x=m*100+d,z=[];VAC.forEach(function(v){if(x>=v[0]*100+v[1]&&x<=v[2]*100+v[3])z.push(v[4]);});return z.join(", ");}
+/* route aller-retour par voiture : distance estimée depuis Chaumont, carburant à 1,90 € le litre pour 6,5 L aux 100 km, péages à 0,10 € par km d'autoroute */
+var ROAD={AST:[290,.85],BAT:[115,.3],LOI:[400,.85],LYO:[300,.9],VER:[290,.85],ALS:[250,.3],VAU:[250,.85],CUI:[100,.8]};
+function roadCost(p){var r=ROAD[PROPS[p].grp||p];return r?Math.round(2*r[0]*(.125+.10*r[1])/5)*5:0;}
+/* marge du hasard : écart entre la 1re et la 2e sortie que produisent n personnes répondant au hasard (80e centile) */
+function chefNoise(n){chef.noise=chef.noise||{};if(chef.noise[n]!=null)return chef.noise[n];if(n<2)return chef.noise[n]=100;
+ var seed=4711+n,rnd=function(){seed=(seed*16807)%2147483647;return seed/2147483647;},pick=function(l){return l[Math.floor(rnd()*l.length)];},mix=function(l){l=l.slice();for(var i=l.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1)),t=l[i];l[i]=l[j];l[j]=t;}return l;},gaps=[],G=240;
+ for(var g=0;g<G;g++){var sum={};PK.forEach(function(p){sum[p]=0;});
+  for(var i=0;i<n;i++){var a={rank:{},duel:{},scene:{},slider:{},red:{},deja:{},dispo:{nights:""}};DUELS.forEach(function(d){a.duel[d[0]]=pick(["A","B","A","B","="]);});RANKS.forEach(function(r){a.rank[r.id]=mix(r.items.map(function(x){return x[0];}));});SCENES.forEach(function(sc){a.scene[sc.id]=pick(sc.o)[0];});SLIDERS.forEach(function(sl){a.slider[sl.id]=Math.round(sl.min+rnd()*(sl.max-sl.min));});var o=scoreOne(a);PK.forEach(function(p){sum[p]+=o[p].pct;});}
+  var u={};PK.forEach(function(p){var k=PROPS[p].grp||p,v=sum[p]/n;if(u[k]==null||v>u[k])u[k]=v;});var vs=Object.keys(u).map(function(k){return u[k];}).sort(function(x,y){return y-x;});gaps.push(vs[0]-vs[1]);}
+ gaps.sort(function(x,y){return x-y;});return chef.noise[n]=Math.max(3,Math.round(gaps[Math.floor(G*.8)]));}
+/* dates de repli : autres dates de 2027 où personne n'est indisponible, hors vacances scolaires */
+var REPLI={AST:["sem3",[4,5,6,9,10]],BAT:["we",[4,5,6,9,10]],LOI:["we",[4,5,6,9,10]],ALS:["we",[4,5,6,9,10]],LY1:["we",[4,5,6,9,10,11]],VER:["we",[5,6,9]],VAU:["we",[5,6,9]],CUI:["we",[9,10,11]]};
+function repli(p,AN,ids,nm){var R=REPLI[p];if(!R||!ids.length)return null;var out=[],taken={},len=R[0]==="we"?2:3;
+ SLOTS.forEach(function(sl){if(sl[4].indexOf(p)>=0)for(var d=sl[5][1];d<=sl[5][2];d++)taken[k2(sl[5][0],d)]=1;});
+ for(var dt=new Date(2027,0,1);dt.getFullYear()===2027;dt.setDate(dt.getDate()+1)){var w=dt.getDay(),m=dt.getMonth()+1,d=dt.getDate();
+  if(R[1].indexOf(m)<0)continue;if(R[0]==="we"?w!==6:(w<1||w>3))continue;
+  var keys=[],ok=true;for(var i=0;i<len;i++){var x=new Date(2027,m-1,d+i),mm=x.getMonth()+1,dd=x.getDate(),k=k2(mm,dd);if(x.getFullYear()!==2027||vacOf(mm,dd)||taken[k]||(R[0]==="sem3"&&HOL[k])){ok=false;break;}keys.push(k);}
+  if(!ok)continue;var q=[],bad=false;ids.forEach(function(id){var st=keys.map(function(kk){return calState(AN[id],kk);});if(st.indexOf("n")>=0)bad=true;else if(st.indexOf("p")>=0)q.push(nm(id));});
+  if(bad)continue;var wk=Math.floor(Math.round((dt-new Date(2027,0,4))/864e5)/7),prev=out[out.length-1];
+  if(R[0]==="sem3"&&prev&&prev.wk===wk){if(q.length<prev.q.length)out[out.length-1]={keys:keys,q:q,wk:wk};continue;}
+  out.push({keys:keys,q:q,wk:wk});}
+ return out.sort(function(a,b){return a.q.length-b.q.length;});}
+/* sauvegarde automatique des réponses dans ce navigateur */
+function chefBackup(){try{if(!ALL||!Object.keys(ALL).length)return;var list=ls("lutins_backups")||[],j=JSON.stringify(ALL),now=Date.now();
+  if(list.length&&(list[0].j===j||now-list[0].t<6e5))return;list.unshift({t:now,j:j});
+  var keep=[],days={};list.forEach(function(b,i){var dk=new Date(b.t).toDateString();if(i<6||!days[dk]){keep.push(b);}days[dk]=1;});ls("lutins_backups",keep.slice(0,16));}catch(e){}}
+function chefRestore(i){var list=ls("lutins_backups")||[],b=list[+i];if(!b)return;var snap;try{snap=JSON.parse(b.j);}catch(e){return;}
+ var todo=Object.keys(snap).filter(function(id){var o=snap[id],c=ALL[id];return person(id)&&o&&(!c||(o.done&&!c.done)||(!c.done&&(o.pos||0)>(c.pos||0)));});
+ if(!todo.length){toast("Rien à restaurer : les réponses actuelles sont au moins aussi complètes");return;}
+ if(!confirm("Restaurer les réponses de "+todo.map(function(id){return person(id).n;}).join(", ")+" à partir de la sauvegarde du "+fmt(b.t)+" ?"))return;
+ Promise.all(todo.map(function(id){return DB.save(id,snap[id]);})).then(function(){toast(todo.length+" réponse(s) restaurée(s)");},function(){toast("Restauration impossible");});}
+
 /* ---------- page du chef ---------- */
 var chef={ok:false,ex:ls("lutins_chef_ex")||{test:true}};
-function chefLogin(){var c=($("#chefcode").value||"").trim();sha(SALT+"chef|"+c).then(function(h){if(h!==CHEF_H){toast("Code incorrect");return;}chef.ok=true;ls("lutins_chef",1);DB.watch(function(all){ALL=all;renderChef();});
+function chefLogin(){var c=($("#chefcode").value||"").trim();sha(SALT+"chef|"+c).then(function(h){if(h!==CHEF_H){toast("Code incorrect");return;}chef.ok=true;ls("lutins_chef",1);DB.watch(function(all){ALL=all;chefBackup();renderChef();});
  var hb=function(x){var a=new Uint8Array(x.length/2);for(var i=0;i<a.length;i++)a[i]=parseInt(x.substr(i*2,2),16);return a;};
  crypto.subtle.digest("SHA-256",new TextEncoder().encode(SALT+"chefkey|"+c)).then(function(k){return crypto.subtle.importKey("raw",k,"AES-GCM",false,["decrypt"]);}).then(function(key){return crypto.subtle.decrypt({name:"AES-GCM",iv:hb(CODES_ENC.iv)},key,hb(CODES_ENC.ct));}).then(function(b){chef.codes=JSON.parse(new TextDecoder().decode(b));chefCards();if(chef.showCodes)renderChef();}).catch(function(){});});}
 function chefAct(a,id,v){
@@ -1081,8 +1120,10 @@ function chefAct(a,id,v){
  else if(a==="chefday"){chef.day=chef.day===id?null:id;renderChef();}
  else if(a==="chefcodes"){chef.showCodes=!chef.showCodes;renderChef();}
  else if(a==="chefsort"){chef.sort=v;renderChef();}
+ else if(a==="chefplans"){chef.allPlans=!chef.allPlans;renderChef();}
  else if(a==="chefcopy")chefCopy();
  else if(a==="chefsend")chefSend(id);
+ else if(a==="chefrestore")chefRestore(id);
  else if(a==="chefexport")chefExport(v);
  else if(a==="chefwipe"){if(confirm("Effacer les réponses du compte Test ?"))DB.remove("test").then(function(){ls("lutins_state_test",null);toast("Compte Test effacé");});}
 }
@@ -1110,7 +1151,7 @@ function renderChef(){
  var best=function(u,key){return u.rows.slice().sort(function(x,y){return y[key]-x[key]||y.mean-x.mean;})[0];};
  var sorted=function(key){return units.slice().sort(function(x,y){var a=best(x,key),b=best(y,key);return b[key]-a[key]||b.mean-a.mean;});};
  var firstOf=function(u){return u.rows.reduce(function(t,r){return t+(first[r.p]||0);},0);};
- var bud=function(p){var b=BUD[p];return b?'Budget pour le groupe : '+esc(b[0])+(b[1]?'<br>'+esc(b[1]):""):"";};
+ var bud=function(p){var b=BUD[p],rc=roadCost(p);return b?'Budget pour le groupe : '+esc(b[0])+(b[1]?'<br>'+esc(b[1]):"")+(rc?'<br>Route aller-retour : environ '+rc+' € par voiture (carburant et péages, estimation)':""):"";};
  var h="",fin=function(body){var op=app.querySelector(".chefpane"),keep=op&&chef._tab===tab?op.scrollTop:0;app.innerHTML=nav+'<div class="chefpane">'+body+'</div>';var np=app.querySelector(".chefpane");if(np)np.scrollTop=keep;chef._tab=tab;};
  /* ----- synthèse ----- */
  if(tab==="syn"){
@@ -1120,7 +1161,13 @@ function renderChef(){
    if(done.length<real.length)h+='<p><span class="pill amber">Provisoire</span> '+done.length+' réponse(s) prise(s) en compte sur '+real.length+'.</p>';
    if(A.p===B.p)h+='<h2 style="margin:6px 0">'+esc(PROPS[A.p].n)+'</h2><p>En tête des deux classements : meilleure moyenne ('+A.mean+' sur 100) et note la plus basse la plus élevée ('+A.min+').</p>';
    else h+='<h2 style="margin:6px 0">'+esc(PROPS[A.p].n)+'</h2><p>Meilleure moyenne du groupe : '+A.mean+' sur 100. Mais <b>'+esc(PROPS[B.p].n)+'</b> est la proposition qui laisse le moins de monde de côté (note la plus basse '+B.min+', contre '+A.min+').</p>';
-   if(second)h+='<p class="hint">Avance sur la suivante, '+esc(PROPS[second.p].n)+' : '+(A.mean-second.mean)+' point(s) de moyenne.</p>';
+   var nz=chefNoise(done.length),pel=bm.map(function(u){return best(u,"mean");}).filter(function(r){return A.mean-r.mean<nz;});
+   if(second){if(pel.length>1)h+='<p><span class="pill amber">Égalité</span> Peloton de tête : '+pel.map(function(r){return '<b>'+esc(PROPS[r.p].n)+'</b> ('+r.mean+')';}).join(", ")+'. Moins de '+nz+' points d\'écart : avec '+done.length+' réponse(s), le hasard seul en produit autant.</p>';
+    else h+='<p><span class="pill green">Avance nette</span> '+(A.mean-second.mean)+' points d\'avance sur '+esc(PROPS[second.p].n)+', au-delà de la marge du hasard ('+nz+' points pour '+done.length+' réponses).</p>';}
+   if(done.length>=3){var flips=[];done.forEach(function(id){var bu=null,bv=-1;units.forEach(function(u){var v=Math.max.apply(null,u.rows.map(function(r){var t=0,c=0;done.forEach(function(j){if(j!==id){t+=g.per[j][r.p].pct;c++;}});return c?t/c:0;}));if(v>bv){bv=v;bu=u;}});if(bu&&bu.k!==bm[0].k)flips.push(esc(nm(id))+' (ce serait '+esc(bu.rows.length>1?GRP[bu.k]:PROPS[bu.rows[0].p].n)+')');});
+    h+='<p><b>Solidité :</b> '+(flips.length?'fragile. La première place change si on retire '+flips.join(" ; ")+'.':'la première place tient quel que soit le répondant qu\'on retire.')+'</p>';}
+   var lows=done.filter(function(id){return g.per[id][A.p].pct<35;});
+   h+='<p><b>Accord :</b> '+(lows.length?'divise le groupe. Nettement en dessous : '+lows.map(function(id){return esc(nm(id))+' ('+g.per[id][A.p].pct+')';}).join(", ")+'.':'personne n\'est nettement en dessous (note la plus basse '+A.min+').')+'</p>';
    if(A.vetoed.length){h+='<p><b>Attention, veto posé par :</b><br>'+whyV(A)+'</p>';var clean=null;bm.some(function(u){var r=best(u,"mean");if(!r.vetoed.length&&!r.blocked.length){clean=r;return true;}return false;});if(clean)h+='<p>Première sortie sans veto ni impossibilité : <b>'+esc(PROPS[clean.p].n)+'</b> (moyenne '+clean.mean+').</p>';}
    if(A.blocked.length)h+='<p><b>Attention, impossible pour :</b><br>'+why(A)+'</p>';
    if(!A.vetoed.length&&!A.blocked.length)h+='<p class="hint">Aucun veto, aucune impossibilité.</p>';
@@ -1128,12 +1175,27 @@ function renderChef(){
    h+='<p><b>Dates où tout le monde est libre :</b> '+(okSlots.length?okSlots.slice(0,3).map(function(x){return esc(x.s[1]);}).join(" ; ")+(okSlots.length>3?" ; et "+(okSlots.length-3)+" autre(s)":""):"aucune pour l\'instant")+'</p>';
    if(bud(A.p))h+='<p class="hint">'+bud(A.p)+'</p>';
    h+='<button class="btn ghost" data-act="cheftab" data-v="rank">Voir tout le classement</button></div>';
+   var plans=g.rows.map(function(r){var inf=slotInfo(r.p);return{r:r,inf:inf,bn:inf.length?inf[0].n.length:99,bq:inf.length?inf[0].q.length:99};}).filter(function(pl){return pl.inf.length;});
+   plans.sort(function(a,b){return a.bn-b.bn||(a.r.vetoed.length+a.r.blocked.length)-(b.r.vetoed.length+b.r.blocked.length)||a.bq-b.bq||b.r.mean-a.r.mean;});
+   h+='<div class="card"><h2>Plans réalisables</h2><p class="hint">Une ligne par sortie, avec ses meilleures dates proposées. En tête : une date sans personne d\'indisponible, pas de veto, puis la meilleure note.</p>';
+   plans.slice(0,chef.allPlans?plans.length:6).forEach(function(pl){var r=pl.r;
+    h+='<div class="cl"><div class="top"><b>'+esc(PROPS[r.p].n)+'</b><span class="sc sm2">'+r.mean+'</span></div><div class="sub">'+pl.inf.slice(0,3).map(function(x){var free=!x.n.length&&!x.q.length;return '<b>'+esc(x.s[1])+'</b> : '+(free?'<span class="pill green">Tout le monde est libre</span>':(x.n.length?'pas libres '+pills(x.n,"red")+' ':"")+(x.q.length?'peut-être '+pills(x.q,"amber"):""));}).join("<br>")+(pl.inf.length>3?'<br><span class="hint">et '+(pl.inf.length-3)+' autre(s) date(s) dans l\'onglet Dates</span>':"")+(r.vetoed.length?'<br>Veto : '+whyV(r):"")+(r.blocked.length?'<br>Impossible pour : '+why(r):"")+(A.mean-r.mean<nz?'<br><span class="pill amber">Dans le peloton de tête</span>':"")+'<br>Budget : '+esc(BUD[r.p]?BUD[r.p][0]:"")+' · route environ '+roadCost(r.p)+' € par voiture</div></div>';});
+   if(plans.length>6)h+='<button class="tog" data-act="chefplans">'+(chef.allPlans?"Réduire":"Voir les "+plans.length+" sorties")+'</button>';
+   h+='<h3 class="ph">Dates de repli</h3><p class="hint">D\'autres dates de 2027 où personne n\'est indisponible, hors vacances scolaires et hors dates déjà proposées. À confirmer : ouverture, logements, calendrier des spectacles.</p>';
+   g.rows.slice().sort(function(x,y){return y.mean-x.mean;}).forEach(function(r){var rp=repli(r.p,AN,done,nm);if(!rp)return;
+    h+='<p><b>'+esc(PROPS[r.p].n)+' :</b> '+(rp.length?rp.slice(0,3).map(function(w){return esc(dayName(w.keys[0])+" au "+dayName(w.keys[w.keys.length-1]))+(w.q.length?' (peut-être : '+esc(w.q.join(", "))+')':' (tous libres)');}).join(" ; ")+(rp.length>3?" ; et "+(rp.length-3)+" autre(s)":""):"aucune date sans indisponibilité")+'</p>';});
+   h+='<p class="hint">Pas de repli pour les sorties liées à un spectacle à date fixe.</p></div>';
+   h+='<div class="card"><h2>Pour la révélation</h2><p class="hint">D\'après le curseur « Les surprises » : ce que chacun veut savoir à l\'avance.</p>';
+   done.forEach(function(id){var v=AN[id].slider.surprise;v=v==null?5:+v;h+='<div class="cl"><div class="top"><b>'+esc(nm(id))+'</b><span class="pill '+(v<=3?"amber":v>=7?"green":"grey")+'">'+(v<=3?"Veut tout savoir avant":v>=7?"Ne veut rien savoir":"Entre les deux")+'</span></div></div>';});
+   h+='</div>';
   }else h+='<div class="card"><p>Le verdict apparaîtra dès qu\'une réponse complète sera prise en compte.</p></div>';
   h+='<div class="card"><h2>Qui a répondu</h2><p class="hint">Touche « Compté » pour écarter les réponses de quelqu\'un des classements, sans les effacer. Touche « Écarté » pour les reprendre. « Renvoyer sa carte » ouvre le partage du téléphone avec la carte de la personne : choisis Messages, puis le destinataire.</p>';
   PEOPLE.forEach(function(p){var r=ALL[p.id];var st=!r?'<span class="pill grey">Pas commencé</span>':r.done?'<span class="pill green">Terminé</span>':'<span class="pill amber">En cours</span>',sub=[];
    if(chef.showCodes)sub.push("Code : "+((chef.codes||{})[p.id]||"indisponible"));if(r&&r.doneAt)sub.push("Envoyé le "+fmt(r.doneAt));if(r&&r.dur)sub.push("durée "+Math.max(1,Math.round(r.dur/60000))+" min");if(r&&r.datesAt)sub.push("dates modifiées le "+fmt(r.datesAt));if(r&&r.done)sub.push(PROFILES[profile(norm(Object.assign({id:p.id},r)).a)][0]);
    h+='<div class="cl who'+(ex[p.id]&&isDone(p)?" off":"")+'"><div class="top"><b>'+esc(p.n)+(p.test?' <span class="hint">(compte d\'essai)</span>':"")+'</b>'+st+(isDone(p)?'<button class="tog'+(ex[p.id]?"":" on")+'" data-act="chefex" data-id="'+p.id+'">'+(ex[p.id]?"Écarté":"Compté")+'</button>':"")+'</div>'+(sub.length?'<div class="sub">'+esc(sub.join(" · "))+'</div>':"")+(p.test?"":'<div class="sub"><button class="tog" data-act="chefsend" data-id="'+p.id+'">Renvoyer sa carte</button></div>')+'</div>';});
   h+='<p class="hint" style="margin-top:10px">'+real.filter(isDone).length+' réponse(s) complète(s) sur '+real.length+', '+done.length+' prise(s) en compte.</p><p><button class="tog" data-act="chefcodes">'+(chef.showCodes?"Masquer les codes":"Afficher les codes secrets")+'</button> <button class="tog" data-act="chefwipe">Effacer le compte Test</button></p></div>';
+  var bks=ls("lutins_backups")||[];
+  h+='<div class="card"><h2>Sauvegardes</h2><p class="hint">Chaque fois que tu ouvres cette page, une copie des réponses est gardée dans ce navigateur. « Restaurer » ne remet que les réponses absentes ou moins avancées aujourd\'hui.</p>'+(bks.length?bks.slice(0,6).map(function(b,i){var n=0,dn=0;try{var o=JSON.parse(b.j);Object.keys(o).forEach(function(k){if(person(k)&&!person(k).test){n++;if(o[k].done)dn++;}});}catch(e){}return '<div class="cl"><div class="top"><b>'+esc(fmt(b.t))+'</b><span class="hint">'+dn+' terminée(s), '+n+' commencée(s)</span><button class="tog" data-act="chefrestore" data-id="'+i+'">Restaurer</button></div></div>';}).join(""):'<p>Aucune sauvegarde pour l\'instant.</p>')+'</div>';
   h+='<div class="card"><h2>Exporter les réponses</h2><p class="hint">Toutes les réponses de chacun, les classements et les dates, dans un seul texte à donner à Claude pour t\'aider à choisir. Les codes secrets n\'y figurent pas.</p><p><button class="tog" data-act="chefexport" data-v="file">Exporter en fichier</button> <button class="tog" data-act="chefexport" data-v="copy">Copier le texte</button></p></div>';
   var late=real.filter(function(p){return !isDone(p);});
   if(late.length){h+='<div class="card"><h2>Relance</h2><p>Pas encore terminé : <b>'+late.map(function(p){return esc(p.n);}).join(", ")+'</b></p><textarea id="relance" readonly style="min-height:150px">Coucou ! Les lutins de la fabrique attendent encore tes réponses pour le cadeau de Noël. Scanne ta carte ou ouvre https://la-fabrique-des-lutins.vercel.app, ton code secret est sur ta carte. Compte moins de 10 minutes, et c\'est ouvert jusqu\'au 31 décembre.</textarea><button class="btn" data-act="chefcopy">Copier le message</button></div>';}
@@ -1153,10 +1215,10 @@ function renderChef(){
  /* ----- dates par proposition ----- */
  if(tab==="dates"){
   var NN=done.length,heat=function(k){var o=[],q=[],n=[];done.forEach(function(id){var st=calState(AN[id],k);(st==="o"?o:st==="p"?q:n).push(nm(id));});var r=(o.length+q.length*.5)/NN;return{o:o,q:q,n:n,l:r>=1?4:r>=.75?3:r>=.5?2:r>=.25?1:0};};
-  h+='<div class="card"><h2>Calendrier du groupe</h2><p class="hint">Plus la case est foncée, plus il y a de monde libre. Le petit chiffre donne le nombre de personnes libres sur '+NN+'. Touche un jour pour voir qui est libre. Les jours encadrés d\'une étoile sont ceux des propositions.</p><div class="legend"><span class="lg h0">Personne</span><span class="lg h2">La moitié</span><span class="lg h3">Presque tous</span><span class="lg h4">Tout le monde</span></div>';
-  CALM.forEach(function(m){h+=monthGrid(m,function(k,d){var x=heat(k);return '<button class="hd h'+x.l+(STAR[k]?" star":"")+(chef.day===k?" sel":"")+'" data-act="chefday" data-id="'+k+'">'+d+'<small>'+x.o.length+'</small></button>';},function(mm){
+  h+='<div class="card"><h2>Calendrier du groupe</h2><p class="hint">Plus la case est foncée, plus il y a de monde libre. Le petit chiffre donne le nombre de personnes libres sur '+NN+'. Touche un jour pour voir qui est libre. Les jours encadrés d\'une étoile sont ceux des propositions. Un trait violet marque les vacances scolaires d\'au moins une zone.</p><div class="legend"><span class="lg h0">Personne</span><span class="lg h2">La moitié</span><span class="lg h3">Presque tous</span><span class="lg h4">Tout le monde</span><span class="lg vacl">Vacances scolaires</span></div>';
+  CALM.forEach(function(m){h+=monthGrid(m,function(k,d){var x=heat(k);return '<button class="hd h'+x.l+(STAR[k]?" star":"")+(vacOf(+k.slice(1,3),+k.slice(3))?" vac":"")+(chef.day===k?" sel":"")+'" data-act="chefday" data-id="'+k+'">'+d+'<small>'+x.o.length+'</small></button>';},function(mm){
     if(!chef.day||+chef.day.slice(1,3)!==mm)return "";var x=heat(chef.day),pr=SLOTS.filter(function(s){var dd=+chef.day.slice(3);return s[5][0]===mm&&dd>=s[5][1]&&dd<=s[5][2];});
-    return '<div class="dayd"><b>'+esc(dayName(chef.day))+'</b>'+(pr.length?'<br><span class="hint">Jour de : '+pr.map(function(s){return s[4].map(function(p){return esc(PROPS[p].n);}).join(", ");}).join(", ")+'</span>':"")+'<br>Libres : '+(pills(x.o,"green")||"personne")+(x.q.length?'<br>Peut-être : '+pills(x.q,"amber"):"")+(x.n.length?'<br>Pas libres : '+pills(x.n,"red"):"")+'</div>';});});
+    var vz=vacOf(+chef.day.slice(1,3),+chef.day.slice(3));return '<div class="dayd"><b>'+esc(dayName(chef.day))+'</b>'+(vz?'<br><span class="hint">Vacances scolaires, zones '+esc(vz)+'</span>':"")+(pr.length?'<br><span class="hint">Jour de : '+pr.map(function(s){return s[4].map(function(p){return esc(PROPS[p].n);}).join(", ");}).join(", ")+'</span>':"")+'<br>Libres : '+(pills(x.o,"green")||"personne")+(x.q.length?'<br>Peut-être : '+pills(x.q,"amber"):"")+(x.n.length?'<br>Pas libres : '+pills(x.n,"red"):"")+'</div>';});});
   h+='</div><div class="card"><h2>Dates par proposition</h2><p class="hint">Dans l\'ordre du classement. Pour chaque proposition, les créneaux les plus favorables d\'abord.</p>';
   g.rows.slice().sort(function(x,y){return y.mean-x.mean;}).forEach(function(r){var inf=slotInfo(r.p),shown=inf.filter(function(x){return x.o.length+x.q.length>0;}),hid=inf.length-shown.length;
    h+='<h3 class="ph">'+esc(PROPS[r.p].n)+' <span class="hint">moyenne '+r.mean+'</span></h3>';
