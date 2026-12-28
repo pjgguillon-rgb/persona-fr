@@ -111,6 +111,18 @@ h1{font-size:32px}h2{font-size:27px}.brand b{font-size:28px}
 .diploma .to{font-size:36px;color:var(--pine);line-height:1.1}
 .diploma .big{font-size:30px;color:var(--red);margin:4px 0 6px;line-height:1.1}
 .diploma .stamp{font-size:40px;margin-top:4px}
+.eg{text-align:left;margin-bottom:20px}
+.egq{background:#fff;border:2px solid var(--soft);border-radius:16px;padding:14px;margin-top:12px}
+.egq>b{display:block;font-size:17px}
+.egq.lock{opacity:.8;display:flex;justify-content:space-between;gap:6px 10px;align-items:center;flex-wrap:wrap}.egq.lock>b{font-size:15px}.egq.lock span{font-size:14px;color:var(--mute)}
+.egq.ok{border-color:var(--pine)}
+.egclue{font-family:"Mountains of Christmas",Georgia,serif;font-size:25px;color:var(--red);margin:8px 0 2px;line-height:1.2}
+.egfrag{background:linear-gradient(#fffdf6,#fbf1da);border:2px dashed var(--gold);border-radius:14px;padding:12px;margin:10px 0}
+.egt{font-size:19px;font-weight:700;margin:6px 0 0;overflow-wrap:anywhere}
+.egpub{font-style:italic}
+.eggrid{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:8px}.eggrid .w{display:flex;gap:3px}
+.eggrid i{font-style:normal;width:21px;height:30px;border-bottom:3px solid var(--soft);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}.eggrid i.on{border-color:var(--red);color:var(--red)}
+.egq input{margin-top:10px}
 .month{font-family:Georgia,serif;font-weight:700;margin:18px 0 0;color:var(--red);font-size:18px}
 .row.slot{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:9px 0}
 .row.slot b{font-size:15px;flex:1}.row.slot .seg{margin:0;flex:none}.row.slot .seg button{flex:none;min-height:40px;padding:4px 9px;font-size:13px}
@@ -255,8 +267,9 @@ var FIREBASE_CONFIG={apiKey:"AIzaSyDKNGLLL3Md--FWrboj2kdb2u51CVoZfLc",authDomain
 var ROOT="rooms/atelier-des-lutins-2027";
 var PEOPLE=[{"id": "marie-jeanne", "n": "Marie-Jeanne", "h": "6410a79de7851bd1b3259ae6b959c04418e7f4611fd3cb7fc12b6ceee237bd56", "g": "f"}, {"id": "jean-philippe", "n": "Jean-Philippe", "h": "6e438e541b5f949ec9dee85433a99b1c291685b85add2307d32797be20a2103d", "g": "m"}, {"id": "agathe", "n": "Agathe", "h": "6406b846f6a7c0385114a05290bb5a16ecc98132ff2a9570bf8030c1d40eb97b", "g": "f"}, {"id": "jonathan", "n": "Jonathan", "h": "cedbae36b8eadd3f001be8eb0514e5ede00c993b584465fa43cbef56d104e4a6", "g": "m"}, {"id": "chantal", "n": "Chantal", "h": "624d1438153f1e39efbb1af87d954b5fe8a07145ca1dae370742e8c07a011c68", "g": "f"}, {"id": "morgane", "n": "Morgane", "h": "1bada48a79b224f58b2b2dcad76d9ca71da3f9ac7a10688f7d74bb2096757c45", "g": "f"}, {"id": "pascaline", "n": "Pascaline", "h": "4a0be50373a24185198377565efe9b3954485ccf7793839e6278df9a553df8e0", "g": "f"}, {"id": "pierre", "n": "Pierre", "h": "d0bd3f2d5afc6d0872fd71bec2ce6335349b6268562f4b4a420963b6721f260e", "g": "m"}, {"id": "test", "n": "Test", "h": "86618a5afd4b3183c814e5a3c6e9b0bd1e57782a2bf3d6784622b5227f287908", "g": "", "test": true}];
 var CHEF_H="22496401a360769d30d8491bb052c1c538bd8672b1b361cb3558808bb30c4ea0";
-var CODES_ENC={"iv": "78716c10e9884c7a2ba4ae40", "ct": "74acdf69b53203d13fe5ccb1a5b88beee29415ffe6bc968247a682226ff211eb53d61ed95c2abb546ed109f4296d8e80bd6acf9841ac05d00bf0ca2fd07db7cfb6513aec82957aa7c5d6b69a443a376a0a46fdd1612296f874e628502a21e690fe3a7f0005e4b446dead610cd31b70d404a1e0af789f50c2cc42925a76882596e6ecffc86c2196f46e331a965f80cfb227353fdab3a48c826ce6c7bc15403c7fad0cb3ebeb78e98b81fc6e8796eeb53ca077ba2f3d0d8661bc3bef07ad3e9e6bef7a4b6a"};
+var CODES_ENC={"iv": "f044bbe5b5ed846f417302af", "ct": "58768ca995a487c402e72bb195f8e3bb405bf4ae136d3085387486c485a6c576575224ac309cbbf573c9140d117511631d14d0c6d7098653e2eee2b84e0961a13d92cc5960af949113cb5f0b3c93432f9453ee3e28daae9856793fd3e0505283bd71507389b3cc229614cd25414bfe4e0af02150cc9f3a4448ca4a7e6fddccc0563304b7bf12aba81028ba2fd4229874ae305df32791b9e2fbd249963d5f96e3cc9682f0a3bc21f84bb44442ce99f26aeefb2f65e5c01567a470b804aae305cc0960b706"};
 var SALT="atelier-des-lutins|";
+var EGS=[{"id": "e1", "n": 1, "open": 1800810000000, "title": "Les sept mots", "how": "Sept mots pour sept invités. Chacun a reçu un mot, mais les lutins en ont mélangé les lettres. Remettez chaque mot d'aplomb, puis rangez les sept mots pour former une phrase.", "pub": "", "fr": {"pascaline": {"iv": "5ca61cd25c977dd352bc6443", "ct": "151be7a15fdb0378d2af63461ae000480340bfecac6b85ec77d91ff18b"}, "jonathan": {"iv": "d0b691f23880415483d32c5c", "ct": "1f63934e363daa25bf27a87ba9314289a3d278da70aabb5862bcd6"}, "marie-jeanne": {"iv": "82ec04caa5aa6ec3840e2b21", "ct": "016f83bc732b69865a7de5f816ee0393b9617c7791ee078c0ee303cf8cafd2"}, "chantal": {"iv": "e93be1c9e89a6e0dbb11a2f0", "ct": "95f35a0a6d9c3923907385c9beab5264f994c70abc450155cc08b35b"}, "morgane": {"iv": "c0abbd0e45cfce8a2529c8c1", "ct": "a671f7726fa7402f4b2968ff4601116857c684a1636dd0487f5aab"}, "jean-philippe": {"iv": "d66b9aa0915ba6a9be57816f", "ct": "15121aec3b85beb5aeb2bf7858257f0b8ee5ac9abc5de4d9d6b8ef9d4369"}, "agathe": {"iv": "c6e587b41e6fa9e0215244f4", "ct": "333b9f29e878d2901c5e58ed830fe69a33c34a334f4ca4cfd67743032d009b"}, "test": {"iv": "a86e9710ba6735c2bf5cdd21", "ct": "24a91a26189bf16e33fbb4c6f68613de2dfb9097e7613ff6227329d550d38547998367e36870815255c75bd2604b3cd5f517e0dba1ebe03fa5c034b6ec389eaad040cc7e75123029f5f60f07235b1acb956da9ff941353aeea6c3961ee2fce8cc1913d7fc0"}}, "sol": [{"iv": "fc09e284314df4dc237c7e21", "ct": "6ea9676c050270d5ee4570d45c7666015f81dc2894734a9573a4ddc76a1f4ea2851620333f00abcfb9f3429a80e0d20ede227e0dd3c67d32a34137d37d85f6ecec8ed424559f4fc23eec7cca8a1aae556cf1af231f96810ee206f1fa935503c5c8d88b3689f629001398dfec", "h": "32e644f60d7cc6e47248233c27ef34aaa247a1ef5c3330c9093c79bc53d9809e"}, {"iv": "df25a6666535c4318e961d08", "ct": "bbfbb22c25e7ca6ca12434d3efbfd4f07c0eaa4eb6575ba9ef6cf5f8b4d7edcde4c09c2c5e0989caf267b711640d87af0a68bc9d93ba417de112285ec3102037f951168aa09650b335e6035efab67fbe2aedaec466265f02b847fe06c51ee75cfebd408d8f186550bdd1f323", "h": "c226bfb013ec260f1c5805d2af53587fca04763a743f5625a32bd5f4aee06a9f"}]}, {"id": "e2", "n": 2, "open": 1803229200000, "title": "Le message en miettes", "how": "Les lutins ont fait tomber leur message : les lettres se sont éparpillées chez vous sept. Chacun a quelques lettres, déjà posées à la bonne place. Recollez la phrase entière.", "pub": "", "fr": {"pascaline": {"iv": "74151c4b0d4152b2a9f68397", "ct": "84e3f7cbf37c9c8fdbcbb5388d5d752a530b31fe0ab0b48e3630662318872b7c6af7342e96c3ba70ce3c86a37d158c35d7a6540447a5"}, "chantal": {"iv": "8f9523104501fafe75aaa40b", "ct": "8b56f2566982fd97e84b7b25fe9dc055a2993e4e80a322313f29d2e8b878cb79b178aef29f3a6dc1d59c786c9848e16e21a06b4f17ba"}, "jonathan": {"iv": "2c495ffe9606eafe0c1935a5", "ct": "730afc91cd6092b48c7738e0ad14d4a02d0a492db04178695e1e1cade6c15fe03751ac9ca23f64e807e92822815167bd17c7b28372ed"}, "marie-jeanne": {"iv": "7935f916f0bea8f3a58f9e57", "ct": "f4b23cbc7ff631f86034afc222fac7d895d1d3de0466cd090468550821f4b42105a48c29e738c0208accf6bf7f383b1ea64606418e8f"}, "morgane": {"iv": "6eb01d3d158658461d900516", "ct": "d2b73e863ff1dc52a1d6c7d7f73625150f28ada53fe1f84a52cac58a36895e67f96746a9b0389611e5b61a6e834b1c918cc65590dccc"}, "jean-philippe": {"iv": "4d7cf1680e27e307ebdf00c5", "ct": "e33333b124d2d3ff4ca668a949cfca913635021985c04dcbf628983659ea3027550815b63011f823e854828c76f37ea3146a6c6bc421"}, "agathe": {"iv": "9a83319218dde79246ef2f9f", "ct": "eb3b51049ba9a9278dd36fff3aa37e53710edf11568a3aa8eecfd0231227f65af06bae75b229e02c2bd3740df45cf4ec5adbabe1fe62"}, "test": {"iv": "5eaa490472b1bac453de2a51", "ct": "97524f1237885460254311b07c75e4961cba1b3ab317dec670d94373e28282503732ce16ba6ad6c5a6313721b0ed493375741d01f83942e5be355a9e83cd113d6f4c4708013e299834a6576353e966facd3364909b5fabd2fbcf8ae46dd4f733ae07a5e16f"}}, "sol": [{"iv": "dd866b50126e55220c054e17", "ct": "296cdce721265f9d653719b7fd53e248d0f5f8caf8d1db98c97114d407a3117f2831ccd97560c3c981bbbf79f9efeceb6dc964d0e6623abb6a8b8e9fc70b2bb5ca156650745e2a26752d0c4a67af3f31b121603611087d50f4fcf545e4852e6a4d3e4912", "h": "d290480e2561971de4f5b01c5b66450922e4f069a58f971cec0877c2f9a84771"}]}, {"id": "e3", "n": 3, "open": 1805648400000, "title": "Le code des lutins", "how": "Le mot secret est écrit en nombres. Six d'entre vous ont reçu un nombre, et une seule personne sait comment les lire.", "pub": "Le mot secret a six lettres.", "fr": {"agathe": {"iv": "9d4edfc0171713a2197ce742", "ct": "199d112d1a4377431626bd22476e8ef994e5ba0193b5a9d879537be9b92946aecc2fda39476a38df"}, "morgane": {"iv": "ec9bbac7146d8ff8a8254afc", "ct": "dc70f5a2c3c187f29e6d7cc39f5bed44050fd46a52bc8d531c2bb15e80ee5577bcfef0131d2b1e"}, "chantal": {"iv": "d43adf88fc0eade45fdcbe1e", "ct": "9234bcab5160b554bc5ef1df3452a4d2a9f8385777a3b4d46d996a56d2be5180d8cc0de3af8020"}, "pascaline": {"iv": "508a541ae9231d48b44c0ee3", "ct": "2456bd012aa97e825f5facd1735cf7afc641479b78092313b1c03f5c27f7612d4c1d7e8e5b2c"}, "marie-jeanne": {"iv": "a73af59930aa673764f5a34d", "ct": "583d0d3b5aa9742636c398832860817f90759d239375229bac39d1360e20ca3aec6491197b556b"}, "jonathan": {"iv": "335a46356080f1dac3681023", "ct": "fb40f22756ce44ce3786c7719d4b2393f3a4d54e8ca0910590ffb0fb845f10c5c2424fd132220f"}, "jean-philippe": {"iv": "575a76b839ee6c9d4b0cc930", "ct": "96504e9b66cc9dadf01c0ee8be490fde756fc5bb32e06ea5743e6a0ded1e683f79dedbd474e3b988984ba2dc712379ee3b4b768209031903572072e42c6a1681bef32f59523e8a94d4edd9704224c3b83c12e83de1ae460c11b0a4728956789a2c86254ec60916e80e5a8f6634637594e1e23ecafaa210"}, "test": {"iv": "df2c8f0b8b57004e83fefbd8", "ct": "dd5090c46545f4422a90b8de45fce1b2c3e703ffc36a1fec5e94772bea3388ee08d73d69dc0d5d9692aa7a3adff9c707935d07e1203b192e0f7f156f65fe2ab3108dc56e50cef4ca7a184ead32969761c0585f915df7e76743ce5968e02c49b4fb35534e58"}}, "sol": [{"iv": "9cad911c4cb1728fb3564012", "ct": "f6d695e6aa3f837e1d3de2362ec6cd0d2d4ddedafb7f93642944cf8dc7c503cfd276ff3baa211090c8df67624bc18166aa699746fd0144c6f0431d915328a9f63b13ea235d387d051bcbd7e291dbb1a469ac9f6a", "h": "2e94ca9a5506f4a8fc35a7c73c81d51f042e7b77535c2edbd254d5b43692bebb"}, {"iv": "6b3d9067ef8dc131a891b0d8", "ct": "0507742ec670ac0a879d2c1124f3115a15b01cb60c3ec0c3feb79e4777e45480b2ad235ab7f2e57f9019de4b8ac0e2faee9427539a3437b1163432bbc64a32e9ba735439a4f26a503db8d55d11ddac9f221a02e2", "h": "3fd8c8c3f4d2d46300efe87ea50fa11c2f1317f8117bdf94268b1847a47c8d0c"}]}, {"id": "e4", "n": 4, "open": 1808064000000, "title": "Le poème décousu", "how": "Les lutins ont écrit un poème de huit vers, puis l'ont découpé. Chacun de vous en garde un, avec son numéro. Remettez-les dans l'ordre et trouvez le mot caché.", "pub": "Vers n° 8, offert par les lutins : « Et le mot se cache au début de chaque vers. »", "fr": {"jonathan": {"iv": "69fde647211ae4861fa5bfc8", "ct": "348da582cdda2a4806f66ec08d22bb886bc331e7cb742451842ff7cac8db760f3e865ac038e0bd01c6c3bb36416cad8e46655a4c184cd508cc81079ba6c8698a43c58588ed4bf1a04cce233d43b0"}, "pascaline": {"iv": "142207878aa642e7b2fc9b2c", "ct": "e220954581ff00b59832d080cab16a76d1ac8eaf92b2929e908065c77e981244c7fda8db6039450893044f884a632c13594957305f4d4203c4c7974b6d8fcf06c75408483a6846"}, "marie-jeanne": {"iv": "8cf4c3e3e089d0d4df44605b", "ct": "315580caba30a9b3afd321d68d309b364881e885e564d31073ac11b5d6febf0d88d01d2eb1e91e7a4ce73c156925175f16fc8a8bf961cf1241db3042b1f72bb7643f49077b412c57d41be38b0710d4b6b9a618"}, "jean-philippe": {"iv": "7b5bd148a350f4e2e9317afe", "ct": "a1c10962e9f1d2a72aefacfe5a9c329923ab38e0e34ee591cd300eced2aab7461144781eba43fc01d7f307cf1a89ef79f600f8060692b6bf39fc59cf8c083636a3274ca3c5ddd5bddb"}, "morgane": {"iv": "734d4ea16a8fca2984458a09", "ct": "bf6f849ec9ec1e5e93adca113591d42fa262bdc0c074fa5a49ec487fcf082ae6196438a51cd71ad3ab437156282485507ab3d3be8d5e3621d352243497a8d005cc90d5c2afaa7701"}, "agathe": {"iv": "0088fbb82fa679574ed67b5a", "ct": "c2fe667865d835dd7195933f3e6ec307631d6c34ca83687c279a28c6a8d038a57590a27b91475de60ac88b6b81488865872339fc5456ff8ebac0fa773f6a06afdda2a7c9"}, "chantal": {"iv": "a80e2ffdf461b267e304bede", "ct": "3037a0b9a55e6ab4767ac0dcc983037cb74fa76d2451a2ad539d7841bf5c3ac94800d2686897436d7cfea48e54737019f05be037a806313f94688e9c460b7da1f83b2e30bde196"}, "test": {"iv": "eccd441b789e55eab1f060ad", "ct": "c94be67403056c08a6162f77135561da12061d2096c997c22622d98f927ed807162fd5285bd9aaa22e6a8412c5cbbcd6aa9d679c6bc7d921c44c353286e6d5e0ea5ad4d4571e6e3677f92e3e35a9bec473731e43487abe4358f47be34716c54b45613ce36e"}}, "sol": [{"iv": "41b7973b47634ae2cde7c9be", "ct": "6ef2c93c51a6632ca2f79f5a41f3bf9a50182a4dcf0155985adf0fd9beabb4a4c3f0a85d03ba1d059253e77e38e537f1fab975e63117f8fae9b0cd420a6ecca2dba8c302f034690bc98d4a6f1aa514fc94eb72e4d9f50ae76b92cc", "h": "e13e6c5172d3ec7cf26f4d9f4fcd50be3447992a7b3e0e17c872f4d2382cae8a"}]}],EG_CHEF={"iv": "f27fe0c00bc89b94bf95a85e", "ct": "470d5f77e137facc223aeddf7c8b72751a7e640197de5e59e40e45da9e798f1fe293ec66704bd003289128dbe88e55d3829fd359411d448356e2f0d17d730b244fbc72a11e0b965cf246771aa79edd5ec9b154a792ca0530b9cb77eaa3ce6d9ba920e4eb760320962a1edfe99a0f9a642aacb61c26ad22ed5bfc4b5f641c330ebd51816f721ec85a9267d16acb93aa9d7cb1e3acbd07becd3ff68d0f63ff1acd019a341331c1b4e538eb948bc1a9571f50a4e7ae24cab5e951699840d0d54e405e44649d8829e690326de2a10f57e212527ba006a2c01f018c2ed8bfa3d800cbabc775bbdd76524b33a3960092469ac6561bf98188645949878ade2213c4ba58d8e97c4bca6134871223519f1c46532023ddae455569619c351cb89c5597aef3071c9cce32c488680b9368cda31c29d171d95834a12043e5255066375547a64aedce99504b6d796b53acd8400af2f1639d96a19d0805431a83c12f380abf3107d79e1d5df4867a3ecc5bf593183c025730dec68f6406348e67e5bfde64a9c1af156a3a6477c00bdb138e694795a5d47211c05d69ba8909ed36643046048fe725fb52836ac26b11fab57297b735b7df52fa43e0a4bcf28123ca19e17a370cc3a5ee9d338822e4eb024d1efacd5a7b93138c2713c9d39183eb296b1d59ed1fb5d787d3e4d869b00cf25b08689ac639b1a9698adb135f77b3d2fad515aa4ef69e5bc034f583c8d25e652b08e2fc6df20743d3e133dbc4cfc27f093f336bfc27d5e25f23b3a4091f4cc8e5d8cf68dab4ab3867874873f184175c56149ee812e549fb51838a9a92b6f7e8d95108ea2807d3b45ec063dfa33063e870fee44a1eedbf4093305bc4df0032e5b124cb92d52b44140a1e4e847a3be43d1caa5b8a448dfae023601ee01a9ac455ef3a5e3f509bd773096c4f743c848ba97c696d783fb422d8722d5911043d01e1a3e964be25534f53cd0132040d5952e4e68527469508e8a35e7689059a03a452eb0f2c873fbe860b8fe2fd514dbf8d8df2b8df646684427e3f481b61ed89ca396d3a65ec237175ac8751b200b32a5dcdf890a3b2d0031bbcdbcc3e740b1024c5c01ca225f06e5ad47d43033d0a8f335d45ec2b9f020804ff1898ed130faf281f649592a7b004e2fa0a76b9bbf2893de559bafe3f678d19d88e9fdcc2fa3e8a825f95ece67abea401c7e3d91e818e11f0b1acae15dae5ed0a73de8608fa4d2de30c1b550ce5da267e0c632b25134ede1120871d6655bb1fa79b6e248d385e57a765d06ac1daabeeec0a9b9726ac68b306b4313a6142bcf2e65c2c297dee9eb0bf0ae825f378bfbf6784eb7bf1281ccbf639dfc3266162c4b3ef045180cf99446be574b44fa93c1c79a39c6f716f0080cda7d4fe077fbf493edbb363f51379ff8101578e15dd310c3de133365780e9ba16035f064c4213dc7ca6e99273adc47de1ca8bb316b099b731eeaf980f59d24092aef907c58e13b6c87947bf4bb7835887ca28f9ad46f7078b11a9e13c3ca5252b89fb491d094352c9b6a6ec5b2c2fd2eedf170f8121bd7fbc3f90341f3fdcd4d05981c5701bde4455ca40fae8f4ea32e63148de674c12679d7c355bba64c73c61c46a16aa9a6ec5d15e6b4bb85b3c9377031ad25bf9329986941d1f88a35101cb3de2d1bbb70cd24da0546b784dc8158e8c7e08b75e12d4b1ff1c6ff777b05670ea02deea65ff277178cd0d84c22c745ec1f6d86619eee18337adbf690e60da432ff6b1b2e28f5608f063ca1bfaf8be212fb5388da314597402165f017fdb59e610d418018cc59d52ca23703fb45638e9601eafca8a3f611dc6c9a58b904e2815d87ae776a26fb1f40099e20aebd82745845b6244b262e4f2d703738a8c4b3a52781e20ae4ad1119e2479bde1f3284ad663f56712427d85ca99fb27a43527f068bcf2f080850086a4222963adfa2613e49f8d7878fa714ac2e8cbc699ba8b53a63c3456a960e1e935a4982f041ca9d37701fe73b4ac3b2dafe303071f8d4a23ec10b049df37255c47306b1d8eead83e01096794b8cff089eac1a79b1fe81b82b37625afb743c4df1677c007f6d5b101ac7f1c073cafbf4d0e336b8282a53110ddbf10bf882801b5a02605c8f58a63947ad0e41f6760862ab9b07f8e7a0ffdc2518c831789b44ca1169ce0ac018f1e228f6b4dd974b26a9018c4411d88f400cfae3b54dd960cd922f17200a13fcbf93e8cb0555602c7022f116c9dcbdb4d7298ef59a867bf0393c2d3dcf4a54b46f1b3225ed140326cc6d1b3489b804d25d0e86a4c2015939251fb1f279b510bb4fe03e64b59c2c706d6ffec9fcee875cac9d65b01713e163cbacfba8e64dc29a2295a9a44def43327bb8532890328fd99c1752db6e212e74c8a75efa30e2eaf47a450fcdf19307a5b4c85cc3901f9bd3eaa516b8acc42d50e4f4a02d1c4d62dd18e03134d139d7138e983b288cb40144e5ad178c88bc761a0f8c6e13b1180fc50a9ea767ab7cc4a6332e60ac34a452f053bc759c62c76b350c34c770ec3de13bda998746aee0b93271aa92ecc3d6e5d79c98e89ba60fd307db80a03456f5e9ae4cbf99a9876d7539163776023c008bf980448f816f2879aa78d16789aee13d99a324d20a1a4dfb246e219f7dec22fd1508d642e9ed31122e05d3710b4762879b78daa9ce49cfe431af014a562caad60b2434411cb86c15a5a4649f348092c5c81e8a3d2f8c0402b39b788bc78b012a5703cfed966ca4d1ced0c36465bf820c526c7274be8b4ade52f6b69bbab2b9c76d2e9c02f2e4adfa2ce5d8b5128671e2e5b34f7703c5a412b0179a8e85c29bf939e2d57db1df3f54af7e4ce5debede7d4b225befe7bb2746af261ada49c99d1b2c2131e8f8cac774c8ad6f1e2a39a1039b2dcba1441f2b7ff5d2aba7f9ae5e053522741cfe2b0cb546876ef6ba6d12ec94a2fb0b45d9f5c6194ca90d1f1e4f8f3a73db49b8559b482e71c5a27f172382531ed5c392a97a27417c814e8cbe92a53974554f422de7259f11cba8a4431cfebe2eca4c5599881ee3b0e4499e8812695c1ee8851490dd86a2c1b08b2a051c924feef33125e7d04c7666001b989b8054e2ed13cc892cb00dd0a402dbc456c2e4ed9323e8711aadd08ff824df9c1d3276fb86bb20a5efc9f341f6afb7f431204f7d849525e6321c1d8604f5eeb42294860c8527f1418576c34994f4dbf475386b90dbab62109f1397979c990214c889d99a86b20c46cb33fbe5cdaa36ba7625e11593cef84aeeb7d8ed152efc854a4e839cd7915a970c6d3fddd6bcf326829b212c129fd05b8c24533b18ab8f14df48a59b8b3bf72f2f9b3361be3b2865b09ba67f30ad5ebee672983d2b4318b0ddf5d37345c63aec90281b245d9492dcbb75ea104ed95992627ebdba4d344c7b84bc8a1e9f8638f56737f394eb2d600834d96e409f27069ca2c7cbcb3585c5baa41b40db976cb155fe4fae9f4f391591baabbb33f46293d06a76789323bbe01cc4db238b6389a52c592698d497d717b59d0fedb9fca4877d6da7919873390645d7adf4ece2874242c6d0b175da715b9ba08ec09d05777803e9fdf327e6580a1801cf29b0f7829289cc30a67f1295acbffdb4564a00b68c1633d7c8be80ecbf4c9eee611ff487124de38b49e668308bffa0cf5ccde479681fe5b23fbca9f06cdf8b5247860a0a4ebe1199b55b11615c730c7a15582d92a9e7b504b4afedda76ad929fb00724faa1883f7e6b73180aa58fe44f1db9cfb0ae34f3f5744e8c6cf91143fa0dc8b728d4636c6c9158d05d18e8f2790c8f518575c52e81f9bf9406fa6e5b57138f8f9bddb14c54700f1aded7e703b25e86f795e0bddb47b5a4a9b6973c3b4af482da3a062f9339b65dc5f464b222374b44329bab708885d85cf29044e97a3a2f22b13ebbab9af44dd3f05bd7eeccdba1576837525fdcacace11b24b89e82d98efb13b8dec9681a6e4383a606db66543528e01ba704fde6a77d6eae93099bc46744e4df23862b10be2e903296840acfa9067a360629fa9e410bb951e0bed49a87bf739d56cc55884530d87fbb14c90684c88feaec5dee25b416be1eafe845758bd330f868dc0f4427d73923b0c8395b3f29c87a1987481190d89a3f0e83b57604ebb278294c2a9ac6f0049500885cc2d4b0f138cda9cdb36aeca4d0d869d693ac758dc06b7478d589c2a24fb4b248350cf6f20b0fb422f5614ee7913bbb752b490089762c9dad3a7de8ce1a4afcc0f7dd65e17ebe8eefaffd225ef3d6388074a2d22111526e0f3db6d9f96120df5bc82d739e1c6917f267c424901e48e694a93ca63d0f2f3241e0b34f35a9c06af5a31243b0cde9f0b0ba0e218c72c174403aa6938518a69d9d2f9dd60dc97ffcc59e9a0e3ad496482f193e0bf768462b3e443e5ec4f69c8d89be6f311c90e74a23acca388711219d81601a675fccc08b939d7afd7d577e0c2639432d969a210b75bf539a87cf37c6506234762e539dcccabf0c0ab0538ba8d76f8ba8ef675c6fe053ee5d9e7cc95b9d19b0e0113e656a2d912f360a3ea66984684abe8037311d703f8692b5cf237487979e85af6b0fa6f9ffdc5e837b49291ed0d0892ba2631058ecbb9c4f463f37529e65032b9c4f212997dd485851f8875733366dff642332a0790bffeb755c5fb4de1a9ccc1743bdee389ef3d054889306766164c995be4952057cb904b3caf0a37cfe29ee1a773c30ea29d9b87f09e1af4533d7c9ddeee08aaf2b1b7123bedbe912d8994daa2945b4981595c6d97c253e6b840f53b9b402f40fd6a7b897b64d485f09f3f17f71c3e976b5627d75faa59b33981e4e93b2fee86efbc35e6373d647577be86742a650d1a43cd7530705d7579344428a706bbcfaa010a0f422845e66d500e411c417d79e0cc7555e772ad2aade2e8f39370652cdb3ff6dc5605d77516d8dc8aee54945e22304d562e6986cdcf875edd1afe7160aa03479c1611e33e852379fd01a223b61db2b2bdd7740d6092685960500cee53c4d77a3c8663385bbef0368ce965ec4ce22f196a98aefc752afc76d3b3dbb620c400e7cb97ceebf54572635f11335fc648053d6a441db7bc27635246be5a533e4b9016f78ba349e2793c4dadf98ce82f6ed4d121b21ae9bfef2d69024640476a28d03f6c384884ca67baa9ac35ec4f3571e4099eada48c2dc92f764fbffe0530a4c3485c0b6f349519799872b74b37eb48bbae54b5356ead7716c02547e12238873f9f00d0f4932b260ae70a39f00403015482834aefecbc06d133de8887a0c1fed746b016c1f6656b8cf2777bcae41ce8f7dc5965ef98938637739bebb7e435f9b459cca27aabd778053b28e8d00677f08ec78d457d717c320f3983c25397582b03edc5db6446747486ecd7d1ff307328a39a533974ae5093549f544652e931cf1a585005ac1674ce6cefa50fcc803852b618547abdfefd3f7c39650be607b80e8b200f86bbe609aa8123d8a6cd384f00853cf2e9cf44a114e1e6e037e11f77802d4a34bb7277af09c24a8f78b8e2f05eabb3083fe0702b652b5bd8b243221cd017230daf467f22e951fda297461b2f9135dae54bd4798f1053ce6d722c28da2cb2c751343a8d5a97d608182e1725fbc7228ada1804c80144b616b711b4a6035296644b46fb6b01db0b081b6972ecf6a03a78e003dd26a9046f0f16e1442b869d5d3c6e5aebcdffdb473e373d1f7087203a78868daf000c66413be9c253badf7de5f6e6bb368e63f7d1d81ceb55354b2a3a4377f05ae6068fbe208160288e6e9775d13943bd874b55b268f92678463f98bbbf0d2fdaa4"};
 var DEADLINE=new Date("2026-12-28T23:00:00+01:00").getTime();
 
 /* ---------- contenu ---------- */
@@ -806,9 +819,108 @@ function treeRefresh(){
  tr.innerHTML=treeSvg();if(newly){sfx("bell");var r=tr.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/3);}
  PEOPLE.forEach(function(p){litBefore[p.id]=!!(ALL[p.id]&&ALL[p.id].done);});
 }
+/* ---------- énigmes en morceaux ---------- */
+var eg={frag:{},clue:{},busy:{}};
+function egHex(x){var a=new Uint8Array(x.length/2);for(var i=0;i<a.length;i++)a[i]=parseInt(x.substr(i*2,2),16);return a;}
+function egToHex(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0");}).join("");}
+function egDec(keyHex,o){return crypto.subtle.importKey("raw",egHex(keyHex),"AES-GCM",false,["decrypt"]).then(function(k){return crypto.subtle.decrypt({name:"AES-GCM",iv:egHex(o.iv)},k,egHex(o.ct));}).then(function(b){return JSON.parse(new TextDecoder().decode(b));});}
+function egDigest(t){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)).then(egToHex);}
+function egNorm(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");}
+function egPlayers(){return PEOPLE.filter(function(p){return !p.test&&p.id!=="pierre";});}
+function egIsTest(){return !!(S&&person(S.id).test);}
+function egById(id){return EGS.filter(function(x){return x.id===id;})[0];}
+function egState(id){
+ var r=(ALL[id]&&ALL[id].eg)||{},l=(S&&S.id===id&&ls("lutins_eg_"+id))||{};
+ return{seen:Object.assign({},r.seen||{},l.seen||{}),sol:Object.assign({},r.sol||{},l.sol||{}),solAt:Object.assign({},r.solAt||{},l.solAt||{})};
+}
+/* le compte d'essai ne partage rien : ses essais restent sur l'appareil */
+function egWrite(patch){
+ var st=egState(S.id);["seen","sol","solAt"].forEach(function(k){if(patch[k])Object.assign(st[k],patch[k]);});
+ ls("lutins_eg_"+S.id,st);if(egIsTest())return Promise.resolve();
+ return DB.save(S.id,{eg:st}).catch(function(){});
+}
+function egSolved(e){
+ if(egIsTest()){var t=egState(S.id);return t.sol[e.id]?{by:S.id,ans:t.sol[e.id],at:t.solAt[e.id]||0}:null;}
+ var best=null;
+ egPlayers().forEach(function(p){var r=p.id===(S&&S.id)?egState(p.id):((ALL[p.id]&&ALL[p.id].eg)||{});if(r.sol&&r.sol[e.id]){var at=(r.solAt&&r.solAt[e.id])||0;if(!best||at<best.at)best={by:p.id,ans:r.sol[e.id],at:at};}});
+ return best;
+}
+/* après la clôture : l'écran des énigmes s'affiche pour ceux qui ont terminé, et pour le compte d'essai dans tous les cas */
+function egActive(){return !!(S&&!isOpen()&&(S.done||egIsTest()));}
+function egOpen(e){return egIsTest()||Date.now()>=e.open;}
+function egKey(){return S?ls("lutins_fk_"+S.id):null;}
+function egMakeKey(id,code){return egDigest(SALT+"frag|"+id+"|"+code).then(function(h){ls("lutins_fk_"+id,h);return h;});}
+function egTyping(){var a=document.activeElement;return !!(a&&a.id&&a.id.indexOf("eg_")===0);}
+function egRefresh(){if(!S)return;if(egTyping()){ui.egStale=1;return;}render();}
+function egSig(all){return JSON.stringify(PEOPLE.map(function(p){return (all[p.id]&&all[p.id].eg)||0;}));}
+function egDate(ts){var d=new Date(ts),J=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"],M=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+ return "le "+J[d.getDay()]+" "+(d.getDate()===1?"1er":d.getDate())+" "+M[d.getMonth()]+" à "+d.getHours()+" h"+(d.getMinutes()?" "+("0"+d.getMinutes()).slice(-2):"");}
+/* déchiffre ce qui manque (mon morceau, les indices déjà trouvés), puis rafraîchit l'écran */
+function egLoad(){
+ if(!egActive())return;
+ var k=egKey(),me=S.id;
+ EGS.forEach(function(e){
+  if(!egOpen(e))return;
+  var so=egSolved(e);
+  if(so&&!eg.clue[e.id]&&!eg.busy["c"+e.id]){eg.busy["c"+e.id]=1;
+   sha(SALT+"sol|"+e.id+"|"+so.ans).then(function(h){var m=e.sol.filter(function(x){return x.h===h;})[0];if(!m)throw new Error("réponse inconnue");return egDigest(SALT+"solkey|"+e.id+"|"+so.ans).then(function(kk){return egDec(kk,m);});})
+    .then(function(c){eg.clue[e.id]=c;eg.busy["c"+e.id]=0;egRefresh();}).catch(function(){eg.busy["c"+e.id]=2;});}
+  if(k&&e.fr[me]&&!eg.frag[e.id]&&!eg.busy["f"+e.id]){eg.busy["f"+e.id]=1;
+   egDec(k,e.fr[me]).then(function(f){if(!S||S.id!==me)return;eg.frag[e.id]=f;eg.busy["f"+e.id]=0;if(!so&&!egState(me).seen[e.id]){var p={seen:{}};p.seen[e.id]=Date.now();egWrite(p);}egRefresh();})
+    .catch(function(){eg.busy["f"+e.id]=0;ls("lutins_fk_"+me,null);egRefresh();});}
+ });
+}
+function egCode(code){
+ var p=person(S.id);
+ sha(SALT+p.id+"|"+code).then(function(h){
+  if(h!==p.h){toast("Ce n'est pas le bon code. Regarde bien ta carte.");return;}
+  return egMakeKey(p.id,code).then(function(){var a=document.activeElement;if(a&&a.blur)a.blur();ui.egStale=0;render();});
+ });
+}
+function egTry(id){
+ var e=egById(id),inp=$("#eg_ans_"+id),v=egNorm(inp?inp.value:(ui.egVal||{})[id]);
+ if(!e||!S)return;if(!v){toast("Écris d'abord votre réponse");return;}
+ sha(SALT+"sol|"+id+"|"+v).then(function(h){
+  var m=e.sol.filter(function(x){return x.h===h;})[0];
+  if(!m){haptic();sfx("tick");toast("Ce n'est pas encore ça. Tous les morceaux sont réunis ?");return;}
+  return egDigest(SALT+"solkey|"+id+"|"+v).then(function(k){return egDec(k,m);}).then(function(c){
+   eg.clue[id]=c;var p={sol:{},solAt:{}};p.sol[id]=v;p.solAt[id]=Date.now();if(ui.egVal)delete ui.egVal[id];egWrite(p);
+   var a=document.activeElement;if(a&&a.blur)a.blur();ui.egStale=0;render();sfx("win");burst(window.innerWidth/2,window.innerHeight*.3,["🎉","✨","🧩","⭐"]);
+  });
+ });
+}
+function egFragHtml(f){
+ var h="";
+ if(f.g)h+='<div class="eggrid">'+f.g.split(" ").map(function(w){return '<span class="w">'+w.split("").map(function(c){return c==="_"?'<i></i>':'<i class="on">'+esc(c)+'</i>';}).join("")+'</span>';}).join("")+'</div>';
+ if(f.t)h+='<p class="egt">'+esc(f.t)+'</p>';
+ return h;
+}
+function egHtml(){
+ var me=S.id,test=egIsTest(),pl=egPlayers(),k=egKey(),nm=function(id){return person(id).n;};
+ var h='<div class="eg"><div class="k" style="margin-top:0">Les énigmes des lutins</div><p>Les lutins gardent le secret jusqu\'au jour J, mais ils adorent jouer. Chaque mois, une énigme arrive ici. Chacun de vous en reçoit un morceau différent : seul, il ne veut rien dire. Mettez vos morceaux en commun pour trouver.</p>';
+ if(test)h+='<p class="hint">Compte d\'essai : les énigmes sont visibles en avance, avec un morceau factice. Rien de ce que tu fais ici n\'est enregistré pour les autres.</p>';
+ EGS.forEach(function(e){
+  var head='Énigme n° '+e.n;
+  if(!egOpen(e)){h+='<div class="egq lock"><b>'+head+'</b><span>🔒 Ouverture '+esc(egDate(e.open))+'</span></div>';return;}
+  var so=egSolved(e);
+  if(so){var c=eg.clue[e.id];h+='<div class="egq ok"><b>'+head+' · trouvée ✅</b>'+(c?'<p class="egclue">« '+esc(c.clue)+' »</p>'+(test?'':'<p class="hint">Trouvée par '+esc(nm(so.by))+'.</p>'):'<p class="hint">Les lutins recopient l\'indice…</p>')+'</div>';return;}
+  h+='<div class="egq on"><b>'+head+' · '+esc(e.title)+'</b><p>'+esc(e.how)+'</p>'+(e.pub?'<p class="egpub">'+esc(e.pub)+'</p>':"");
+  var f=eg.frag[e.id];
+  h+='<div class="egfrag"><div class="k" style="margin-top:0">Ton morceau</div>';
+  if(f)h+=egFragHtml(f);
+  else if(!e.fr[me])h+='<p class="hint">Pas de morceau pour ce compte.</p>';
+  else if(!k)h+='<p>Pour l\'ouvrir, retape le code à quatre chiffres de ta carte.</p><input type="text" inputmode="numeric" maxlength="4" autocomplete="off" id="eg_code" placeholder="Code à quatre chiffres">';
+  else h+='<p class="hint">Ouverture…</p>';
+  h+='</div>';
+  if(!test){var seen=[],miss=[];pl.forEach(function(p){var r=p.id===me?egState(me):((ALL[p.id]&&ALL[p.id].eg)||{});((r.seen&&r.seen[e.id])?seen:miss).push(nm(p.id));});
+   h+='<p class="hint egwho">'+(miss.length?(seen.length?'Morceaux déjà ouverts : '+esc(seen.join(", "))+'. ':"")+'Il manque encore : <b>'+esc(miss.join(", "))+'</b>.':'Tous les morceaux sont ouverts : à vous de jouer !')+'</p>';}
+  h+='<input type="text" id="eg_ans_'+e.id+'" data-egans="'+e.id+'" autocomplete="off" autocapitalize="off" placeholder="Votre réponse commune" value="'+esc((ui.egVal||{})[e.id]||"")+'"><button class="btn" data-act="egtry" data-id="'+e.id+'">Proposer cette réponse</button></div>';
+ });
+ return h+'</div>';
+}
 function vEnd(){
  var p=PROFILES[profile(S.a)],tot=PEOPLE.filter(function(x){return !x.test;}).length,n=person(S.id).n;
- var h='<div class="card end"><div class="diploma"><div class="k" style="margin-top:0">Diplôme de la fabrique des lutins</div><p class="hint" style="margin:8px 0 0">décerné à</p><div class="to">'+esc(n)+'</div><p class="hint" style="margin:6px 0 0">qui reçoit le titre de</p><div class="big">'+esc(p[0])+'</div><p style="margin:0">'+esc(p[1])+'</p><div class="stamp emo">🎖️</div><p class="hint" style="margin:0">Fait au pôle Nord, Noël 2026</p></div>'+
+ var h='<div class="card end">'+(isOpen()?"":egHtml())+'<div class="diploma"><div class="k" style="margin-top:0">Diplôme de la fabrique des lutins</div><p class="hint" style="margin:8px 0 0">décerné à</p><div class="to">'+esc(n)+'</div><p class="hint" style="margin:6px 0 0">qui reçoit le titre de</p><div class="big">'+esc(p[0])+'</div><p style="margin:0">'+esc(p[1])+'</p><div class="stamp emo">🎖️</div><p class="hint" style="margin:0">Fait au pôle Nord, Noël 2026</p></div>'+
  '<p style="margin-top:16px">Merci '+esc(n)+'. Tes réponses sont bien arrivées à la fabrique.</p>'+
  '<h2 style="margin-top:20px;text-align:center">Le sapin des réponses</h2><p class="hint" style="text-align:center">Une boule s\'allume chaque fois que quelqu\'un a terminé.</p><div id="tree">'+treeSvg()+'</div><div class="count" id="count">'+countDone()+' sur '+tot+' ont répondu</div>';
  if(isOpen())h+='<p class="hint" style="margin-top:14px">Un changement de programme ? Tes dates restent modifiables jusqu\'au 31 décembre.</p><button class="btn" data-act="editdates">Modifier mes dates</button>';
@@ -820,7 +932,7 @@ function render(){
  document.body.className="";document.documentElement.className="";
  if(!S){app.innerHTML=vLogin();var c=$("#code");if(c){c.focus();c.addEventListener("input",function(){if(/^\d{4}$/.test((c.value||"").trim()))login();});}if(rev()&&!ui.pick){var hp=app.querySelector(".card p");if(hp)hp.textContent="Le verdict des lutins est arrivé ! Touche ton prénom pour le découvrir.";}cue(app.querySelector(".card"),"login"+(ui.pick||""));return;}
  var st=seq()[S.pos],h="",rv=rev();
- if(S.done&&!ui.editDates)st={t:"end"};
+ if((S.done||egActive())&&!ui.editDates)st={t:"end"};
  if(rv){ui.editDates=0;st={t:"reveal",id:(revSeen()?"b":"a")+(ui.revMore?"m":"")};h=vReveal();}
  else if(st.t==="intro")h=vIntro();else if(st.t==="chap")h=vChap(st.id);else if(st.t==="rank")h=vRank(st.id);else if(st.t==="duel")h=vDuel(st.id);else if(st.t==="scene")h=vScene(st.id);
  else if(st.t==="sliders")h=vSliders();else if(st.t==="reds")h=vReds();else if(st.t==="deja")h=vDeja();else if(st.t==="dj")h=vDj(st.id);else if(st.t==="open")h=vOpen();
@@ -834,6 +946,7 @@ function render(){
   if(st.t==="chap"){sfx("chime");burst(window.innerWidth/2,window.innerHeight*.33,["❄️","✨","⭐"]);}
   if(st.t==="end"){PEOPLE.forEach(function(p){litBefore[p.id]=!!(ALL[p.id]&&ALL[p.id].done);});sfx("win");burst(window.innerWidth/2,window.innerHeight*.3,["🎉","✨","🎄","⭐"]);setTimeout(function(){burst(window.innerWidth*.25,window.innerHeight*.4,["🎁","✨"]);burst(window.innerWidth*.75,window.innerHeight*.4,["🎁","✨"]);},350);}
  }
+ if(st.t==="end")egLoad();
  if(st.t==="intro"&&ui.letter)showLetter(false);
 }
 
@@ -861,11 +974,11 @@ function login(){
  sha(SALT+p.id+"|"+code).then(function(h){
   if(h!==p.h){ui.err="Ce n'est pas le bon code. Regarde bien ta carte.";render();return;}
   ui.err="";ls("lutins_me",p.id);
-  DB.get().then(function(all){ALL=all;start(p.id,all[p.id]);}).catch(function(){start(p.id,null);});
+  egMakeKey(p.id,code).catch(function(){}).then(function(){return DB.get();}).then(function(all){ALL=all;start(p.id,all[p.id]);}).catch(function(){start(p.id,null);});
  });
 }
 function start(id,remote){
- var local=ls("lutins_state_"+id);
+ var local=ls("lutins_state_"+id);eg={frag:{},clue:{},busy:{}};ui.egVal={};
  /* compte d'essai : s'il a été effacé depuis la page de résultats, on repart de zéro même si cet appareil en garde une copie */
  if(person(id)&&person(id).test&&!remote){local=null;ls("lutins_state_"+id,null);}
  var s=remote&&local?((remote.ts||0)>=(local.ts||0)?remote:local):(remote||local);
@@ -933,6 +1046,7 @@ document.addEventListener("click",function(e){
   ui.editDates=false;S.pos=seq().length-1;save();ALL[S.id]=Object.assign(ALL[S.id]||{},{done:1});render();window.scrollTo(0,0);
  }
  else if(a==="editdates"){ui.editDates=true;S.pos=idx("dispo");render();window.scrollTo(0,0);}
+ else if(a==="egtry")egTry(id);
  else chefAct(a,id,v);
 });
 document.addEventListener("change",function(e){
@@ -1158,11 +1272,13 @@ function chefRevMsg(mode){var e=$("#rv_msg"),t=e?e.value:"";if(mode==="share"&&n
 var chef={ok:false,ex:ls("lutins_chef_ex")||{test:true}};
 function chefLogin(){var c=($("#chefcode").value||"").trim();sha(SALT+"chef|"+c).then(function(h){if(h!==CHEF_H){toast("Code incorrect");return;}chef.ok=true;ls("lutins_chef",1);DB.watch(function(all){ALL=all;chefBackup();if(chefTyping()){chef.stale=1;return;}renderChef();});
  var hb=function(x){var a=new Uint8Array(x.length/2);for(var i=0;i<a.length;i++)a[i]=parseInt(x.substr(i*2,2),16);return a;};
- crypto.subtle.digest("SHA-256",new TextEncoder().encode(SALT+"chefkey|"+c)).then(function(k){return crypto.subtle.importKey("raw",k,"AES-GCM",false,["decrypt"]);}).then(function(key){return crypto.subtle.decrypt({name:"AES-GCM",iv:hb(CODES_ENC.iv)},key,hb(CODES_ENC.ct));}).then(function(b){chef.codes=JSON.parse(new TextDecoder().decode(b));chefCards();if(chef.showCodes)renderChef();}).catch(function(){});});}
+ crypto.subtle.digest("SHA-256",new TextEncoder().encode(SALT+"chefkey|"+c)).then(function(k){return crypto.subtle.importKey("raw",k,"AES-GCM",false,["decrypt"]);}).then(function(key){return crypto.subtle.decrypt({name:"AES-GCM",iv:hb(CODES_ENC.iv)},key,hb(CODES_ENC.ct));}).then(function(b){chef.codes=JSON.parse(new TextDecoder().decode(b));chefCards();if(chef.showCodes)renderChef();}).catch(function(){});
+ egDigest(SALT+"chefkey|"+c).then(function(k){return egDec(k,EG_CHEF);}).then(function(x){chef.eg=x;if(chef.tab==="eg")renderChef();}).catch(function(){chef.eg=null;});});}
 function chefAct(a,id,v){
  if(a==="cheflogin")chefLogin();
  else if(a==="chefex"){chef.ex[id]=!chef.ex[id];ls("lutins_chef_ex",chef.ex);renderChef();}
  else if(a==="cheftab"){chef.tab=v;renderChef();}
+ else if(a==="chefegchk"){var ck=Date.now();chef.egChk="…";renderChef();DB.save("test",{eg:{chk:ck}}).then(function(){return DB.get();}).then(function(all){chef.egChk=(all.test&&all.test.eg&&all.test.eg.chk===ck)?"ok":"ko";renderChef();},function(){chef.egChk="ko";renderChef();});}
  else if(a==="chefday"){chef.day=chef.day===id?null:id;renderChef();}
  else if(a==="chefcodes"){chef.showCodes=!chef.showCodes;renderChef();}
  else if(a==="chefsort"){chef.sort=v;renderChef();}
@@ -1188,7 +1304,7 @@ function renderChef(){
  var ex=chef.ex,isDone=function(p){return !!(ALL[p.id]&&ALL[p.id].done);},nm=function(id){return person(id).n;};
  var real=PEOPLE.filter(function(p){return !p.test;});
  var done=PEOPLE.filter(function(p){return isDone(p)&&!ex[p.id];}).map(function(p){return p.id;});
- var TABS=[["syn","Synthèse"],["rank","Classement"],["dates","Dates"],["people","Personnes"],["words","Mots"],["rev","Révélation"]],tab=chef.tab||"syn";
+ var TABS=[["syn","Synthèse"],["rank","Classement"],["dates","Dates"],["people","Personnes"],["words","Mots"],["rev","Révélation"],["eg","Énigmes"]],tab=chef.tab||"syn";
  var nav='<div class="tabs">'+TABS.map(function(t){return '<button data-act="cheftab" data-v="'+t[0]+'" class="'+(tab===t[0]?"on":"")+'">'+t[1]+'</button>';}).join("")+'</div>';
  var g=done.length?group(done):null,first={},units=[],AN={};done.forEach(function(id){AN[id]=norm(Object.assign({id:id},ALL[id])).a;});
  var why=function(r){return r.blocked.map(function(id){return '<span class="pill red">'+esc(nm(id))+'</span> '+esc(g.per[id][r.p].block.join(" ; "));}).join("<br>");};
@@ -1250,7 +1366,7 @@ function renderChef(){
   var late=real.filter(function(p){return !isDone(p);});
   if(late.length){h+='<div class="card"><h2>Relance</h2><p>Pas encore terminé : <b>'+late.map(function(p){return esc(p.n);}).join(", ")+'</b></p><textarea id="relance" readonly style="min-height:150px">Coucou ! Les lutins de la fabrique attendent encore tes réponses pour le cadeau de Noël. Scanne ta carte ou ouvre https://la-fabrique-des-lutins.vercel.app, ton code secret est sur ta carte. Compte moins de 10 minutes, et c\'est ouvert jusqu\'au 31 décembre.</textarea><button class="btn" data-act="chefcopy">Copier le message</button></div>';}
  }
- if(tab!=="syn"&&tab!=="rev"&&!g){fin(h+'<div class="card"><p>Cette partie se remplira dès qu\'une réponse complète sera prise en compte.</p></div>');return;}
+ if(tab!=="syn"&&tab!=="rev"&&tab!=="eg"&&!g){fin(h+'<div class="card"><p>Cette partie se remplira dès qu\'une réponse complète sera prise en compte.</p></div>');return;}
  /* ----- classement unique ----- */
  if(tab==="rank"){
   var key=chef.sort||"mean",line=function(r,rank,small){
@@ -1345,6 +1461,18 @@ function renderChef(){
   h+=(cur.on?'<button class="btn ghost" data-act="chefrevoff">Retirer la révélation</button>':'<button class="btn" data-act="chefrevsave" data-v="1">Publier la révélation</button>')+'</div>';
   h+='<div class="card"><h2>Prévenir tout le monde</h2><p class="hint">À envoyer une fois la révélation publiée. Tu peux modifier le texte avant de le copier.</p><textarea id="rv_msg" style="min-height:170px">'+esc(chef.revMsg||("Ho ho ho ! Les lutins de la fabrique ont terminé leur travail : notre sortie de 2027 est choisie. Pour la découvrir, retourne sur "+SITE+", touche ton prénom et saisis le code de ta carte. Carte perdue ? Dis-le-moi, je te la renvoie."))+'</textarea><button class="btn" data-act="chefrevmsg" data-v="share">Partager le message</button><button class="btn ghost" data-act="chefrevmsg" data-v="copy">Copier le message</button><p class="hint">Si quelqu\'un a perdu son code, le bouton « Renvoyer sa carte » est dans l\'onglet Synthèse.</p></div>';
  }
+ /* ----- énigmes en morceaux ----- */
+ if(tab==="eg"){
+  h+='<div class="card"><h2>Les énigmes en morceaux</h2><p>Quatre énigmes s\'ouvrent sur le site, une par mois. Chacun des sept invités reçoit un morceau différent, chiffré avec son code : personne ne peut lire celui des autres. Dès que quelqu\'un saisit la bonne réponse, l\'indice s\'affiche pour tout le monde.</p><p class="hint">Le compte Test voit les quatre énigmes en avance, avec un morceau factice. Ses essais restent sur l\'appareil et ne comptent pas.</p><button class="tog" data-act="chefegchk">Vérifier l\'enregistrement des énigmes</button> '+(chef.egChk==="ok"?'<span class="pill green">La base accepte bien les énigmes</span>':chef.egChk==="ko"?'<span class="pill red">Enregistrement refusé par la base</span>':chef.egChk?'<span class="pill grey">Vérification…</span>':"")+'<p class="hint">À faire une fois, avant la première énigme : le site écrit une ligne d\'essai dans le compte Test et la relit.</p></div>';
+  if(!chef.eg)h+='<div class="card"><p class="hint">Déchiffrement des énigmes…</p></div>';
+  else chef.eg.forEach(function(e){
+   var pub=egById(e.id),so=egSolved(pub),op=Date.now()>=pub.open;
+   h+='<div class="card"><h2>Énigme n° '+e.n+' · '+esc(e.title)+'</h2><p>'+(so?'<span class="pill green">Trouvée</span> par '+esc(nm(so.by))+(so.at?' le '+esc(fmt(so.at)):""):op?'<span class="pill amber">Ouverte</span> depuis '+esc(egDate(pub.open)):'<span class="pill grey">À venir</span> Ouverture '+esc(egDate(pub.open)))+'</p>';
+   h+='<p><b>Consigne :</b> '+esc(e.how)+(e.pub?'<br><b>Affiché à tous :</b> '+esc(e.pub):"")+'</p><p><b>Réponse attendue :</b> '+esc(e.ans)+'<br><b>Indice révélé :</b> « '+esc(e.clue)+' »</p>';
+   h+='<table><tr><th>Invité</th><th>Son morceau</th><th>Ouvert</th></tr>'+egPlayers().map(function(p){var r=(ALL[p.id]&&ALL[p.id].eg)||{},sn=r.seen&&r.seen[e.id];return '<tr><td>'+esc(p.n)+'</td><td>'+esc(e.fr[p.id]||"")+'</td><td>'+(sn?esc(fmt(sn)):'<span class="pill grey">pas encore</span>')+'</td></tr>';}).join("")+'</table>';
+   h+='<label class="flab">Message d\'annonce pour le groupe</label><textarea readonly style="min-height:150px">'+esc(e.msg)+'</textarea></div>';
+  });
+ }
  fin(h);
 }
 
@@ -1357,7 +1485,11 @@ function diag(){
   .then(function(s){clearTimeout(t);$("#dg").textContent="Écriture et lecture OK ("+(s.val()&&s.val().t?"valeur relue":"valeur absente")+").";})
   .catch(function(e){clearTimeout(t);$("#dg").textContent="Écriture refusée : "+(e&&e.code||e);});
 }
-document.addEventListener("input",function(e){var t=e.target;if(t&&t.id&&t.id.indexOf("rv_")===0&&chef.rev)chefRevRead();});
+document.addEventListener("input",function(e){var t=e.target;if(t&&t.id&&t.id.indexOf("rv_")===0&&chef.rev)chefRevRead();
+ if(t&&S&&t.dataset&&t.dataset.egans){ui.egVal=ui.egVal||{};ui.egVal[t.dataset.egans]=t.value;}
+ if(t&&S&&t.id==="eg_code"&&/^\d{4}$/.test((t.value||"").trim()))egCode(t.value.trim());});
+document.addEventListener("keydown",function(e){var t=e.target;if(e.key==="Enter"&&t&&S&&t.dataset&&t.dataset.egans){e.preventDefault();egTry(t.dataset.egans);}});
+document.addEventListener("focusout",function(){if(ui.egStale)setTimeout(function(){if(ui.egStale&&S&&!egTyping()){ui.egStale=0;render();}},150);});
 document.addEventListener("focusout",function(){if(chef.stale)setTimeout(function(){if(chef.stale&&!chefTyping()){chef.stale=0;renderChef();}},80);});
 /* ---------- démarrage ---------- */
 (function(){
@@ -1365,7 +1497,7 @@ document.addEventListener("focusout",function(){if(chef.stale)setTimeout(functio
  var s=$("#snow"),n=window.innerWidth<600?22:40,h="";for(var i=0;i<n;i++){var z=2+Math.random()*5;h+='<i style="left:'+(Math.random()*100)+'%;width:'+z+'px;height:'+z+'px;animation-duration:'+(8+Math.random()*12)+'s;animation-delay:-'+(Math.random()*20)+'s;opacity:'+(.25+Math.random()*.5)+'"></i>';}s.innerHTML=h;
  if(/[?&]diag=1/.test(location.search)){diag();return;}
  if(location.hash==="#chef"){render();return;}
- DB.watch(function(all){ALL=all;var rs=JSON.stringify(all[REVK]||null);if(rs!==ui.revSig){var first=ui.revSig===undefined;ui.revSig=rs;if(S)render();else if(!first&&!$("#code"))render();else if(first&&all[REVK]&&all[REVK].on&&!$("#code")&&!ls("lutins_me"))render();}var c=$("#count");if(c)c.textContent=countDone()+" sur "+PEOPLE.filter(function(x){return !x.test;}).length+" ont répondu";treeRefresh();});
+ DB.watch(function(all){ALL=all;var rs=JSON.stringify(all[REVK]||null);if(rs!==ui.revSig){var first=ui.revSig===undefined;ui.revSig=rs;if(S)render();else if(!first&&!$("#code"))render();else if(first&&all[REVK]&&all[REVK].on&&!$("#code")&&!ls("lutins_me"))render();}var es=egSig(all);if(es!==ui.egSig){var ef=ui.egSig===undefined;ui.egSig=es;if(!ef&&egActive()&&!rev())egRefresh();}var c=$("#count");if(c)c.textContent=countDone()+" sur "+PEOPLE.filter(function(x){return !x.test;}).length+" ont répondu";treeRefresh();});
  var me=ls("lutins_me");
  if(me&&person(me)){DB.get().then(function(all){ALL=all;start(me,all[me]);}).catch(function(){start(me,null);});}
  else render();
